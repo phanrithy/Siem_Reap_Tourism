@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Innovative Showcase - Siem Reap</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Poppins">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+    /* Custom styles for animations and scroll behavior */
+    html {
+        scroll-behavior: smooth;
+    }
+    
+    .mobile-menu {
+        transform: translateX(100%);
+        transition: transform 0.3s ease-in-out;
+    }
+    
+    .mobile-menu.active {
+        transform: translateX(0);
+    }
+    
+    /* W3.CSS overrides and custom adjustments */
+    body,h1,h2,h3,h4,h5 {font-family: "Poppins", sans-serif}
+    body {font-size:16px;}
+    .w3-half img{margin-bottom:-6px;margin-top:16px;opacity:0.8;cursor:pointer}
+    .w3-half img:hover{opacity:1}
+
+    /* Crucial fix: The w3-main content needs padding at the top to clear the sticky Tailwind header. */
+    /* Adjust this padding if your Tailwind header height changes. (Approx 80px) */
+    .w3-main {
+        padding-top: 5rem; /* ~80px (20px header padding + shadow/border) */
+    }
+
+    /* Hide the W3.CSS sticky header when the Tailwind header is present on large screens */
+    .w3-top.w3-hide-large {
+        display: none; 
+    }
+</style>
+</head>
+<body>
+
+    <header class="bg-white py-4 shadow-lg sticky top-0 z-40">
+        <div class="container mx-auto px-4 flex justify-between items-center">
+            <div class="text-3xl font-bold text-gray-800">
+                <a href="/Mainn/home.html">Siem Reap Tourism</a>
+            </div>
+
+            <nav class="hidden md:block">
+                <ul class="flex items-center space-x-6 lg:space-x-8">
+                    <li><a href="/Mainn/home.html" class="text-gray-600 hover:text-blue-600 transition-colors duration-300 text-lg font-medium">Home</a></li>
+                    <li class="relative group">
+                        <a href="#" class="text-blue-600 hover:text-blue-600 transition-colors duration-300 text-lg font-medium">Explore</a>
+                        <div class="absolute top-full left-1/2 -translate-x-1/2 hidden group-hover:block bg-white min-w-[160px] shadow-xl z-10 py-2 rounded-lg mt-2">
+                            <a href="/Mainn/natural.html" class="block px-4 py-2 text-gray-800 hover:bg-gray-100">Natural</a>
+                            <a href="/Mainn/culture.html" class="block px-4 py-2 text-gray-800 hover:bg-gray-100">Culture</a>
+                            <a href="/Mainn/modern.html" class="block px-4 py-2 text-gray-800 hover:bg-gray-100">Modern</a>
+                            <a href="/Mainn/innovative.html" class="block px-4 py-2 text-blue-800 hover:bg-gray-100">Innovative</a>
+                            <a href="/Mainn/hotel&food.html" class="block px-4 py-2 text-gray-800 hover:bg-gray-100">Hotel&Food</a>
+                        </div>
+                    </li>
+                    <li><a href="/Mainn/about_us.html" class="text-gary-600 hover:text-blue-600 transition-colors duration-300 text-lg font-medium">About Us</a></li>
+                </ul>
+            </nav>
+
+            <div class="flex items-center space-x-4">
+                <button id="mobile-menu-button" class="md:hidden text-gray-800 text-2xl">
+                    <i class="fas fa-bars"></i>
+                </button>
+
+                <a href="#" class="hidden md:block">
+                    <img src="https://i.pinimg.com/1200x/89/1b/85/891b85731c9aa43d9199f71365d5aae1.jpg" 
+                        alt="buddha Flag"
+                        class="w-14 h-auto object-cover hover:opacity-80 transition-opacity shadow-md">
+                </a>
+                <a href="#" class="hidden md:block">
+                    <img src="https://flagcdn.com/w40/kh.png" 
+                        alt="Cambodia Flag"
+                        class="w-14 h-auto object-cover hover:opacity-80 transition-opacity shadow-md">
+                </a>
+                <a href="#" class="hidden md:block">
+                    <img src="https://i.pinimg.com/1200x/e3/1c/2f/e31c2f6886c0747f08c428116ec30e6f.jpg" 
+                        alt="Royal Flag"
+                        class="w-14 h-auto object-cover hover:opacity-80 transition-opacity shadow-md">
+                </a>
+            </div>
+        </div>
+    </header>
+    <nav class="w3-sidebar w3-blue w3-collapse w3-top w3-large w3-padding" style="z-index:3;width:340px;font-weight:bold;" id="mySidebar"><br>
+        <a href="javascript:void(0)" onclick="w3_close()" class="w3-button w3-hide-large w3-display-topleft" style="width:100%;font-size:22px">Close Menu</a>
+        <div class="w3-container">
+            <h3 class="w3-padding-64"><b>Innovation<br>Siem Reap</b></h3>
+        </div>
+        <div class="w3-bar-block">
+            <a href="#showcase" onclick="w3_close()" class="w3-bar-item w3-button w3-hover-white">Culture Village.</a> 
+            <a href="#services" onclick="w3_close()" class="w3-bar-item w3-button w3-hover-white">Culture Village Detail.</a> 
+            <a href="#packages" onclick="w3_close()" class="w3-bar-item w3-button w3-hover-white">Travel Reasons</a>
+            <a href="#green-village" onclick="w3_close()" class="w3-bar-item w3-button w3-hover-white">Green Village Detail.</a>
+        </div>
+    </nav>
+
+    <div class="w3-overlay w3-hide-large" onclick="w3_close()" style="cursor:pointer" title="close side menu" id="myOverlay"></div>
+
+    <div class="w3-main" style="margin-left:340px;margin-right:40px">
+        
+        <div class="w3-container" id="showcase">
+            <h1 class="w3-jumbo"><b>Some recommendations for innovation in Siem Reap</b></h1>
+            <h1 class="w3-xxxlarge w3-text-blue"><b>Cambodian Culture Village.</b></h1>
+            <hr style="width:50px;border:5px solid blue" class="w3-round">
+        </div>
+        
+        <div class="w3-row-padding">
+            <div class="w3-half">
+                <img src="https://asset.tovtrip.com//uploads/0000/109/2023/04/05/61.png" style="width:100%" onclick="onClick(this)" alt="Traditional Cambodian architecture" class="cursor-pointer">
+                <img src="https://s9.kh1.co/__image/w=650,h=366,q=100/e8/e8a25865a7b9f307b2a95bcec4d69e17a1ff8626.jpg" style="width:100%" onclick="onClick(this)" alt="Cultural performance stage" class="cursor-pointer">
+                <img src="https://s9.kh1.co/__image/w=650,h=342,q=100/45/4552a240b0d4f868a4a1d3fe7746d1e4b6404a88.jpg" style="width:100%" onclick="onClick(this)" alt="Recreation of an ethnic village home" class="cursor-pointer">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/4/4a/Royal_Ballet_Camboda_Apsara_Mera.jpg" style="width:100%" onclick="onClick(this)" alt="Apsara Dance performance" class="cursor-pointer">
+            </div>
+
+            <div class="w3-half">
+                <img src="https://image.freshnewsasia.com/2020/id-011/fn-2020-10-11-16-12-37-2.jpg" style="width:100%" onclick="onClick(this)" alt="Statues depicting Khmer history" class="cursor-pointer">
+                <img src="https://s9.kh1.co/__image/w=640,h=427,q=100/1a/1ad4cab6209fdf280614a548252ae083073c1aa5.jpg" style="width:100%" onclick="onClick(this)" alt="View of the surrounding gardens" class="cursor-pointer">
+                <img src="https://s9.kh1.co/__image/w=650,h=488,q=100/c3/c37fd80bcd9768cd5c84e6838649d9c74df47713.jpg" style="width:100%" onclick="onClick(this)" alt="Exhibition of traditional crafts" class="cursor-pointer">
+            </div>
+        </div>
+
+        <div id="modal01" class="w3-modal w3-black" style="padding-top:0" onclick="this.style.display='none'">
+            <span class="w3-button w3-black w3-xxlarge w3-display-topright">×</span>
+            <div class="w3-modal-content w3-animate-zoom w3-center w3-transparent w3-padding-64">
+                <img id="img01" class="w3-image">
+                <p id="caption"></p>
+            </div>
+        </div>
+
+        <div class="w3-container" id="services" style="margin-top:75px">
+            <h1 class="w3-xxxlarge w3-text-blue"><b>Some information about Culture Village.</b></h1>
+            <hr style="width:50px;border:5px solid blue" class="w3-round">
+            <p>The Cambodian Cultural Village is located in Siem Reap. The Cambodian Cultural Village is a model village with houses and buildings, representing the history of the Khmer people and the lives of various ethnic groups.</p>
+            <p>It covers an area of ​​210,000 square meters. In the Cambodian Cultural Village, there are 12 villages that represent different cultures and characteristics of 19 ethnic groups. Visitors can enjoy performances of Apsara and ethnic dances in Cambodia and can watch performances of Cambodian wedding traditions.
+            In each village, visitors can see demonstrations of stone carvings, wood carvings, silverware and gems.
+            </p>
+        </div>
+        
+        <div class="w3-display-container" style="margin-bottom:50px" id="packages">
+            <img src="https://z-p3-scontent.fpnh18-6.fna.fbcdn.net/v/t1.6435-9/64825209_636428060100941_384211444834500608_n.jpg?_nc_cat=104&ccb=1-7&_nc_sid=833d8c&_nc_eui2=AeE9n-7fe4exDyo3VWr1tNMQP9ByqGlo7Is_0HKoaWjsizD0PtAhUhYsVbXEZdGxhBMMrnicjzMFpFUuwHnLsaEy&_nc_ohc=3encgxWKzd8Q7kNvwGD25HP&_nc_oc=Admof-QteDCeFxS84ZHBlmr5cViVY8sScB9mdSCN7OgyDZVtmzwEO06TCy03hrCdVSg&_nc_zt=23&_nc_ht=z-p3-scontent.fpnh18-6.fna&_nc_gid=1d2FQ4oGaRRP0cnP5pLgOw&oh=00_AfamCkOQTHKSBwXEjnEjbzYJXDgofjA8zXhnhQ7kmx-raw&oe=68FD4E2D" style="width:100%">
+            <div class="w3-display-bottomleft w3-container w3-amber w3-hover-orange w3-hide-small"
+                style="bottom:10%;opacity:0.7;width:70%">
+                <h2><b>Here the Green Village <br>For travelling your trip.</b></h2>
+            </div>
+        </div>
+
+        <div class="w3-container" id="green-village" style="margin-top:75px">
+            <h1 class="w3-xxxlarge w3-text-blue"><b>Green Village Detail.</b></h1>
+            <hr style="width:50px;border:5px solid blue" class="w3-round">
+            <p>Baitong Village, Siem Reap Province 
+            Baitong Village is located in Svay Dangkum Village, Sangkat Svay Dangkum, Siem Reap Province.
+            This green village also covers an area of ​​more than 3 hectares with lush green landscape.
+            </p>
+            <p>There are 25 roofed villas with a private front porch and 20 villas with private pools.
+            </p>
+        </div>
+
+        <div class="w3-row w3-container" style="margin:50px 0">
+            <div class="w3-half w3-container">
+                <div class="w3-topbar w3-border-amber">
+                    <img src="https://z-p3-scontent.fpnh18-1.fna.fbcdn.net/v/t1.6435-9/64345634_636428460100901_8898893506819391488_n.jpg?_nc_cat=100&ccb=1-7&_nc_sid=833d8c&_nc_eui2=AeHDIPcS0XmTX-fEjJo55CFB4hZm841ObSziFmbzjU5tLP-K8wKpothtA2TUBviqNiW3g2-l86UwLpOHmLVsAgpJ&_nc_ohc=Fkbpxf7mC90Q7kNvwHaF4sv&_nc_oc=Adm8cR9p0S6UzR-gNV5u9wrZYtfs5zl3i_HVPARBRh3b9MDeTY8K8-68Nr1LDAEiZfQ&_nc_zt=23&_nc_ht=z-p3-scontent.fpnh18-1.fna&_nc_gid=XRL-SH6mQXebhca4Esi3cg&oh=00_Afai-p3J64wn-FKzXeqiuPCU4pMg5auqsne69fiDpSsHfg&oe=68FD7C29" style="width:100%">
+                    <h2>Farming</h2>
+                    <p>Rice farming activities.</p>
+                </div>
+            </div>
+
+            <div class="w3-half w3-container">
+                <div class="w3-topbar w3-border-amber">
+                    <img src="https://z-p3-scontent.fpnh18-5.fna.fbcdn.net/v/t1.6435-9/64376870_636428436767570_1089413369389121536_n.jpg?_nc_cat=103&ccb=1-7&_nc_sid=833d8c&_nc_eui2=AeHrRcjlxVZL_VP_0EaHT6NTadL1Z16gf7Vp0vVnXqB_tQYvu69lF3dIYeXMaBNoMpemDzpapUo1SeEmo9PYRVRW&_nc_ohc=2Ql55lxOHQkQ7kNvwHgJ1m_&_nc_oc=AdljRzKzs9ZJkZ93B3bWCy7eQEolwSYV-N8Tg4n12uPBHnRc-6vF1li-7_0ZADvw3qc&_nc_zt=23&_nc_ht=z-p3-scontent.fpnh18-5.fna&_nc_gid=p2wgHiMjxm4nBT7j6cWpcA&oh=00_AfaSnbLEQz7QtIbWlPl1JRBzzDuIZrVjUtJOWBM92Byo-g&oe=68FD8169" style="width:100%">
+                    <h2>Green landscape</h2>
+                    <p>Enjoy the view after waking up.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="w3-row w3-container" style="margin:50px 0">
+            <div class="w3-half w3-container">
+                <div class="w3-topbar w3-border-orange">
+                    <img src="https://z-p3-scontent.fpnh18-6.fna.fbcdn.net/v/t1.6435-9/64316756_636428480100899_3769986863520022528_n.jpg?_nc_cat=104&ccb=1-7&_nc_sid=833d8c&_nc_eui2=AeGstoZp8S_zJRsmzaEDuiN37PvZ2se4MIjs-9nax7gwiFWpMe80UJCTHulfV_ITkxZEin_r01JDq595PEhR6sUO&_nc_ohc=1typE9YmtOsQ7kNvwEogzVi&_nc_oc=AdkSYbQjgMFXpwzVnDtMmbGasxvEPhUJtUAl1AywB2kp8XRNPXdCIEFVlonLbvdJ6us&_nc_zt=23&_nc_ht=z-p3-scontent.fpnh18-6.fna&_nc_gid=btUVxMWOyktHtFchjaDVNQ&oh=00_AfY6nizQL_p4b7zQvXAUp_pH2TegjhUSCKB0tIXF13xOiw&oe=68FD5435" style="width:100%">
+                    <h2>Nigh view.</h2>
+                    <p>Enjoy a romantic night out before bed
+.</p>
+                </div>
+            </div>
+
+            <div class="w3-half w3-container">
+                <div class="w3-topbar w3-border-orange">
+                    <img src="https://z-p3-scontent.fpnh18-4.fna.fbcdn.net/v/t1.6435-9/64541841_636428500100897_4958169654490038272_n.jpg?_nc_cat=102&ccb=1-7&_nc_sid=833d8c&_nc_eui2=AeEqqnRT23oV9uv1mKB3c2gQOGZYuPSlCSs4Zli49KUJK7Ac9PIej6qg3-jVFc4uUSkky-lD7olhewidLHDlDNbJ&_nc_ohc=XEM0QS7BVwwQ7kNvwHdINzd&_nc_oc=AdlJD7ix6AD_Oj-bPXFRP4t4DUc-Mz2RDKKxt_gNeeb2yRqxXeZUqduGXnNuE12XIz4&_nc_zt=23&_nc_ht=z-p3-scontent.fpnh18-4.fna&_nc_gid=T3ivD6qCjp5xiGl4Dsbj3A&oh=00_AfbHo-7J58-gG5cVIcz2wiuvuW5bqjpwpNOBaK3jrV2SGw&oe=68FD5EF1" style="width:100%">
+                    <h2>In the Evening.</h2>
+                    <p>Best recomendation to view sunset.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="w3-row w3-container" style="margin:50px 0">
+            <div class="w3-half w3-container">
+                <div class="w3-topbar w3-border-amber">
+                    <img src="https://refile.tnaot.com/image/2019/04/10/e1b699d8d10747d1bd1f4e01292f1ba7.jpg?x-oss-process=image/watermark,image_RS5wbmc_eC1vc3MtcHJvY2Vzcz1pbWFnZS9yZXNpemUsUF8yMA" style="width:100%">
+                    <h2>Best place for take photo for memorable.</h2>
+                    <p>Don't wait until it is too late.</p>
+                </div>
+            </div>
+
+            <div class="w3-half w3-container">
+                <div class="w3-topbar w3-border-amber">
+                    <img src="https://refile.tnaot.com/image/2019/04/10/22a888072ed24b3f9a303abb514f6c53.jpg?x-oss-process=image/watermark,image_RS5wbmc_eC1vc3MtcHJvY2Vzcz1pbWFnZS9yZXNpemUsUF8yMA" style="width:100%">
+                    <h2>Relaxing.</h2>
+                    <p>Reminds me of the best evening cycling venue.</p>
+                </div>
+            </div>
+        </div>
+        
+    </div> <footer class="bg-gray-800 text-gray-300 py-12 border-t border-gray-700">
+        <div class="container mx-auto px-4 grid grid-cols-1 md:grid-cols-4 gap-12" style="margin-left:340px;">
+            <div>
+                <h3 class="text-white text-2xl font-bold mb-4">Siem Reap Tourism</h3>
+                <p class="text-sm leading-relaxed">
+                    Explore the rich history and breathtaking beauty of Siem Reap, the gateway to the magnificent temples of Angkor.
+                </p>
+            </div>
+
+            <div>
+                <h3 class="text-white text-xl font-semibold mb-4">Explore</h3>
+                <ul class="space-y-2">
+                    <li><a href="#" class="hover:text-blue-400 transition-colors duration-300">Angkor Wat</a></li>
+                    <li><a href="#" class="hover:text-blue-400 transition-colors duration-300">Tonle Sap Lake</a></li>
+                    <li><a href="#" class="hover:text-blue-400 transition-colors duration-300">Phnom Kulen</a></li>
+                    <li><a href="#" class="hover:text-blue-400 transition-colors duration-300">Phare, The Circus</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h3 class="text-white text-xl font-semibold mb-4">Contact</h3>
+                <ul class="space-y-2">
+                    <li class="flex items-center space-x-2 hover:text-blue-400 transition-colors duration-30"><span class="text-blue-400"><i class="fas fa-phone"></i></span><span>(855) 81 816 685</span></li>
+                    <li class="flex items-center space-x-2 hover:text-blue-400 transition-colors duration-30"><span class="text-blue-400"><i class="fas fa-envelope"></i></span><span>phanrithy16@gmail.com</span></li>
+                    <li class="flex items-center space-x-2 hover:text-blue-400 transition-colors duration-30"><span class="text-blue-400"><i class="fas fa-map-marker-alt"></i></span><span>Siem Reap, Cambodia</span></li>
+                </ul>
+            </div>
+
+            <div>
+                <h3 class="text-white text-xl font-semibold mb-4">Follow Us</h3>
+                <div class="flex space-x-4">
+                    <a href="#" aria-label="Facebook" class="text-blue-400 hover:text-white transition-colors duration-300 text-2xl"><i class="fab fa-facebook-square"></i></a>
+                    <a href="#" aria-label="Twitter" class="text-blue-400 hover:text-white transition-colors duration-300 text-2xl"><i class="fab fa-twitter-square"></i></a>
+                    <a href="#" aria-label="Instagram" class="text-blue-400 hover:text-white transition-colors duration-300 text-2xl"><i class="fab fa-instagram-square"></i></a>
+                    <a href="#" aria-label="YouTube" class="text-blue-400 hover:text-white transition-colors duration-300 text-2xl"><i class="fab fa-youtube-square"></i></a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="container mx-auto px-4 mt-12 pt-6 border-t border-gray-700 text-center text-sm" style="margin-left:340px;">
+            &copy; 2025 Siem Reap Tourism. All rights reserved.
+        </div>
+    </footer>
+    <button id="back-to-top" class="fixed bottom-6 right-6 bg-blue-600 text-white p-3 rounded-full shadow-lg opacity-0 transition-opacity duration-300 hover:bg-blue-700 z-50">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+    
+    <script>
+    // Script to open and close W3.CSS sidebar
+    function w3_open() {
+        document.getElementById("mySidebar").style.display = "block";
+        document.getElementById("myOverlay").style.display = "block";
+    }
+    
+    function w3_close() {
+        document.getElementById("mySidebar").style.display = "none";
+        document.getElementById("myOverlay").style.display = "none";
+    }
+
+    // Modal Image Gallery for W3.CSS content
+    function onClick(element) {
+        document.getElementById("img01").src = element.src;
+        document.getElementById("modal01").style.display = "block";
+        var captionText = document.getElementById("caption");
+        captionText.innerHTML = element.alt;
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+
+        // Back to Top Button (Tailwind Logic)
+        const backToTop = document.getElementById('back-to-top');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                backToTop.classList.add('opacity-100');
+                backToTop.classList.remove('opacity-0');
+            } else {
+                backToTop.classList.remove('opacity-100');
+                backToTop.classList.add('opacity-0');
+            }
+        });
+        backToTop.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Mobile Menu Toggle (Tailwind Header Logic)
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.createElement('div');
+        mobileMenu.className = "mobile-menu fixed top-0 right-0 w-64 h-full bg-white shadow-lg p-6 z-50";
+        mobileMenu.innerHTML = `
+            <button id="close-mobile-menu" class="text-gray-800 text-2xl mb-6"><i class="fas fa-times"></i></button>
+            <ul class="space-y-4">
+                <li><a href="/Mainn/home.html" class="block text-lg font-medium text-gray-700 hover:text-blue-600">Home</a></li>
+                <li><a href="/Mainn/about_us.html" class="block text-lg font-medium text-gray-700 hover:text-blue-600">About Us</a></li>
+                <li><a href="#showcase" class="block text-lg font-medium text-gray-700 hover:text-blue-600">Culture Village</a></li>
+                <li><a href="#green-village" class="block text-lg font-medium text-gray-700 hover:text-blue-600">Green Village</a></li>
+            </ul>
+        `;
+        document.body.appendChild(mobileMenu);
+
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.add('active');
+        });
+
+        mobileMenu.addEventListener('click', (e) => {
+            if (e.target.id === "close-mobile-menu" || e.target.closest('a')) {
+                mobileMenu.classList.remove('active');
+            }
+        });
+    });
+</script>
+
+</body>
+</html>

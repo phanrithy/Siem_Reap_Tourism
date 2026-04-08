@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Siem Reap Tourism</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f5f5f5;
+        }
+        /* Custom scrollbar for vertical scrolling */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background-color: #f59e0b;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background-color: #e5e7eb;
+        }
+        /* Custom scrollbar for horizontal galleries */
+        .custom-scrollbar::-webkit-scrollbar {
+            height: 8px; /* Height for horizontal scrollbar */
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background-color: #f59e0b;
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background-color: #e5e7eb;
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        .fade-in.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .hidden {
+            display: none;
+        }
+
+        /* Image gallery container styles */
+        .image-gallery {
+            position: relative;
+            overflow: hidden;
+            border-radius: 1rem;
+        }
+        
+        .image-scroll-container {
+            display: flex;
+            overflow-x: auto;
+            scroll-behavior: smooth;
+            scrollbar-width: none; /* Firefox */
+            -ms-overflow-style: none; /* IE and Edge */
+        }
+        
+        .image-scroll-container::-webkit-scrollbar {
+            display: none; /* Chrome, Safari, Opera */
+        }
+        
+        .gallery-image {
+            min-width: 100%;
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+        
+        /* Scroll indicator */
+        .scroll-indicator {
+            position: absolute;
+            bottom: 4px;
+            right: 4px;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 8px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            backdrop-filter: blur(4px);
+        }
+        
+        .scroll-hint {
+            position: absolute;
+            top: 50%;
+            right: 16px;
+            transform: translateY(-50%);
+            background: rgba(0, 0, 0, 0.6);
+            color: white;
+            padding: 12px;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+            backdrop-filter: blur(4px);
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 0.7; transform: translateY(-50%) scale(1); }
+            50% { opacity: 1; transform: translateY(-50%) scale(1.1); }
+        }
+        
+    </style>
+</head>
+<body class="text-gray-800">
+  <header class="bg-white py-4 shadow-lg sticky top-0 z-40">
+    <div class="container mx-auto px-4 flex justify-between items-center">
+        <div class="text-3xl font-bold text-gray-800">
+            <a href="/Mainn/home.html">Siem Reap Tourism</a>
+        </div>
+
+        <nav class="hidden md:block">
+            <ul class="flex items-center space-x-6 lg:space-x-8">
+                <li><a href="/Mainn/home.html" class="text-gray-600 hover:text-blue-600 transition-colors duration-300 text-lg font-medium">Home</a></li>
+                <li class="relative group">
+                    <a href="#" class="text-gray-600 hover:text-blue-600 transition-colors duration-300 text-lg font-medium">Explore</a>
+                    <div class="absolute top-full left-1/2 -translate-x-1/2 hidden group-hover:block bg-white min-w-[160px] shadow-xl z-10 py-2 rounded-lg mt-2">
+                        <a href="/Mainn/natural.html" class="block px-4 py-2 text-gray-800 hover:bg-gray-100">Natural</a>
+                        <a href="/Mainn/culture.html" class="block px-4 py-2 text-gray-800 hover:bg-gray-100">Culture</a>
+                        <a href="/Mainn/modern.html" class="block px-4 py-2 text-gray-800 hover:bg-gray-100">Modern</a>
+                        <a href="/Mainn/innovative.html" class="block px-4 py-2 text-gray-800 hover:bg-gray-100">Innovative</a>
+                        <a href="/Mainn/hotel&food.html" class="block px-4 py-2 text-gray-800 hover:bg-gray-100">Hotel&Food</a>
+                    </div>
+                </li>
+                <li><a href="/Mainn/about_us.html" class="text-gary-600 hover:text-blue-600 transition-colors duration-300 text-lg font-medium">About Us</a></li>
+            </ul>
+        </nav>
+
+        <div class="flex items-center space-x-4">
+            <button id="mobile-menu-button" class="md:hidden text-gray-800 text-2xl">
+                <i class="fas fa-bars"></i>
+            </button>
+
+              <a href="#" class="hidden md:block">
+                <img src="https://i.pinimg.com/1200x/89/1b/85/891b85731c9aa43d9199f71365d5aae1.jpg" 
+                      alt="buddha Flag"
+                      class="w-14 h-auto object-cover hover:opacity-80 transition-opacity shadow-md">
+            </a>
+              <a href="#" class="hidden md:block">
+                <img src="https://flagcdn.com/w40/kh.png" 
+                      alt="Cambodia Flag"
+                      class="w-14 h-auto object-cover hover:opacity-80 transition-opacity shadow-md">
+            </a>
+            <a href="#" class="hidden md:block">
+                <img src="https://i.pinimg.com/1200x/e3/1c/2f/e31c2f6886c0747f08c428116ec30e6f.jpg" 
+                      alt="Royal Flag"
+                      class="w-14 h-auto object-cover hover:opacity-80 transition-opacity shadow-md">
+            </a>
+        </div>
+    </div>
+</header>
+
+<section id="questions" class="py-16 bg-gray-900 text-white">
+    <div class="container mx-auto px-4">
+        <h2 class="text-3xl font-bold text-center mb-8">Tell us about what you want in Your Trip</h2>
+        <form id="trip-form" class="space-y-4 max-w-3xl mx-auto">
+            <input type="text" placeholder="Your Name" class="w-full p-4 rounded-xl text-gray-800" required>
+            <input type="text" placeholder="Your Number of Members" class="w-full p-4 rounded-xl text-gray-800" required>
+            <input type="text" placeholder="Do you want to see breathtaking sunrise views over ancient temples?" class="w-full p-4 rounded-xl text-gray-800" required>
+            <input type="text" placeholder="Have you tried authentic Khmer food like Fish Amok or Nom Banh Chok?" class="w-full p-4 rounded-xl text-gray-800" required>
+            <input type="text" placeholder="Do you enjoy walking through lively night markets full of souvenirs and street food?" class="w-full p-4 rounded-xl text-gray-800" required>
+            <input type="text" placeholder="Would you like to ride a traditional tuk-tuk around a historic city?" class="w-full p-4 rounded-xl text-gray-800" required>
+            <input type="text" placeholder="Have you ever imagined exploring floating villages on the Tonle Sap Lake?" class="w-full p-4 rounded-xl text-gray-800" required>
+            <input type="text" placeholder="Have you ever dreamed of exploring the world's largest temple, Angkor Wat?" class="w-full p-4 rounded-xl text-gray-800" required>
+            <textarea placeholder="Your Question" class="w-full p-4 rounded-xl text-gray-800" rows="5" required></textarea>
+            <button type="submit" class="w-full bg-blue-600 text-white py-4 px-6 rounded-full font-bold hover:bg-blue-500">
+                Explore now
+            </button>
+        </form>
+    </div>
+</section>
+
+    <div id="main-content" class="hidden">
+        <section class="py-20 bg-white">
+            <div class="container mx-auto px-4 max-w-7xl">
+                <div class="flex justify-start mb-8">
+                    <button id="back-to-form-btn" class="bg-gray-200 text-gray-800 py-2 px-4 rounded-full font-semibold hover:bg-gray-300 transition-colors duration-300">
+                        <i class="fas fa-arrow-left mr-2"></i> Back
+                    </button>
+                </div>
+                <h2 class="text-4xl font-bold text-center mb-16 fade-in">Your Perfect Siem Reap Itinerary Awaits!</h2>
+                
+                <div class="flex flex-col md:flex-row items-center gap-12 mb-20 fade-in">
+                    <div class="md:w-1/2">
+                        <div class="image-gallery shadow-2xl">
+                            <div class="image-scroll-container">
+                                <img src="https://media-cdn.tripadvisor.com/media/attractions-splice-spp-720x480/06/70/63/fe.jpg" alt="Angkor Wat at Sunrise" class="gallery-image">
+                                <img src="https://www.scope.travel/static/c51d7e81e10f2b130351e33cb76471c4/fa127/bayon-temple-siem-reap-angkor-wat-cambodia-face-temple-whole-picture.jpg" alt="Bayon Temple smiling faces" class="gallery-image">
+                                <img src="https://travelthruhistory.com/wp-content/uploads/2008/05/angkor-temple-tree.jpg" alt="Ta Prohm temple with tree roots" class="gallery-image">
+                                <img src="https://files.intocambodia.org/content/small/803ed6899fcb4ebdbefaa9fedd358b68.jpg" alt="Banteay Srei temple carvings" class="gallery-image">
+                            </div>
+                            <div class="scroll-indicator">
+                                <i class="fas fa-images"></i>
+                                <span>4 photos</span>
+                            </div>
+                            <div class="scroll-hint">
+                                <i class="fas fa-chevron-right"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="md:w-1/2 text-center md:text-left">
+                        <h3 class="text-3xl font-bold mb-4">The Majestic Temples of Angkor</h3>
+                        <p class="text-gray-600 text-lg">
+                            Your journey must begin at the heart of the Khmer Empire. See the unforgettable sunrise over **Angkor Wat**, explore the colossal, smiling faces of **Bayon Temple** in Angkor Thom, and channel your inner explorer at the 'Tomb Raider' temple, **Ta Prohm**, where jungle trees embrace ancient stones. For a deeper dive, venture out to the pink sandstone masterpiece of **Banteay Srei** or the sprawling, un-restored Beng Mealea.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="flex flex-col md:flex-row-reverse items-center gap-12 mb-20 fade-in">
+                    <div class="md:w-1/2">
+                        <div class="image-gallery shadow-2xl">
+                            <div class="image-scroll-container">
+                                <img src="https://cf.bstatic.com/xdata/images/hotel/max1024x768/582187680.jpg?k=8ccd3bb90891408b7706122817f19099ed5a2d779ebfb713e8e0b178ef54adba&o=&hp=1" alt="Luxury hotel pool in a tropical setting" class="gallery-image">
+                                <img src="https://www.khmermansion.com/userfiles/slide/107.jpg" alt="Elegant hotel lobby Siem Reap" class="gallery-image">
+                                <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/10/7e/f6/ba/premier-suite.jpg?w=900&h=500&s=1" alt="Boutique hotel room Siem Reap" class="gallery-image">
+                                <img src="https://cf.bstatic.com/xdata/images/hotel/max1024x768/743699488.jpg?k=d9526c703bfa9e294272ceca0e4aaadcec3727e247509dcd1b3f2f47014c5439&o=&hp=1" alt="Relaxing resort garden Siem Reap" class="gallery-image">
+                            </div>
+                            <div class="scroll-indicator">
+                                <i class="fas fa-bed"></i>
+                                <span>4 hotels</span>
+                            </div>
+                            <div class="scroll-hint">
+                                <i class="fas fa-chevron-right"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="md:w-1/2 text-center md:text-left">
+                        <h3 class="text-3xl font-bold mb-4">Your Oasis: Accommodation in Siem Reap</h3>
+                        <p class="text-gray-600 text-lg">
+                            From colonial luxury to chic, affordable boutiques, Siem Reap has a stay for every traveler. Indulge at five-star resorts like **Park Hyatt Siem Reap** or **Shinta Mani Angkor**. For great value and charm, look into properties like **Golden Temple Residence** or **Central Suite Residence**. Many offer tranquil pools and exceptional Khmer hospitality—the perfect retreat after a day of temple exploration.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="flex flex-col md:flex-row items-center gap-12 fade-in">
+                    <div class="md:w-1/2">
+                        <div class="image-gallery shadow-2xl">
+                            <div class="image-scroll-container">
+                                <img src="https://spicebreeze.com/wp-content/uploads/2018/11/amok.jpg" alt="Traditional Cambodian Fish Amok dish served in a banana leaf" class="gallery-image">
+                                <img src="https://spicygelato.kitchen/wp-content/uploads/2022/05/PXL_20210820_195520489-1024x768.jpg" alt="Cambodian Beef Lok Lak dish" class="gallery-image">
+                                <img src="https://eacnews.asia/uploads/images/1680663222_d9fa501408f11ebc7c44.jpg" alt="Nom Banh Chok Khmer noodles" class="gallery-image">
+                                <img src="https://www.sharingthewander.com/wp-content/uploads/2023/09/Food-Tour-Grill-920x690.jpg" alt="Street food vendor in Siem Reap" class="gallery-image">
+                            </div>
+                            <div class="scroll-indicator">
+                                <i class="fas fa-utensils"></i>
+                                <span>4 dishes</span>
+                            </div>
+                            <div class="scroll-hint">
+                                <i class="fas fa-chevron-right"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="md:w-1/2 text-center md:text-left">
+                        <h3 class="text-3xl font-bold mb-4">Savoring Authentic Khmer Cuisine</h3>
+                        <p class="text-gray-600 text-lg">
+                            The food scene is a highlight! You must try **Fish Amok**, Cambodia's national dish—a creamy, mild fish curry steamed in a banana leaf. Don't miss **Beef Lok Lak**, tender stir-fried beef served with a signature lime and pepper dipping sauce. For breakfast, seek out a local vendor for **Nom Banh Chok** (Khmer noodles). For an upscale experience, consider dining at a renowned restaurant like **Cuisine Wat Damnak**.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+       
+        <section class="py-20 bg-white">
+            <div class="container mx-auto px-4 max-w-7xl">
+                <h2 class="text-4xl font-bold text-center mb-16 fade-in">Visitor's Gallery: Moments in Siem Reap</h2>
+                <div class="columns-1 sm:columns-2 md:columns-3 lg:columns-4 gap-4 space-y-4">
+                    <img src="https://cdn.getyourguide.com/image/format=auto,fit=crop,gravity=auto,quality=60,width=450,height=450,dpr=2/tour_img/262978fb9b78dfcbfa563f40dcdee2e943d954d776cb4beaec2eba856331a069.jpeg" alt="Angkor Wat reflected in water" class="w-full rounded-lg shadow-md transition-transform duration-300 hover:scale-105 cursor-pointer fade-in">
+                    <img src="https://srgroupcambodia.wordpress.com/wp-content/uploads/2018/01/fb_img_1517326233583.jpg" alt="Smiling faces carved on Bayon Temple" class="w-full rounded-lg shadow-md transition-transform duration-300 hover:scale-105 cursor-pointer fade-in">
+                    <img src="https://www.visit-angkor.org/wp-content/uploads/2012/06/ta-prohm-tetramelaceae.jpg" alt="Tree roots growing over Ta Prohm Temple" class="w-full rounded-lg shadow-md transition-transform duration-300 hover:scale-105 cursor-pointer fade-in">
+                    <img src="https://cdn.getyourguide.com/image/format=auto,fit=crop,gravity=auto,quality=60,width=450,height=450,dpr=2/tour_img/2f5b812d9cb4d111ef87641d44d4a6e155619d0834b54ec0b4de0637978284e5.jpeg" alt="Stilt houses in a Tonle Sap floating village" class="w-full rounded-lg shadow-md transition-transform duration-300 hover:scale-105 cursor-pointer fade-in">
+                    <img src="https://cdn.getyourguide.com/image/format=auto,fit=crop,gravity=auto,quality=60,width=450,height=450,dpr=2/tour_img/f558da8fb42a9554b89be1046644d1779e174991c1835c5c278b6b2cf95b82b0.jpg" alt="A tourist riding a traditional tuk-tuk" class="w-full rounded-lg shadow-md transition-transform duration-300 hover:scale-105 cursor-pointer fade-in">
+                    <img src="https://www.indochinavoyages.com/wp-content/uploads/2016/10/Amok-fish-sauce-wrapped-in-a-banana-leaf-is-famous-in-Siem-Reap%E2%80%99s-streets.jpg" alt="A dish of traditional Fish Amok" class="w-full rounded-lg shadow-md transition-transform duration-300 hover:scale-105 cursor-pointer fade-in">
+                    <img src="https://files.intocambodia.org/wp-content/uploads/2024/08/17082608/Bakheng-Temple-3-960x640.jpg" alt="Phom pakheng" class="w-full rounded-lg shadow-md transition-transform duration-300 hover:scale-105 cursor-pointer fade-in">
+                    <img src="https://c8.alamy.com/comp/HXF53G/tourists-in-the-prasat-banteay-srei-temple-siem-reap-cambodia-HXF53G.jpg" alt="Detailed carvings at Banteay Srei Temple" class="w-full rounded-lg shadow-md transition-transform duration-300 hover:scale-105 cursor-pointer fade-in">
+                    <img src="https://www.remotelands.com/travelogues/app/uploads/2020/02/Cambodian-Circus-2.jpg" alt="Acrobats performing at Phare, The Cambodian Circus" class="w-full rounded-lg shadow-md transition-transform duration-300 hover:scale-105 cursor-pointer fade-in">
+                       <img src="https://i0.wp.com/zimminaroundtheworld.com/wp-content/uploads/2025/06/DSC_3293.jpg?resize=1140%2C758&ssl=1" alt="Angkor Wat reflected in water" class="w-full rounded-lg shadow-md transition-transform duration-300 hover:scale-105 cursor-pointer fade-in">
+                    <img src="https://wanderlustphotosblog.com/wp-content/uploads/2024/02/Siem-Reap-Cambodia-Guide-3203.webp" alt="Smiling faces carved on Bayon Temple" class="w-full rounded-lg shadow-md transition-transform duration-300 hover:scale-105 cursor-pointer fade-in">
+                    <img src="https://travelbud.com/hs-fs/hubfs/Imported_Blog_Media/15492443_10212043864080735_4607653522210762140_n-e1533636936443.jpg?width=695&height=463&name=15492443_10212043864080735_4607653522210762140_n-e1533636936443.jpg" alt="Tree roots growing over Ta Prohm Temple" class="w-full rounded-lg shadow-md transition-transform duration-300 hover:scale-105 cursor-pointer fade-in">
+                    <img src="https://asialegend.travel/wp-content/uploads/2022/08/Highlights-of-Cambodia-6-Days-5-Nights.jpg" alt="Stilt houses in a Tonle Sap floating village" class="w-full rounded-lg shadow-md transition-transform duration-300 hover:scale-105 cursor-pointer fade-in">
+                    <img src="https://st4.depositphotos.com/3531125/26843/i/1600/depositphotos_268434506-stock-photo-cambodia-siem-reap-city-pub.jpg" alt="A tourist riding a traditional tuk-tuk" class="w-full rounded-lg shadow-md transition-transform duration-300 hover:scale-105 cursor-pointer fade-in">
+                    <img src="https://www.ensquaredaired.com/wp-content/uploads/2020/06/Siem-Reap-Travel-Blog-1.jpg" alt="A dish of traditional Fish Amok" class="w-full rounded-lg shadow-md transition-transform duration-300 hover:scale-105 cursor-pointer fade-in">
+                    <img src="https://media.istockphoto.com/id/1429387935/photo/cambodia-siem-reap-the-archaeological-park-of-angkor-banteay-srei-temple.jpg?s=612x612&w=0&k=20&c=SO_2cQoKvLnbwWokt3owXA1wsZldVpdDwsIH61WnVkw=" alt="Phom pakheng" class="w-full rounded-lg shadow-md transition-transform duration-300 hover:scale-105 cursor-pointer fade-in">
+                    <img src="https://media.tacdn.com/media/attractions-splice-spp-674x446/06/f2/71/8a.jpg" alt="Detailed carvings at Banteay Srei Temple" class="w-full rounded-lg shadow-md transition-transform duration-300 hover:scale-105 cursor-pointer fade-in">
+                    <img src="https://media2.thrillophilia.com/images/photos/000/212/950/original/1598427052_shutterstock_1746840125.jpg?width=490&height=435" alt="Acrobats performing at Phare, The Cambodian Circus" class="w-full rounded-lg shadow-md transition-transform duration-300 hover:scale-105 cursor-pointer fade-in">
+                </div>
+            </div>
+        </section>
+    </div>
+
+        <footer class="bg-gray-800 text-gray-300 py-12 border-t border-gray-700">
+        <div class="container mx-auto px-4 grid grid-cols-1 md:grid-cols-4 gap-12">
+            <div>
+                <h3 class="text-white text-2xl font-bold mb-4">Siem Reap Tourism</h3>
+                <p class="text-sm leading-relaxed">
+                    Explore the rich history and breathtaking beauty of Siem Reap, the gateway to the magnificent temples of Angkor.
+                </p>
+            </div>
+
+            <div>
+                <h3 class="text-white text-xl font-semibold mb-4">Explore</h3>
+                <ul class="space-y-2">
+                    <li><a href="#" class="hover:text-blue-400 transition-colors duration-300">Angkor Wat</a></li>
+                    <li><a href="#" class="hover:text-blue-400 transition-colors duration-300">Tonle Sap Lake</a></li>
+                    <li><a href="#" class="hover:text-blue-400 transition-colors duration-300">Phnom Kulen</a></li>
+                    <li><a href="#" class="hover:text-blue-400 transition-colors duration-300">Phare, The Circus</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h3 class="text-white text-xl font-semibold mb-4">Contact</h3>
+                <ul class="space-y-2">
+                    <li class="flex items-center space-x-2 hover:text-blue-400 transition-colors duration-30"><span class="text-blue-400"><i class="fas fa-phone"></i></span><span>(855) 81 816 685</span></li>
+                    <li class="flex items-center space-x-2 hover:text-blue-400 transition-colors duration-30"><span class="text-blue-400"><i class="fas fa-envelope"></i></span><span>phanrithy16@gmail.com</span></li>
+                    <li class="flex items-center space-x-2 hover:text-blue-400 transition-colors duration-30"><span class="text-blue-400"><i class="fas fa-map-marker-alt"></i></span><span>Siem Reap, Cambodia</span></li>
+                </ul>
+            </div>
+
+            <div>
+                <h3 class="text-white text-xl font-semibold mb-4">Follow Us</h3>
+                <div class="flex space-x-4">
+                    <a href="#" aria-label="Facebook" class="text-blue-400 hover:text-white transition-colors duration-300 text-2xl"><i class="fab fa-facebook-square"></i></a>
+                    <a href="#" aria-label="Twitter" class="text-blue-400 hover:text-white transition-colors duration-300 text-2xl"><i class="fab fa-twitter-square"></i></a>
+                    <a href="#" aria-label="Instagram" class="text-blue-400 hover:text-white transition-colors duration-300 text-2xl"><i class="fab fa-instagram-square"></i>
+                    <a href="#" aria-label="YouTube" class="text-blue-400 hover:text-white transition-colors duration-300 text-2xl"><i class="fab fa-youtube-square"></i></a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="container mx-auto px-4 mt-12 pt-6 border-t border-gray-700 text-center text-sm">
+            &copy; 2025 Siem Reap Tourism. All rights reserved.
+        </div>
+    </footer>
+
+    <button id="back-to-top" class="fixed bottom-6 right-6 bg-blue-600 text-white p-3 rounded-full shadow-lg opacity-0 transition-opacity duration-300 hover:bg-blue-700">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+
+  <div id="image-modal" class="modal fixed inset-0 bg-black bg-opacity-80 z-50 flex items-center justify-center hidden">
+        <div class="relative max-w-4xl w-full mx-4">
+            <button id="close-modal" class="absolute -top-12 right-0 text-white text-3xl">
+                <i class="fas fa-times"></i>
+            </button>
+            <img id="modal-image" src="" alt="" class="w-full h-auto max-h-screen object-contain">
+        </div>
+    </div>
+
+
+    <script>
+        // Smooth scroll animations
+        document.addEventListener('DOMContentLoaded', () => {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                    }
+                });
+            }, {
+                threshold: 0.1
+            });
+
+            document.querySelectorAll('.fade-in').forEach(element => {
+                observer.observe(element);
+            });
+
+            // Hide scroll hints after user starts scrolling
+            const galleries = document.querySelectorAll('.image-scroll-container');
+            galleries.forEach(gallery => {
+                gallery.addEventListener('scroll', function() {
+                    const hint = this.parentElement.querySelector('.scroll-hint');
+                    if (hint && this.scrollLeft > 10) {
+                        hint.style.opacity = '0';
+                        setTimeout(() => hint.style.display = 'none', 300);
+                    }
+                });
+            });
+        });
+
+        // Form submission handler
+        document.getElementById('trip-form').addEventListener('submit', function(event) {
+            event.preventDefault(); // Prevents the default form submission behavior
+
+            // Hide the form section
+            document.getElementById('questions').classList.add('hidden');
+
+            // Show the main content
+            const mainContent = document.getElementById('main-content');
+            mainContent.classList.remove('hidden');
+
+            // Optionally, scroll to the top of the new content
+            mainContent.scrollIntoView({ behavior: 'smooth' });
+        });
+
+        // Back to form button handler
+        document.getElementById('back-to-form-btn').addEventListener('click', function() {
+            // Hide the main content
+            document.getElementById('main-content').classList.add('hidden');
+            
+            // Show the form section
+            const questionsSection = document.getElementById('questions');
+            questionsSection.classList.remove('hidden');
+
+            // Scroll back to the form
+            questionsSection.scrollIntoView({ behavior: 'smooth' });
+        });
+
+        // Back to top button functionality
+        const backToTopButton = document.getElementById('back-to-top');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                backToTopButton.classList.add('opacity-100');
+                backToTopButton.classList.remove('opacity-0');
+            } else {
+                backToTopButton.classList.add('opacity-0');
+                backToTopButton.classList.remove('opacity-100');
+            }
+        });
+        backToTopButton.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    </script>
+</body>
+</html>

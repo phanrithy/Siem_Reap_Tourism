@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Siem Reap Tourism</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        
+        /* Custom styles */
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        .card-image-container {
+            scrollbar-width: none; /* Firefox */
+        }
+        
+        .card-image-container::-webkit-scrollbar {
+            display: none; /* Chrome, Safari, Edge */
+        }
+        
+        /* Mobile menu animation */
+        .mobile-menu {
+            transform: translateX(100%);
+            transition: transform 0.3s ease-in-out;
+        }
+        
+        .mobile-menu.active {
+            transform: translateX(0);
+        }
+        
+        /* Loading animation */
+        .loader {
+            border-top-color: #3b82f6;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Modal animation */
+        .modal {
+            transition: opacity 0.3s ease;
+        }
+        .slideshow-container { position: relative; overflow: hidden; }
+    .slide { transition: opacity 1s ease-in-out; }
+    .mobile-menu { transform: translateX(100%); transition: transform 0.3s ease; }
+    .mobile-menu.active { transform: translateX(0); }
+        
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-900 font-sans">
+
+
+    <header class="bg-white py-4 shadow-lg sticky top-0 z-40">
+    <div class="container mx-auto px-4 flex justify-between items-center">
+        <div class="text-3xl font-bold text-gray-800">
+            <a href="/Mainn/home.html">Siem Reap Tourism</a>
+        </div>
+
+        <nav class="hidden md:block">
+            <ul class="flex items-center space-x-6 lg:space-x-8">
+                <li><a href="/Mainn/home.html" class="text-blue-600 hover:text-blue-600 transition-colors duration-300 text-lg font-medium">Home</a></li>
+                <li class="relative group">
+                    <a href="#" class="text-gray-600 hover:text-blue-600 transition-colors duration-300 text-lg font-medium">Explore</a>
+                    <div class="absolute top-full left-1/2 -translate-x-1/2 hidden group-hover:block bg-white min-w-[160px] shadow-xl z-10 py-2 rounded-lg mt-2">
+                        <a href="/explore/natural.html" class="block px-4 py-2 text-gray-800 hover:bg-gray-100">Natural</a>
+                        <a href="/explore/culture.html" class="block px-4 py-2 text-gray-800 hover:bg-gray-100">Culture</a>
+                        <a href="/explore/modern.html" class="block px-4 py-2 text-gray-800 hover:bg-gray-100">Modern</a>
+                        <a href="/explore/innovative.html" class="block px-4 py-2 text-gray-800 hover:bg-gray-100">Innovative</a>
+                        <a href="/explore/hotel&food.html" class="block px-4 py-2 text-gray-800 hover:bg-gray-100">Hotel&Food</a>
+                    </div>
+                </li>
+                <li><a href="/about_us/about_us.html" class="text-gary-600 hover:text-blue-600 transition-colors duration-300 text-lg font-medium">About Us</a></li>
+            </ul>
+        </nav>
+
+        <div class="flex items-center space-x-4">
+            <button id="mobile-menu-button" class="md:hidden text-gray-800 text-2xl">
+                <i class="fas fa-bars"></i>
+            </button>
+
+              <a href="#" class="hidden md:block">
+                <img src="https://i.pinimg.com/1200x/89/1b/85/891b85731c9aa43d9199f71365d5aae1.jpg" 
+                     alt="buddha Flag"
+                     class="w-14 h-auto object-cover hover:opacity-80 transition-opacity shadow-md">
+            </a>
+              <a href="#" class="hidden md:block">
+                <img src="https://flagcdn.com/w40/kh.png" 
+                     alt="Cambodia Flag"
+                     class="w-14 h-auto object-cover hover:opacity-80 transition-opacity shadow-md">
+            </a>
+            <a href="#" class="hidden md:block">
+                <img src="https://i.pinimg.com/1200x/e3/1c/2f/e31c2f6886c0747f08c428116ec30e6f.jpg" 
+                     alt="Royal Flag"
+                     class="w-14 h-auto object-cover hover:opacity-80 transition-opacity shadow-md">
+            </a>
+        </div>
+    </div>
+</header>
+
+    
+    <main class="relative w-full h-screen overflow-hidden text-white">
+        <div id="slideshow-container" class="w-full h-full">
+            <div class="slide absolute inset-0 bg-cover bg-center transition-opacity duration-1000 ease-in-out opacity-0" 
+                 style="background-image: url('https://i.pinimg.com/1200x/bb/43/79/bb43798b86bf9f754b361465424af9a2.jpg');"></div>
+            <div class="slide absolute inset-0 bg-cover bg-center transition-opacity duration-1000 ease-in-out opacity-0" 
+                 style="background-image: url('https://d36tnp772eyphs.cloudfront.net/blogs/1/2019/07/Preah-Neak-Pean-Siem-Reap-Cambodia.jpg');"></div>
+            <div class="slide absolute inset-0 bg-cover bg-center transition-opacity duration-1000 ease-in-out opacity-0" 
+                 style="background-image: url('https://i.pinimg.com/1200x/ca/a8/b3/caa8b38d068e83e3bcd48cf64a16e5b7.jpg');"></div>
+            <div class="slide absolute inset-0 bg-cover bg-center transition-opacity duration-1000 ease-in-out opacity-0" 
+                 style="background-image: url('https://cdn.kimkim.com/files/a/images/cd02bdc6983f0ff5f669f47108e95b50f2d74b3e/original-34ce47866c85d9d8536f898e1097618b.jpg');"></div>
+        </div>
+        
+        <div class="absolute inset-0 flex flex-col justify-center items-center text-center p-8 bg-black bg-opacity-40">
+            <h2 class="text-5xl md:text-7xl font-bold mb-4 drop-shadow-lg">Discover the Heart of Cambodia</h2>
+            <p class="text-xl md:text-2xl mb-8 drop-shadow-lg max-w-2xl">
+                Your Gateway to the Ancient Khmer Kingdom.
+            </p>
+            <div class="mt-10 flex justify-center space-x-4">
+                <a href="/feature/Explore_your_trip.html" class="bg-blue-600 text-white py-4 px-8 rounded-md font-bold hover:bg-white hover:text-blue-600 transition-colors" target="_blank">
+                    Explore Your Trip
+                </a>
+                <a href="/feature/plan_your-trip.html" class="bg-blue-600 text-white py-4 px-8 rounded-md font-bold hover:bg-white hover:text-blue-600 transition-colors" target="_blank">
+                    Plan Your Trip
+                </a>
+            </div>
+            <div class="absolute bottom-10 flex space-x-4">
+                <button id="prevBtn" class="bg-white text-gray-800 p-4 rounded-full shadow-lg hover:bg-gray-200 transition-colors">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <button id="nextBtn" class="bg-white text-gray-800 p-4 rounded-full shadow-lg hover:bg-gray-200 transition-colors">
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+
+            </div>
+        </div>
+    </main>
+
+<section class="py-20 bg-white">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">Why Choose Siem Reap?</h2>
+            <p class="text-gray-600 text-lg max-w-2xl mx-auto mb-12">
+                Siem Reap is more than just Angkor Wat; it's a vibrant destination rich in culture, nature, and innovation.
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Benefit Card 1 -->
+                <div class="bg-gray-100 p-8 rounded-xl shadow-md card-hover-effect transform transition duration-300 hover:scale-105">
+                    <div class="text-blue-600 text-4xl mb-4"><i class="fas fa-landmark"></i></div>
+                    <h3 class="text-xl font-semibold mb-2 text-gray-800">Ancient Wonders</h3>
+                    <p class="text-gray-600">Explore the majestic temples of Angkor, a UNESCO World Heritage site that tells the story of the Khmer Empire.</p>
+                </div>
+                <!-- Benefit Card 2 -->
+                <div class="bg-gray-100 p-8 rounded-xl shadow-md card-hover-effect transform transition duration-300 hover:scale-105">
+                    <div class="text-blue-600 text-4xl mb-4"><i class="fas fa-seedling"></i></div>
+                    <h3 class="text-xl font-semibold mb-2 text-gray-800">Natural Beauty</h3>
+                    <p class="text-gray-600">Discover lush landscapes, serene rice paddies, and the vibrant life on the floating villages of Tonle Sap Lake.</p>
+                </div>
+                <!-- Benefit Card 3 -->
+                <div class="bg-gray-100 p-8 rounded-xl shadow-md card-hover-effect transform transition duration-300 hover:scale-105">
+                    <div class="text-blue-600 text-4xl mb-4"><i class="fas fa-utensils"></i></div>
+                    <h3 class="text-xl font-semibold mb-2 text-gray-800">Culinary Delights</h3>
+                    <p class="text-gray-600">Indulge in a fusion of traditional Khmer flavors and modern cuisine, from street food to fine dining.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="py-20 bg-gray-200 ">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center text-blue-600 mb-12">What Visitors Say</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-white p-8 rounded-2xl shadow-xl border-t-4 border-blue-600 card-hover-effect transform transition duration-300 hover:scale-105">
+                  
+                    <p class="text-gray-700 mb-6 leading-relaxed">"Siem Reap exceeded all my expectations. The temples were breathtaking and the people were incredibly friendly."</p>
+                    <div class="flex items-center">
+                        <div class="w-14 h-14 bg-blue-600 rounded-full flex items-center justify-center mr-4 shadow-md">
+                            <span class="text-white font-bold text-lg">JS</span>
+                        </div>
+                        <div>
+                            <h4 class="text-gray-900 font-semibold text-lg">John Smith</h4>
+                            <p class="text-gray-500 text-sm">From USA</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white p-8 rounded-2xl shadow-xl border-t-4 border-blue-600 card-hover-effect transform transition duration-300 hover:scale-105">
+                  
+                    <p class="text-gray-700 mb-6 leading-relaxed">"The food, culture, and history of Siem Reap left a lasting impression on me. Can't wait to visit again!"</p>
+                    <div class="flex items-center">
+                        <div class="w-14 h-14 bg-blue-600 rounded-full flex items-center justify-center mr-4 shadow-md">
+                            <span class="text-white font-bold text-lg">ML</span>
+                        </div>
+                        <div>
+                            <h4 class="text-gray-900 font-semibold text-lg">Maria Lopez</h4>
+                            <p class="text-gray-500 text-sm">From Spain</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white p-8 rounded-2xl shadow-xl border-t-4 border-blue-600 card-hover-effect transform transition duration-300 hover:scale-105">
+                   
+                    <p class="text-gray-700 mb-6 leading-relaxed">"Angkor Wat at sunrise was a spiritual experience. The guides were knowledgeable and made our trip memorable."</p>
+                    <div class="flex items-center">
+                        <div class="w-14 h-14 bg-blue-600 rounded-full flex items-center justify-center mr-4 shadow-md">
+                            <span class="text-white font-bold text-lg">DT</span>
+                        </div>
+                        <div>
+                            <h4 class="text-gray-900 font-semibold text-lg">David Tanaka</h4>
+                            <p class="text-gray-500 text-sm">From Japan</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+     <!-- Share Experience -->
+  <section class="py-16 bg-white transform transition duration-300 hover:scale-105">
+    <div class="container mx-auto px-6 text-center">
+      <h2 class="text-3xl font-bold mb-10">Share Experience</h2>
+      <div id="testimonials-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div id="testimonials-loading" class="col-span-full text-gray-500">Loading reviews...</div>
+      </div>
+      <form id="testimonial-form" class="mt-10 max-w-lg mx-auto bg-gray-100 p-6 rounded-xl shadow">
+        <input type="text" id="name" placeholder="Your Name" class="w-full p-3 mb-3 rounded" required>
+        <input type="text" id="location" placeholder="Your Location" class="w-full p-3 mb-3 rounded" required>
+        <textarea id="review" placeholder="Your Review" class="w-full p-3 mb-3 rounded" required></textarea>
+        <button class="w-full bg-blue-600 text-white py-3 rounded hover:bg-blue-700 transition">Submit Review</button>
+        <p id="user-id" class="mt-3 text-green-600"></p>
+      </form>
+    </div>
+  </section>
+
+    <section id="gallery" class="bg-gray-100 py-16">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center text-blue-600 mb-10">Explore Beautiful Siem Reap</h2>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 ">
+
+                <div class="card sm:col-span-2 h-96 relative overflow-hidden rounded-lg shadow-lg group">
+                    <div class="card-image-container flex overflow-x-auto overflow-hidden h-full snap-x snap-mandatory">
+                        <img src="https://visitlocaltravel.com/blog/wp-content/uploads/2023/12/Siem-Reap-Pub-Street.png" 
+                             alt="Pub Street nightlife" 
+                             class="w-full h-full object-cover flex-shrink-0 snap-center">
+                        <img src="https://angkorfocus.com/userfiles/thumbs/new-Angkor-Night-Market.jpg" 
+                             alt="Night Market" 
+                             class="w-full h-full object-cover flex-shrink-0 snap-center">
+                        <img src="https://www.experienceparkhyattsiemreap.com/wp-content/uploads/2021/03/Pub-Street-1024x576-1.jpg" 
+                             alt="Siem Reap Street" 
+                             class="w-full h-full object-cover flex-shrink-0 snap-center">
+                        <img src="https://asset.cambodia.gov.kh/tourism/2024/09/460633219_844851247794452_7642984889149458342_n-1-768x512.jpg" 
+                             alt="Siem Reap Street" 
+                             class="w-full h-full object-cover flex-shrink-0 snap-center">
+                    </div>
+                    <div class="absolute bottom-16 left-1/2 transform -translate-x-1/2 flex space-x-2">
+                        <div class="w-3 h-3 rounded-full bg-white opacity-50"></div>
+                        <div class="w-3 h-3 rounded-full bg-white opacity-50"></div>
+                        <div class="w-3 h-3 rounded-full bg-white opacity-50"></div>
+                    </div>
+                    <div class="absolute bottom-0 bg-black bg-opacity-60 w-full p-4">
+                        <h3 class="text-xl text-white font-bold">Vibrant Nightlife</h3>
+                        <p class="text-sm text-gray-200">ភ្លើងចម្រុះពណ៌, កន្លែងកម្សាន្តផ្សេងៗ។</p>
+                    </div>
+                    <button class="image-fullscreen absolute top-4 right-4 bg-black bg-opacity-50 text-white p-2 rounded-full opacity-0 group-hover:opacity-100 transition-opacity">
+                        <i class="fas fa-expand"></i>
+                    </button>
+                </div>
+
+                <div class="card h-90 relative overflow-hidden rounded-lg shadow-lg group">
+                    <div class="card-image-container flex overflow-x-auto h-full snap-x snap-mandatory">
+                        <img src="https://i.pinimg.com/1200x/9a/8e/e7/9a8ee73a9b89e659d53e79499aac5c47.jpg" 
+                             alt="Angkor Wat" 
+                             class="w-full h-full object-cover flex-shrink-0 snap-center">
+                        <img src="https://i.pinimg.com/736x/ad/9d/42/ad9d42e1a58cea237b7b6da03c00305c.jpg" 
+                             alt="Bayon Temple" 
+                             class="w-full h-full object-cover flex-shrink-0 snap-center">
+                        <img src="https://i.pinimg.com/1200x/3c/5e/47/3c5e47e0f3fc7c08f96f318bbce5dc0e.jpg" 
+                             alt="Ta Prohm" 
+                             class="w-full h-full object-cover flex-shrink-0 snap-center">
+                          <img src="https://i.pinimg.com/736x/9b/e1/21/9be121c273bb89b77b5b56d6650a7ee1.jpg" 
+                             alt="Ta Prohm" 
+                             class="w-full h-full object-cover flex-shrink-0 snap-center">
+                    </div>
+                    <div class="absolute bottom-16 left-1/2 transform -translate-x-1/2 flex space-x-2">
+                        <div class="w-3 h-3 rounded-full bg-white opacity-50"></div>
+                        <div class="w-3 h-3 rounded-full bg-white opacity-50"></div>
+                        <div class="w-3 h-3 rounded-full bg-white opacity-50"></div>
+                    </div>
+                    <div class="absolute bottom-0 bg-black bg-opacity-60 w-full p-4">
+                        <h3 class="text-xl text-white font-bold">Ancient Temples</h3>
+                        <p class="text-sm text-gray-200">ប្រាសាទបុរាណ, ប្រវត្តិសាស្ត្រដ៏អស្ចារ្យ។</p>
+                    </div>
+                    <button class="image-fullscreen absolute top-4 right-4 bg-black bg-opacity-50 text-white p-2 rounded-full opacity-0 group-hover:opacity-100 transition-opacity">
+                        <i class="fas fa-expand"></i>
+                    </button>
+                </div>
+
+                <div class="card h-90 relative overflow-hidden rounded-lg shadow-lg group">
+                    <div class="card-image-container flex overflow-x-auto h-full snap-x snap-mandatory">
+                        <img src="https://i.pinimg.com/1200x/b8/5b/0d/b85b0d3896a7503e5b0ae2bd0d63af62.jpg" 
+                             alt="Floating Village" 
+                             class="w-full h-full object-cover flex-shrink-0 snap-center">
+                        <img src="https://turuhi.com/storage/story/Title-Cambodia-Floating-Village.jpeg" 
+                             alt="Floating Houses" 
+                             class="w-full h-full object-cover flex-shrink-0 snap-center">
+                        <img src="https://southeastasiabackpacker.com/wp-content/uploads/2019/06/Mangroves-of-Kampong-Phluk.jpg" 
+                             alt="Fishing Village" 
+                             class="w-full h-full object-cover flex-shrink-0 snap-center">
+                         <img src="https://privateangkorwattour.com/wp-content/uploads/floating-village-siem-reap.jpg" 
+                             alt="Fishing Village" 
+                             class="w-full h-full object-cover flex-shrink-0 snap-center">
+                    </div>
+                    <div class="absolute bottom-16 left-1/2 transform -translate-x-1/2 flex space-x-2">
+                        <div class="w-3 h-3 rounded-full bg-white opacity-50"></div>
+                        <div class="w-3 h-3 rounded-full bg-white opacity-50"></div>
+                        <div class="w-3 h-3 rounded-full bg-white opacity-50"></div>
+                    </div>
+                    <div class="absolute bottom-0 bg-black bg-opacity-60 w-full p-4">
+                        <h3 class="text-xl text-white font-bold">Floating Villages</h3>
+                        <p class="text-sm text-gray-200">ជីវិតលើទឹក, រមណីយដ្ឋានធម្មជាតិ។</p>
+                    </div>
+                    <button class="image-fullscreen absolute top-4 right-4 bg-black bg-opacity-50 text-white p-2 rounded-full opacity-0 group-hover:opacity-100 transition-opacity">
+                        <i class="fas fa-expand"></i>
+                    </button>
+                </div>
+
+                <div class="card sm:col-span-2 h-96 relative overflow-hidden rounded-lg shadow-lg group">
+                    <div class="card-image-container flex overflow-x-auto h-full snap-x snap-mandatory">
+                        <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/17/c3/d5/d1/cambodian-cultural-village.jpg?w=900&h=500&s=1" 
+                             alt="Phare Circus" 
+                             class="w-full h-full object-cover flex-shrink-0 snap-center">
+                        <img src="https://hauteculturefashion.wordpress.com/wp-content/uploads/2015/01/siem-reap-feature-image.jpg?w=820&h=300&crop=1" 
+                             alt="Apsara Dance" 
+                             class="w-full h-full object-cover flex-shrink-0 snap-center">
+                        <img src="https://c8.alamy.com/comp/EABA43/cambodia-siem-reap-worshipers-paying-homage-to-thousand-year-old-statues-EABA43.jpg" 
+                             alt="Traditional Performance" 
+                             class="w-full h-full object-cover flex-shrink-0 snap-center">
+                          <img src="https://c8.alamy.com/comp/RYBE0F/nun-offering-good-luck-bracelets-to-a-western-child-angkor-cambodia-RYBE0F.jpg" 
+                             alt="Traditional Performance" 
+                             class="w-full h-full object-cover flex-shrink-0 snap-center">
+                    </div>
+                    <div class="absolute bottom-16 left-1/2 transform -translate-x-1/2 flex space-x-2">
+                        <div class="w-3 h-3 rounded-full bg-white opacity-50"></div>
+                        <div class="w-3 h-3 rounded-full bg-white opacity-50"></div>
+                        <div class="w-3 h-3 rounded-full bg-white opacity-50"></div>
+                    </div>
+                    <div class="absolute bottom-0 bg-black bg-opacity-60 w-full p-4">
+                        <h3 class="text-xl text-white font-bold">Cultural Shows</h3>
+                        <p class="text-sm text-gray-200">ស្ថានីយវប្បធម៌, របាំបុរាណ, សិល្បៈខ្មែរតន្ត្រី។</p>
+                    </div>
+                    <button class="image-fullscreen absolute top-4 right-4 bg-black bg-opacity-50 text-white p-2 rounded-full opacity-0 group-hover:opacity-100 transition-opacity">
+                        <i class="fas fa-expand"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+    <!-- Upcoming Events Section -->
+    <section id="events" class="py-20 bg-white">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">Upcoming Events & Festivals</h2>
+            <p class="text-gray-600 text-lg max-w-2xl mx-auto mb-12">
+                Plan your visit around these exciting cultural celebrations.
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Event Card 1 -->
+                <div class="bg-gray-100 p-6 rounded-xl shadow-md card-hover-effect text-left transform transition duration-300 hover:scale-105">
+                    <h4 class="text-xl font-semibold text-gray-800">Khmer New Year</h4>
+                    <p class="text-gray-600 mt-2 mb-4">A three-day celebration of the traditional New Year.</p>
+                    <span class="bg-blue-600 text-white text-sm font-semibold px-3 py-1 rounded-full ">April 14-16, 2026</span>
+                </div>
+                <!-- Event Card 2 -->
+                <div class="bg-gray-100 p-6 rounded-xl shadow-md card-hover-effect text-left transform transition duration-300 hover:scale-105">
+                    <h4 class="text-xl font-semibold text-gray-800">Water Festival</h4>
+                    <p class="text-gray-600 mt-2 mb-4">Colorful boat races and lively festivities on the river.</p>
+                    <span class="bg-blue-600 text-white text-sm font-semibold px-3 py-1 rounded-full">November 2-4, 2026</span>
+                </div>
+                <!-- Event Card 3 -->
+                <div class="bg-gray-100 p-6 rounded-xl shadow-md card-hover-effect text-left transform transition duration-300 hover:scale-105">
+                    <h4 class="text-xl font-semibold text-gray-800">Pchum Ben Festival</h4>
+                    <p class="text-gray-600 mt-2 mb-4">A religious festival to honor the ancestors.</p>
+                    <span class="bg-blue-600 text-white text-sm font-semibold px-3 py-1 rounded-full">September 25-27, 2026</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <footer class="bg-gray-800 text-gray-300 py-12 border-t border-gray-700">
+        <div class="container mx-auto px-4 grid grid-cols-1 md:grid-cols-4 gap-12">
+            <div>
+                <h3 class="text-white text-2xl font-bold mb-4">Siem Reap Tourism</h3>
+                <p class="text-sm leading-relaxed">
+                    Explore the rich history and breathtaking beauty of Siem Reap, the gateway to the magnificent temples of Angkor.
+                </p>
+            </div>
+
+            <div>
+                <h3 class="text-white text-xl font-semibold mb-4">Explore</h3>
+                <ul class="space-y-2">
+                    <li><a href="#" class="hover:text-blue-400 transition-colors duration-300">Angkor Wat</a></li>
+                    <li><a href="#" class="hover:text-blue-400 transition-colors duration-300">Tonle Sap Lake</a></li>
+                    <li><a href="#" class="hover:text-blue-400 transition-colors duration-300">Phnom Kulen</a></li>
+                    <li><a href="#" class="hover:text-blue-400 transition-colors duration-300">Phare, The Circus</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h3 class="text-white text-xl font-semibold mb-4">Contact</h3>
+                <ul class="space-y-2">
+                    <li class="flex items-center space-x-2 hover:text-blue-400 transition-colors duration-30"><span class="text-blue-400"><i class="fas fa-phone"></i></span><span>(855) 81 816 685</span></li>
+                    <li class="flex items-center space-x-2 hover:text-blue-400 transition-colors duration-30"><span class="text-blue-400"><i class="fas fa-envelope"></i></span><span>phanrithy16@gmail.com</span></li>
+                    <li class="flex items-center space-x-2 hover:text-blue-400 transition-colors duration-30"><span class="text-blue-400"><i class="fas fa-map-marker-alt"></i></span><span>Siem Reap, Cambodia</span></li>
+                </ul>
+            </div>
+
+            <div>
+                <h3 class="text-white text-xl font-semibold mb-4">Follow Us</h3>
+                <div class="flex space-x-4">
+                    <a href="#" aria-label="Facebook" class="text-blue-400 hover:text-white transition-colors duration-300 text-2xl"><i class="fab fa-facebook-square"></i></a>
+                    <a href="#" aria-label="Twitter" class="text-blue-400 hover:text-white transition-colors duration-300 text-2xl"><i class="fab fa-twitter-square"></i></a>
+                    <a href="#" aria-label="Instagram" class="text-blue-400 hover:text-white transition-colors duration-300 text-2xl"><i class="fab fa-instagram-square"></i></a>
+                    <a href="#" aria-label="YouTube" class="text-blue-400 hover:text-white transition-colors duration-300 text-2xl"><i class="fab fa-youtube-square"></i></a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="container mx-auto px-4 mt-12 pt-6 border-t border-gray-700 text-center text-sm">
+            &copy; 2025 Siem Reap Tourism. All rights reserved.
+        </div>
+    </footer>
+
+    <button id="back-to-top" class="fixed bottom-6 right-6 bg-blue-600 text-white p-3 rounded-full shadow-lg opacity-0 transition-opacity duration-300 hover:bg-blue-700">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+
+    <div id="image-modal" class="modal fixed inset-0 bg-black bg-opacity-80 z-50 flex items-center justify-center hidden">
+        <div class="relative max-w-4xl w-full mx-4">
+            <button id="close-modal" class="absolute -top-12 right-0 text-white text-3xl">
+                <i class="fas fa-times"></i>
+            </button>
+            <img id="modal-image" src="" alt="" class="w-full h-auto max-h-screen object-contain">
+        </div>
+    </div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    // Hero Slideshow Logic
+    const slides = document.querySelectorAll('#slideshow-container > div');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    let currentSlide = 0;
+    let slideshowInterval;
+
+    const showSlide = (index) => {
+        slides.forEach((slide, i) => {
+            slide.classList.remove('opacity-100');
+            slide.classList.add('opacity-0');
+        });
+        slides[index].classList.remove('opacity-0');
+        slides[index].classList.add('opacity-100');
+    };
+
+    const nextSlide = () => {
+        currentSlide = (currentSlide + 1) % slides.length;
+        showSlide(currentSlide);
+    };
+
+    const prevSlide = () => {
+        currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+        showSlide(currentSlide);
+    };
+
+    const startSlideshow = () => {
+        slideshowInterval = setInterval(nextSlide, 5000); // 5s
+    };
+
+    const stopSlideshow = () => {
+        clearInterval(slideshowInterval);
+    };
+
+    prevBtn.addEventListener('click', () => {
+        stopSlideshow();
+        prevSlide();
+        startSlideshow();
+    });
+
+    nextBtn.addEventListener('click', () => {
+        stopSlideshow();
+        nextSlide();
+        startSlideshow();
+    });
+
+    showSlide(currentSlide);
+    startSlideshow();
+
+    // Back to Top Button
+    const backToTop = document.getElementById('back-to-top');
+    window.addEventListener('scroll', () => {
+        if (window.scrollY > 300) {
+            backToTop.classList.add('opacity-100');
+            backToTop.classList.remove('opacity-0');
+        } else {
+            backToTop.classList.remove('opacity-100');
+            backToTop.classList.add('opacity-0');
+        }
+    });
+    backToTop.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // Image Modal
+    const imageButtons = document.querySelectorAll('.image-fullscreen');
+    const modal = document.getElementById('image-modal');
+    const modalImage = document.getElementById('modal-image');
+    const closeModal = document.getElementById('close-modal');
+
+    imageButtons.forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+            const img = e.target.closest('.card').querySelector('img');
+            modalImage.src = img.src;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        });
+    });
+
+    closeModal.addEventListener('click', () => {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+    });
+
+    // Close modal by clicking outside
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+    });
+
+    // Mobile Menu Toggle
+    const mobileMenuButton = document.getElementById('mobile-menu-button');
+    const mobileMenu = document.createElement('div');
+    mobileMenu.className = "mobile-menu fixed top-0 right-0 w-64 h-full bg-white shadow-lg p-6 z-50";
+    mobileMenu.innerHTML = `
+        <button id="close-mobile-menu" class="text-gray-800 text-2xl mb-6"><i class="fas fa-times"></i></button>
+        <ul class="space-y-4">
+            <li><a href="/Mainn/home.html" class="block text-lg font-medium text-gray-700">Home</a></li>
+            <li><a href="/Mainn/about_us.html" class="block text-lg font-medium text-gray-700">About Us</a></li>
+            <li><a href="/Explore_your_trip.html" class="block text-lg font-medium text-gray-700">Explore</a></li>
+            <li><a href="/plan_your-trip.html" class="block text-lg font-medium text-gray-700">Plan Your Trip</a></li>
+        </ul>
+    `;
+    document.body.appendChild(mobileMenu);
+
+    mobileMenuButton.addEventListener('click', () => {
+        mobileMenu.classList.add('active');
+    });
+
+    mobileMenu.addEventListener('click', (e) => {
+        if (e.target.id === "close-mobile-menu") {
+            mobileMenu.classList.remove('active');
+        }
+    });
+
+    // Testimonial Form
+    const testimonialForm = document.getElementById('testimonial-form');
+    const testimonialsContainer = document.getElementById('testimonials-container');
+    const loading = document.getElementById('testimonials-loading');
+    const userIdSpan = document.getElementById('user-id');
+
+    // Fake loading (simulate API)
+    setTimeout(() => {
+        loading.remove();
+    }, 1500);
+
+    testimonialForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('name').value;
+        const location = document.getElementById('location').value;
+        const review = document.getElementById('review').value;
+
+        const card = document.createElement('div');
+        card.className = "bg-white p-8 rounded-2xl shadow-xl border-t-4 border-blue-600";
+        card.innerHTML = `
+            <p class="text-gray-700 mb-6 leading-relaxed">"${review}"</p>
+            <div class="flex items-center">
+                <div class="w-14 h-14 bg-blue-600 rounded-full flex items-center justify-center mr-4 shadow-md">
+                    <span class="text-white font-bold text-lg">${name[0].toUpperCase()}</span>
+                </div>
+                <div>
+                    <h4 class="text-gray-900 font-semibold text-lg">${name}</h4>
+                    <p class="text-gray-500 text-sm">From ${location}</p>
+                </div>
+            </div>
+        `;
+        testimonialsContainer.appendChild(card);
+        testimonialForm.reset();
+
+        userIdSpan.textContent = "Thank you for your review!";
+    });
+});
+</script>
+
+</body>
+</html>

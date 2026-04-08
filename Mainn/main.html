@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Siem Reap Tourism</title>
+    <!-- Use the Tailwind CSS CDN for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            /* Background image with a slight overlay for better readability */
+            background-image: url('https://i.pinimg.com/1200x/bb/43/79/bb43798b86bf9f754b361465424af9a2.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            /* Keeps the image in place when scrolling */
+            position: relative;
+        }
+
+        /* Adding a semi-transparent blue overlay to the background */
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(10, 25, 41, 0.7);
+            /* Dark blue with 70% opacity */
+        }
+
+        /* Ensure content is above the pseudo-element overlay */
+        .content-container {
+            position: relative;
+            z-index: 10;
+        }
+    </style>
+</head>
+
+<body class="flex items-center justify-center min-h-screen p-4 ">
+
+    <!-- Main Container - Now inside a wrapper to be on top of the overlay -->
+    <div
+        class="content-container bg-white rounded-xl shadow-lg w-full max-w-4xl overflow-hidden md:flex hover:text-blue-600 transition-colors duration-300 ">
+
+        <!-- Left Section (Sidebar or Image) - Example -->
+        <div class="md:w-1/3 bg-blue-600 text-white p-8 flex flex-col justify-center items-center">
+            <h2 class="text-3xl md:text-4xl font-bold mb-4">Welcome to Siem Reap!</h2>
+            <p class="text-center text-sm">Discover the wonders of Siem Reap with us. We'll guide you through a land
+                where ancient history and vibrant culture come to life.</p>
+        </div>
+
+        <!-- Right Section (Main Content) -->
+        <div class="md:w-2/3 p-8 flex flex-col justify-center">
+            <h1 class="text-4xl font-extrabold text-gray-900 mb-4">Explore the Ancient Wonders of Siem Reap</h1>
+            <p class="text-gray-600 mb-6">
+                Journey through the heart of the Khmer Empire. From the majestic temples of Angkor Wat to the
+                jungle-clad ruins of Ta Prohm, each site tells a story of a glorious past. Experience the vibrant
+                culture and breathtaking natural beauty that make Siem Reap a truly unforgettable destination.
+            </p>
+
+            <div class="space-y-4">
+                <div class="bg-gray-50 p-4 rounded-lg shadow-sm">
+                    <h3 class="font-semibold text-lg text-gray-800">Explore Your Trip</h3>
+                    <p class="text-sm text-gray-500">
+                        Browse our curated itineraries and essential guides to make the most of your adventure. Find
+                        information on top attractions, hidden gems, and local secrets.
+                    </p>
+                </div>
+                <div class="bg-gray-50 p-4 rounded-lg shadow-sm">
+                    <h3 class="font-semibold text-lg text-gray-800">Plan Your Trip</h3>
+                    <p class="text-sm text-gray-500">
+                        Get practical advice on travel, accommodations, and dining. We provide tips on transportation,
+                        visa requirements, and cultural etiquette to help you prepare.
+                    </p>
+                </div>
+            </div>
+
+            <a href="home.html"
+                class="mt-6 bg-blue-600 text-center text-white font-semibold py-3 px-6 rounded-full shadow-md hover:bg-blue-700 transition duration-300">
+                Get Started
+            </a>
+        </div>
+    </div>
+
+</body>
+
+</html>
+
+

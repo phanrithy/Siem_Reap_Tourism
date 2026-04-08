@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Siem Reap Tourism</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Corrected Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            color: #2c3e50; /* Deep charcoal for better readability */
+        }
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+        }
+        .fade-in {
+            animation: fadeIn 0.8s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Style for smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+        /* Styles for the new image slider */
+        .slider-btn {
+            background-color: rgba(0, 0, 0, 0.4);
+            transition: background-color 0.3s ease;
+        }
+        .slider-btn:hover {
+            background-color: rgba(0, 0, 0, 0.7);
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+
+    <!-- Header Section -->
+    <header class="bg-white py-4 shadow-lg sticky top-0 z-40">
+        <div class="container mx-auto px-4 flex justify-between items-center">
+            <div class="text-3xl font-bold text-gray-800">
+                <a href="#">Siem Reap Tourism</a>
+            </div>
+
+            <!-- Desktop Navigation -->
+            <nav id="nav-menu" class="hidden md:flex items-center space-x-6 lg:space-x-8">
+                <a href="/Mainn/home.html" class="text-gray-600 hover:text-blue-600 transition-colors duration-300 text-lg font-medium">Home</a>
+                <div class="relative group">
+                    <a href="#" class="text-gray-600 hover:text-blue-600 transition-colors duration-300 text-lg font-medium">Explore</a>
+                    <div class="absolute top-full left-1/2 -translate-x-1/2 hidden group-hover:block bg-white min-w-[160px] shadow-xl z-10 py-2 rounded-lg mt-2">
+                        <a href="/Mainn/natural.html" class="block px-4 py-2 text-gray-800 hover:bg-gray-100">Natural</a>
+                        <a href="/Mainn/culture.html" class="block px-4 py-2 text-gray-800 hover:bg-gray-100">Culture</a>
+                        <a href="#results-section" class="block px-4 py-2 text-gray-800 hover:bg-gray-100">Modern</a>
+                        <a href="/Mainn/innovative.html" class="block px-4 py-2 text-gray-800 hover:bg-gray-100">Innovative</a>
+                        <a href="#results-section" class="block px-4 py-2 text-gray-800 hover:bg-gray-100">Hotel & Food</a>
+                    </div>
+                </div>
+                <a href="/Mainn/about_us.html" class="text-gray-600 hover:text-blue-600 transition-colors duration-300 text-lg font-medium">About Us</a>
+            </nav>
+
+            <div class="flex items-center space-x-4">
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-button" class="md:hidden text-gray-800 text-2xl">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <!-- Flags for Desktop -->
+                 <a href="#" class="hidden md:block">
+                     <img src="https://i.pinimg.com/1200x/89/1b/85/891b85731c9aa43d9199f71365d5aae1.jpg" 
+                          alt="Buddhist Flag"
+                          class="w-14 h-auto object-cover hover:opacity-80 transition-opacity shadow-md rounded">
+                 </a>
+                 <a href="#" class="hidden md:block">
+                     <img src="https://flagcdn.com/w160/kh.png" 
+                          alt="Cambodia Flag"
+                          class="w-14 h-auto object-cover hover:opacity-80 transition-opacity shadow-md rounded">
+                 </a>
+                 <a href="#" class="hidden md:block">
+                     <img src="https://i.pinimg.com/1200x/e3/1c/2f/e31c2f6886c0747f08c428116ec30e6f.jpg" 
+                          alt="Royal Flag of Cambodia"
+                          class="w-14 h-auto object-cover hover:opacity-80 transition-opacity shadow-md rounded">
+                 </a>
+            </div>
+        </div>
+        <!-- Mobile Navigation Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-200">
+             <a href="#" class="block px-4 py-3 text-gray-600 hover:bg-gray-100 hover:text-blue-600">Home</a>
+             <a href="#results-section" class="block px-4 py-3 text-gray-600 hover:bg-gray-100 hover:text-blue-600">Explore</a>
+             <a href="#" class="block px-4 py-3 text-gray-600 hover:bg-gray-100 hover:text-blue-600">About Us</a>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-16">
+        <div class="bg-white p-8 rounded-2xl shadow-xl max-w-2xl mx-auto text-center border border-gray-200">
+            <h1 class="text-4xl font-bold mb-6 text-gray-800">Plan Your Perfect Trip to Siem Reap</h1>
+            <form id="trip-form" class="space-y-6">
+                <div>
+                    <label for="destination" class="block text-left text-sm font-semibold text-gray-700 mb-1">Choose a Trip Focus</label>
+                    <select id="destination" name="destination" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 py-3 px-3 text-base">
+                        <option value="a">Sacred Mountain & Hotel Retreat</option>
+                        <option value="b">Temples & Floating Village</option>
+                        <option value="c">Culture, Museums & Nightlife</option>
+                        <option value="d">The Ultimate Grand Tour</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="duration" class="block text-left text-sm font-semibold text-gray-700 mb-1">Trip Duration (1-7 days)</label>
+                    <input type="number" id="duration" name="duration" min="1" max="7" value="3" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 py-2 px-3">
+                </div>
+                <div>
+                    <button type="submit" class="w-full px-6 py-3 rounded-full text-white bg-blue-600 hover:bg-blue-700 transition-colors duration-300 font-bold shadow-md transform hover:scale-105">Plan My Trip</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Results Section -->
+        <div id="results-section" class="mt-16 hidden">
+            <h2 id="results-title" class="text-4xl font-bold text-center mb-10 fade-in text-gray-800"></h2>
+            <div id="itinerary-cards" class="space-y-8">
+                <!-- Itinerary cards will be injected here by JavaScript -->
+            </div>
+            <div class="flex justify-center mt-12">
+                <button id="reset-button" class="px-8 py-3 rounded-full text-white bg-gray-600 hover:bg-gray-700 transition-colors duration-300 font-bold shadow-md">Plan Another Trip</button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-gray-300 py-12 border-t border-gray-700">
+        <div class="container mx-auto px-4 grid grid-cols-1 md:grid-cols-4 gap-12">
+            <div>
+                <h3 class="text-white text-2xl font-bold mb-4">Siem Reap Tourism</h3>
+                <p class="text-sm leading-relaxed">
+                    Explore the rich history and breathtaking beauty of Siem Reap, the gateway to the magnificent temples of Angkor.
+                </p>
+            </div>
+
+            <div>
+                <h3 class="text-white text-xl font-semibold mb-4">Explore</h3>
+                <ul class="space-y-2">
+                    <li><a href="#" class="hover:text-blue-400 transition-colors duration-300">Angkor Wat</a></li>
+                    <li><a href="#" class="hover:text-blue-400 transition-colors duration-300">Tonlé Sap Lake</a></li>
+                    <li><a href="#" class="hover:text-blue-400 transition-colors duration-300">Phnom Kulen</a></li>
+                    <li><a href="#" class="hover:text-blue-400 transition-colors duration-300">Phare, The Circus</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h3 class="text-white text-xl font-semibold mb-4">Contact</h3>
+                <ul class="space-y-2">
+                    <li class="flex items-center space-x-2 hover:text-blue-400 transition-colors duration-300"><span class="text-blue-400"><i class="fas fa-phone"></i></span><span>(855) 12 345 678</span></li>
+                    <li class="flex items-center space-x-2 hover:text-blue-400 transition-colors duration-300"><span class="text-blue-400"><i class="fas fa-envelope"></i></span><span>info@siemreaptourism.com</span></li>
+                    <li class="flex items-center space-x-2 hover:text-blue-400 transition-colors duration-300"><span class="text-blue-400"><i class="fas fa-map-marker-alt"></i></span><span>Siem Reap, Cambodia</span></li>
+                </ul>
+            </div>
+
+            <div>
+                <h3 class="text-white text-xl font-semibold mb-4">Follow Us</h3>
+                <div class="flex space-x-4">
+                    <a href="#" aria-label="Facebook" class="text-blue-400 hover:text-white transition-colors duration-300 text-2xl"><i class="fab fa-facebook-square"></i></a>
+                    <a href="#" aria-label="Twitter" class="text-blue-400 hover:text-white transition-colors duration-300 text-2xl"><i class="fab fa-twitter-square"></i></a>
+                    <a href="#" aria-label="Instagram" class="text-blue-400 hover:text-white transition-colors duration-300 text-2xl"><i class="fab fa-instagram-square"></i></a>
+                    <a href="#" aria-label="YouTube" class="text-blue-400 hover:text-white transition-colors duration-300 text-2xl"><i class="fab fa-youtube-square"></i></a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="container mx-auto px-4 mt-12 pt-6 border-t border-gray-700 text-center text-sm">
+            &copy; 2025 Siem Reap Tourism. All rights reserved.
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button id="back-to-top" class="fixed bottom-6 right-6 bg-blue-600 text-white p-3 rounded-full shadow-lg opacity-0 transition-opacity duration-300 hover:bg-blue-700 z-50">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- JavaScript Section -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const form = document.getElementById('trip-form');
+            const resultsSection = document.getElementById('results-section');
+            const resultsTitle = document.getElementById('results-title');
+            const itineraryCards = document.getElementById('itinerary-cards');
+            const resetButton = document.getElementById('reset-button');
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu'); // The mobile menu div
+            const backToTopButton = document.getElementById('back-to-top');
+
+            // Toggle mobile menu visibility
+            mobileMenuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            // Trip plans organized by focus and duration
+            const tripPlans = {
+                // Sacred Mountain & Hotel Retreat
+                a: {
+                    1: {
+                        title: "Sacred Mountain Day Trip",
+                        images: [
+                            "https://media-cdn.tripadvisor.com/media/attractions-splice-spp-674x446/11/ff/51/7f.jpg",
+                            "https://destinationdeluxe.com/wp-content/uploads/2024/09/Wellness-Retret-Siem-Reap-Anantara-Angkor-Destination-Deluxe.jpg",
+                            "https://excursionmania.com/cdn-cgi/image/quality=75,format=webp,w=auto,h=auto,fit=scale-down,trim=border/https://excursionmania.com/supplier/uploads/excursions/excursions/ex-1467/siem-reap-kulen-mountain-small-group-tour-with-picnic-lunch-e14671736173942.png"
+                            
+                            
+                        ],
+                        summary: "A focused day trip to the sacred Phnom Kulen mountain, perfect for those seeking spiritual experiences and natural beauty.",
+                        itinerary: ["Day 1: Early morning departure to Phnom Kulen National Park, visit the River of a Thousand Lingas, explore the giant reclining Buddha statue, enjoy a refreshing swim at the sacred waterfall, return to Siem Reap for a relaxing evening at your hotel spa."],
+                        alt: "One day sacred mountain experience"
+                    },
+                    2: {
+                        title: "Sacred Mountain & Luxury Retreat",
+                        images: [
+                            "https://imgcy.trivago.com/c_fill,d_dummy.jpeg,e_sharpen:60,f_auto,h_627,q_auto,w_1200/partner-images/9f/85/b24ab3b5fa3f939f80c09e0c15dbdcdc1fd6140eb6410a467a07e1a08983.jpeg",
+                            "https://assets.hyatt.com/content/dam/hyatt/hyattdam/images/2023/12/26/0159/REPPH-P0279-Khmer-Set-Dining.jpg/REPPH-P0279-Khmer-Set-Dining.16x9.jpg?imwidth=1920",
+                            "https://www.pelago.com/img/products/KH-Cambodia/unveiling-the-mystical-beauty-of-phnom-kulen-national-park/0cae3fd4-2121-4e42-a980-0ce8788b7564_unveiling-the-mystical-beauty-of-phnom-kulen-national-park.jpg"
+                        ],
+                        summary: "Combine spiritual mountain exploration with luxury hotel relaxation for the perfect balance of adventure and comfort.",
+                        itinerary: [
+                            "Day 1: Arrive and check into luxury resort, afternoon spa treatment and pool relaxation, evening traditional Khmer dinner at hotel.",
+                            "Day 2: Full day trip to Phnom Kulen mountain - sacred river carvings, reclining Buddha, waterfall swimming, return for sunset cocktails at hotel."
+                        ],
+                        alt: "Two day sacred mountain and luxury retreat"
+                    },
+                    3: {
+                        title: "Sacred Summits & Serene Stays",
+                        images: [
+                            "https://goldentemple.asia/wp-content/uploads/2020/05/Hotel-Entrance-1.jpg",
+                            "https://angkorfocus.com/userfiles/attraction-Phnom-Kulen-Stone-Traveler.jpg",
+                            "https://res.klook.com/image/upload/w_750,h_469,c_fill,q_85/w_80,x_15,y_15,g_south_west,l_Klook_water_br_trans_yhcmh3/activities/jeou98r4iuofvjwbpdi7.jpg"
+
+
+                    ],
+                        summary: "Escape the main temple crowds and journey to the sacred Phnom Kulen mountain. Discover ancient riverbed carvings, swim in a stunning waterfall, and visit a reclining Buddha, all before retreating to the comfort of your hotel.",
+                        itinerary: [
+                            "Day 1: Arrive in Siem Reap & Check into your hotel for a relaxing evening.",
+                            "Day 2: Journey to Phnom Kulen National Park. See the River of a Thousand Lingas & the giant reclining Buddha.",
+                            "Day 3: Enjoy a refreshing swim at the Kulen Waterfall and have a picnic lunch, return to hotel for spa treatment."
+                        ],
+                        alt: "Scenes from Phnom Kulen National Park in Siem Reap."
+                    },
+                    4: {
+                        title: "Extended Sacred Mountain Retreat",
+                        images: [
+                           "https://goldentemple.asia/wp-content/uploads/2020/05/Hotel-Entrance-1.jpg",
+                            "https://angkorfocus.com/userfiles/attraction-Phnom-Kulen-Stone-Traveler.jpg",
+                            "https://res.klook.com/image/upload/w_750,h_469,c_fill,q_85/w_80,x_15,y_15,g_south_west,l_Klook_water_br_trans_yhcmh3/activities/jeou98r4iuofvjwbpdi7.jpg"
+
+                        ],
+                        summary: "An extended retreat combining sacred mountain exploration with luxury hotel amenities and cultural experiences.",
+                        itinerary: [
+                            "Day 1: Arrive and luxury hotel check-in, afternoon at hotel spa and pool, evening welcome dinner with traditional entertainment.",
+                            "Day 2: Full day at Phnom Kulen - sacred river carvings, reclining Buddha statue, waterfall swimming and meditation.",
+                            "Day 3: Visit the intricately carved Banteay Srei temple on the way back, afternoon yoga session at hotel, sunset cocktails.",
+                            "Day 4: Morning meditation session, visit local village near Kulen mountain, cooking class at hotel, farewell dinner."
+                        ],
+                        alt: "Four day sacred mountain retreat experience"
+                    },
+                    5: {
+                        title: "Sacred Mountain & Wellness Journey",
+                        images: [
+                            "https://goldentemple.asia/wp-content/uploads/2020/05/Hotel-Entrance-1.jpg",
+                            "https://angkorfocus.com/userfiles/attraction-Phnom-Kulen-Stone-Traveler.jpg",
+                            "https://res.klook.com/image/upload/w_750,h_469,c_fill,q_85/w_80,x_15,y_15,g_south_west,l_Klook_water_br_trans_yhcmh3/activities/jeou98r4iuofvjwbpdi7.jpg"
+
+                        ],
+                        summary: "A comprehensive wellness and spiritual journey combining sacred mountain visits with luxury hotel relaxation and cultural immersion.",
+                        itinerary: [
+                            "Day 1: Arrive, check into luxury resort, afternoon spa consultation and first treatment, evening meditation session.",
+                            "Day 2: Journey to Phnom Kulen National Park. See the River of a Thousand Lingas & the giant reclining Buddha.",
+                            "Day 3: Enjoy a refreshing swim at the Kulen Waterfall and have a picnic lunch, afternoon yoga and wellness activities.",
+                            "Day 4: Visit the intricately carved Banteay Srei temple, the 'Citadel of Women', afternoon cooking class and spa treatment.",
+                            "Day 5: A day of leisure at your hotel. Enjoy the pool, book a spa treatment, or simply relax, farewell dinner."
+                        ],
+                        alt: "Five day sacred mountain wellness journey"
+                    },
+                    6: {
+                        title: "Ultimate Sacred Mountain & Luxury Experience",
+                        images: [
+                            "https://goldentemple.asia/wp-content/uploads/2020/05/Hotel-Entrance-1.jpg",
+                            "https://angkorfocus.com/userfiles/attraction-Phnom-Kulen-Stone-Traveler.jpg",
+                            "https://res.klook.com/image/upload/w_750,h_469,c_fill,q_85/w_80,x_15,y_15,g_south_west,l_Klook_water_br_trans_yhcmh3/activities/jeou98r4iuofvjwbpdi7.jpg"
+
+                        ],
+                        summary: "The ultimate combination of sacred mountain exploration, luxury hotel amenities, cultural experiences, and wellness activities.",
+                        itinerary: [
+                            "Day 1: Arrive, luxury hotel check-in, spa consultation and signature treatment, evening welcome dinner.",
+                            "Day 2: Journey to Phnom Kulen National Park. See the River of a Thousand Lingas & the giant reclining Buddha.",
+                            "Day 3: Enjoy a refreshing swim at the Kulen Waterfall and have a picnic lunch, afternoon meditation and yoga.",
+                            "Day 4: Visit the intricately carved Banteay Srei temple, explore local villages, evening cultural performance.",
+                            "Day 5: A day of leisure at your hotel. Enjoy the pool, book a spa treatment, or simply relax.",
+                            "Day 6: Explore Siem Reap town. Visit a local market, take a Cambodian cooking class, farewell gala dinner."
+                        ],
+                        alt: "Six day ultimate sacred mountain luxury experience"
+                    },
+                    7: {
+                        title: "Sacred Mountain Complete Wellness Retreat",
+                        images: [
+                            "https://goldentemple.asia/wp-content/uploads/2020/05/Hotel-Entrance-1.jpg",
+                            "https://angkorfocus.com/userfiles/attraction-Phnom-Kulen-Stone-Traveler.jpg",
+                            "https://res.klook.com/image/upload/w_750,h_469,c_fill,q_85/w_80,x_15,y_15,g_south_west,l_Klook_water_br_trans_yhcmh3/activities/jeou98r4iuofvjwbpdi7.jpg"
+
+                        ],
+                        summary: "A week-long spiritual and wellness journey combining sacred mountain exploration with comprehensive luxury resort experiences.",
+                        itinerary: [
+                            "Day 1: Arrive, check into luxury resort, comprehensive spa consultation, evening meditation and welcome ceremony.",
+                            "Day 2: Journey to Phnom Kulen National Park. See the River of a Thousand Lingas & the giant reclining Buddha.",
+                            "Day 3: Enjoy a refreshing swim at the Kulen Waterfall and have a picnic lunch, afternoon spiritual reflection and yoga.",
+                            "Day 4: Visit the intricately carved Banteay Srei temple, the 'Citadel of Women', on your way back to Siem Reap.",
+                            "Day 5: A day of leisure at your hotel. Enjoy the pool, book a spa treatment, or simply relax.",
+                            "Day 6: Explore Siem Reap town. Visit a local market or take a Cambodian cooking class.",
+                            "Day 7: Final spa treatment, souvenir shopping, farewell ceremony before departure."
+                        ],
+                        alt: "Seven day complete sacred mountain wellness retreat"
+                    }
+                },
+                // Temples & Floating Village
+                b: {
+                    1: {
+                        title: "Temple & Lake Highlights",
+                        images: [
+                            "https://cdn.getyourguide.com/image/format=auto,fit=crop,gravity=auto,quality=60,width=450,height=450,dpr=2/tour_img/6791d14e190a6e1b490c1ff4bf7556ba57d99994cd596cace2e79c6c5b144f4f.jpg",
+                            "https://cdn.getyourguide.com/image/format=auto,fit=crop,gravity=auto,quality=60,width=450,height=450,dpr=2/tour_img/1c9af61bf1fe87826fe589302c6ea0750616d949de5894649ae13aa0ff814c76.jpg",
+                            "https://media-cdn.tripadvisor.com/media/attractions-splice-spp-720x480/07/fd/03/74.jpg"
+                        ],
+                        summary: "Experience the best of both worlds - iconic Angkor Wat temple and the unique floating village culture in one intensive day.",
+                        itinerary: ["Day 1: Early morning sunrise at Angkor Wat (5:30 AM), explore the main temple complex, lunch break, afternoon boat trip to Tonlé Sap Lake floating village, witness unique lake culture, return for dinner in Siem Reap."],
+                        alt: "One day temples and floating village highlights"
+                    },
+                    2: {
+                        title: "Temples & Floating Village Weekend",
+                        images: [
+                            "https://cdn.getyourguide.com/image/format=auto,fit=crop,gravity=auto,quality=60,width=450,height=450,dpr=2/tour_img/6791d14e190a6e1b490c1ff4bf7556ba57d99994cd596cace2e79c6c5b144f4f.jpg",
+                            "https://cdn.getyourguide.com/image/format=auto,fit=crop,gravity=auto,quality=60,width=450,height=450,dpr=2/tour_img/1c9af61bf1fe87826fe589302c6ea0750616d949de5894649ae13aa0ff814c76.jpg",
+                            "https://media-cdn.tripadvisor.com/media/attractions-splice-spp-720x480/07/fd/03/74.jpg",
+                            "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/2e/12/b2/d2/caption.jpg?w=900&h=500&s=1"
+
+                        ],
+                        summary: "Perfect weekend combining essential temple exploration with the fascinating floating village experience on Tonlé Sap Lake.",
+                        itinerary: [
+                            "Day 1: Sunrise at Angkor Wat, explore the magnificent temple complex, visit Angkor Thom and Bayon temple with stone faces.",
+                            "Day 2: Morning visit to Ta Prohm jungle temple, afternoon boat trip to Tonlé Sap Lake floating village (Kampong Phluk), evening at Pub Street."
+                        ],
+                        alt: "Two day temples and floating village weekend"
+                    },
+                    3: {
+                        title: "Temples & Tonlé Sap Wonders",
+                        images: [
+                         "https://goldentemple.asia/wp-content/uploads/2020/05/Hotel-Entrance-1.jpg",
+                          "https://cdn.getyourguide.com/image/format=auto,fit=crop,gravity=auto,quality=60,width=450,height=450,dpr=2/tour_img/6791d14e190a6e1b490c1ff4bf7556ba57d99994cd596cace2e79c6c5b144f4f.jpg",
+                            "https://cdn.getyourguide.com/image/format=auto,fit=crop,gravity=auto,quality=60,width=450,height=450,dpr=2/tour_img/1c9af61bf1fe87826fe589302c6ea0750616d949de5894649ae13aa0ff814c76.jpg",
+                            "https://media-cdn.tripadvisor.com/media/attractions-splice-spp-720x480/07/fd/03/74.jpg",
+                            "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTQ0fcLuhI_JQrfF8ekJR4lVM0T9_RCjgO8SjHERevG4_9EHQwo1DWPPTpdQCJ-6zHnpZM&usqp=CAU"
+
+                        ],
+                        summary: "Experience the heart of the Khmer Empire by exploring its most magnificent temples. Then, journey to the Tonlé Sap, Southeast Asia's largest freshwater lake, to witness the unique culture of its incredible floating villages.",
+                        itinerary: [
+                            "Day 1: Arrival, check-in, and an evening stroll along the Siem Reap River.",
+                            "Day 2: Sunrise at Angkor Wat. Explore the main temple complex, then visit Angkor Thom (Bayon, Elephant Terrace).",
+                            "Day 3: Discover the 'jungle temple' of Ta Prohm, afternoon boat trip to Tonlé Sap Lake to visit Kampong Phluk, a village built on stilts."
+                        ],
+                        alt: "Famous temples and floating villages of Siem Reap."
+                    },
+                    4: {
+                        title: "Extended Temples & Lake Discovery",
+                        images: [
+                            "https://goldentemple.asia/wp-content/uploads/2020/05/Hotel-Entrance-1.jpg",
+                          "https://cdn.getyourguide.com/image/format=auto,fit=crop,gravity=auto,quality=60,width=450,height=450,dpr=2/tour_img/6791d14e190a6e1b490c1ff4bf7556ba57d99994cd596cace2e79c6c5b144f4f.jpg",
+                            "https://cdn.getyourguide.com/image/format=auto,fit=crop,gravity=auto,quality=60,width=450,height=450,dpr=2/tour_img/1c9af61bf1fe87826fe589302c6ea0750616d949de5894649ae13aa0ff814c76.jpg",
+                            "https://media-cdn.tripadvisor.com/media/attractions-splice-spp-720x480/07/fd/03/74.jpg",
+                            "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTQ0fcLuhI_JQrfF8ekJR4lVM0T9_RCjgO8SjHERevG4_9EHQwo1DWPPTpdQCJ-6zHnpZM&usqp=CAU"
+                        ],
+                        summary: "A comprehensive exploration of major temples combined with in-depth floating village experiences and cultural immersion.",
+                        itinerary: [
+                            "Day 1: Arrival, Angkor National Museum, evening traditional dinner with Apsara dance show.",
+                            "Day 2: Sunrise at Angkor Wat. Explore the main temple complex, then visit Angkor Thom (Bayon, Elephant Terrace).",
+                            "Day 3: Discover the 'jungle temple' of Ta Prohm, followed by Banteay Kdei and the royal bathing pool of Srah Srang.",
+                            "Day 4: Take a boat trip to Tonlé Sap Lake to visit Kampong Phluk, explore traditional fishing methods, evening farewell dinner."
+                        ],
+                        alt: "Four day extended temples and lake discovery"
+                    },
+                    5: {
+                        title: "Complete Temples & Floating Village Journey",
+                        images: [
+                          "https://goldentemple.asia/wp-content/uploads/2020/05/Hotel-Entrance-1.jpg",
+                          "https://cdn.getyourguide.com/image/format=auto,fit=crop,gravity=auto,quality=60,width=450,height=450,dpr=2/tour_img/6791d14e190a6e1b490c1ff4bf7556ba57d99994cd596cace2e79c6c5b144f4f.jpg",
+                            "https://cdn.getyourguide.com/image/format=auto,fit=crop,gravity=auto,quality=60,width=450,height=450,dpr=2/tour_img/1c9af61bf1fe87826fe589302c6ea0750616d949de5894649ae13aa0ff814c76.jpg",
+                            "https://media-cdn.tripadvisor.com/media/attractions-splice-spp-720x480/07/fd/03/74.jpg",
+                            "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTQ0fcLuhI_JQrfF8ekJR4lVM0T9_RCjgO8SjHERevG4_9EHQwo1DWPPTpdQCJ-6zHnpZM&usqp=CAU"
+                        ],
+                        summary: "A complete journey through temple complexes and lake communities, with time for cultural experiences and relaxation.",
+                        itinerary: [
+                            "Day 1: Arrival, check-in, and an evening stroll along the Siem Reap River, welcome dinner.",
+                            "Day 2: Sunrise at Angkor Wat. Explore the main temple complex, then visit Angkor Thom (Bayon, Elephant Terrace).",
+                            "Day 3: Discover the 'jungle temple' of Ta Prohm, followed by Banteay Kdei and the royal bathing pool of Srah Srang.",
+                            "Day 4: Take a boat trip to Tonlé Sap Lake to visit Kampong Phluk, a village built on stilts.",
+                            "Day 5: Explore the 'Grand Circuit' temples, including the impressive Preah Khan and the unique Neak Pean, evening at local markets."
+                        ],
+                        alt: "Five day complete temples and floating village journey"
+                    },
+                    6: {
+                        title: "Comprehensive Temples & Lake Experience",
+                        images: [
+                           "https://goldentemple.asia/wp-content/uploads/2020/05/Hotel-Entrance-1.jpg",
+                          "https://cdn.getyourguide.com/image/format=auto,fit=crop,gravity=auto,quality=60,width=450,height=450,dpr=2/tour_img/6791d14e190a6e1b490c1ff4bf7556ba57d99994cd596cace2e79c6c5b144f4f.jpg",
+                            "https://cdn.getyourguide.com/image/format=auto,fit=crop,gravity=auto,quality=60,width=450,height=450,dpr=2/tour_img/1c9af61bf1fe87826fe589302c6ea0750616d949de5894649ae13aa0ff814c76.jpg",
+                            "https://media-cdn.tripadvisor.com/media/attractions-splice-spp-720x480/07/fd/03/74.jpg",
+                            "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTQ0fcLuhI_JQrfF8ekJR4lVM0T9_RCjgO8SjHERevG4_9EHQwo1DWPPTpdQCJ-6zHnpZM&usqp=CAU"
+                        ],
+                        summary: "A comprehensive exploration covering all major temple circuits and multiple floating village experiences with cultural activities.",
+                        itinerary: [
+                            "Day 1: Arrival, check-in, and an evening stroll along the Siem Reap River, traditional welcome dinner.",
+                            "Day 2: Sunrise at Angkor Wat. Explore the main temple complex, then visit Angkor Thom (Bayon, Elephant Terrace).",
+                            "Day 3: Discover the 'jungle temple' of Ta Prohm, followed by Banteay Kdei and the royal bathing pool of Srah Srang.",
+                            "Day 4: Take a boat trip to Tonlé Sap Lake to visit Kampong Phluk, a village built on stilts, traditional fishing demonstrations.",
+                            "Day 5: Explore the 'Grand Circuit' temples, including the impressive Preah Khan and the unique Neak Pean.",
+                            "Day 6: Visit Banteay Srei temple, explore local silk farm, evening Phare Circus show, farewell dinner."
+                        ],
+                        alt: "Six day comprehensive temples and lake experience"
+                    },
+                    7: {
+                        title: "Ultimate Temples & Floating Village Adventure",
+                        images: [
+                            "https://goldentemple.asia/wp-content/uploads/2020/05/Hotel-Entrance-1.jpg",
+                          "https://cdn.getyourguide.com/image/format=auto,fit=crop,gravity=auto,quality=60,width=450,height=450,dpr=2/tour_img/6791d14e190a6e1b490c1ff4bf7556ba57d99994cd596cace2e79c6c5b144f4f.jpg",
+                            "https://cdn.getyourguide.com/image/format=auto,fit=crop,gravity=auto,quality=60,width=450,height=450,dpr=2/tour_img/1c9af61bf1fe87826fe589302c6ea0750616d949de5894649ae13aa0ff814c76.jpg",
+                            "https://media-cdn.tripadvisor.com/media/attractions-splice-spp-720x480/07/fd/03/74.jpg",
+                            "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTQ0fcLuhI_JQrfF8ekJR4lVM0T9_RCjgO8SjHERevG4_9EHQwo1DWPPTpdQCJ-6zHnpZM&usqp=CAU"
+                        ],
+                        summary: "The ultimate week-long exploration of all temple circuits, multiple floating villages, and comprehensive cultural experiences.",
+                        itinerary: [
+                            "Day 1: Arrival, check-in, and evening stroll along the Siem Reap River, welcome dinner with cultural show.",
+                            "Day 2: Sunrise at Angkor Wat. Explore the main temple complex, then visit Angkor Thom (Bayon, Elephant Terrace).",
+                            "Day 3: Discover the 'jungle temple' of Ta Prohm, followed by Banteay Kdei and the royal bathing pool of Srah Srang.",
+                            "Day 4: Take a boat trip to Tonlé Sap Lake to visit Kampong Phluk, a village built on stilts.",
+                            "Day 5: Explore the 'Grand Circuit' temples, including the impressive Preah Khan and the unique Neak Pean.",
+                            "Day 6: Visit Banteay Srei temple, explore different floating village (Chong Kneas), traditional craft workshops.",
+                            "Day 7: Final temple visits, souvenir shopping at Old Market, farewell dinner at floating restaurant."
+                        ],
+                        alt: "Seven day ultimate temples and floating village adventure"
+                    }
+                },
+                // Culture, Museums & Nightlife
+                c: {
+                    1: {
+                        title: "Culture & Nightlife Express",
+                        images: [
+                            "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/11/8f/7d/8b/the-exterior-of-the-museum.jpg?w=900&h=500&s=1",
+                            "https://media-cdn.tripadvisor.com/media/attractions-splice-spp-720x480/07/fd/03/74.jpg",
+                            "https://media.tacdn.com/media/attractions-splice-spp-674x446/14/c3/8c/5b.jpg"
+
+                        ],
+                        summary: "Pack maximum culture and nightlife into one unforgettable day in Siem Reap, from museums to street food to entertainment.",
+                        itinerary: ["Day 1: Morning visit to Angkor National Museum, lunch at local restaurant, afternoon visit to Artisans Angkor (traditional crafts), evening street food tour, night at Pub Street bars and live music venues."],
+                        alt: "One day culture and nightlife in Siem Reap"
+                    },
+                    2: {
+                        title: "Culture & Entertainment Weekend",
+                        images: [
+                             "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/11/8f/7d/8b/the-exterior-of-the-museum.jpg?w=900&h=500&s=1",
+                            "https://media-cdn.tripadvisor.com/media/attractions-splice-spp-720x480/07/fd/03/74.jpg",
+                            "https://media.tacdn.com/media/attractions-splice-spp-674x446/14/c3/8c/5b.jpg"
+                        ],
+                        summary: "A perfect weekend combining cultural learning with Siem Reap's vibrant entertainment scene and local experiences.",
+                        itinerary: [
+                            "Day 1: Visit Angkor National Museum and APOPO Visitor Center, evening Phare Cambodian Circus show with dinner.",
+                            "Day 2: Morning visit to Artisans Angkor and local markets, afternoon cooking class, evening pub crawl on famous Pub Street."
+                        ],
+                        alt: "Two day culture and entertainment weekend"
+                    },
+                    3: {
+                        title: "Culture, Crafts & City Nights",
+                        images: [
+                             "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/11/8f/7d/8b/the-exterior-of-the-museum.jpg?w=900&h=500&s=1",
+                            "https://media-cdn.tripadvisor.com/media/attractions-splice-spp-720x480/07/fd/03/74.jpg",
+                            "https://media.tacdn.com/media/attractions-splice-spp-674x446/14/c3/8c/5b.jpg"
+                        ],
+                        summary: "Dive deep into Khmer culture with visits to insightful museums and world-class performances. After exploring ancient temples by day, immerse yourself in Siem Reap's vibrant nightlife, bustling markets, and delicious street food.",
+                        itinerary: [
+                            "Day 1: Arrive and visit the Angkor National Museum to understand the history of the Khmer Empire.",
+                            "Day 2: Explore the magnificent Angkor Wat temple. In the evening, enjoy the incredible Phare Cambodian Circus show.",
+                            "Day 3: Visit the mysterious Bayon temple with its giant stone faces. At night, explore the vibrant Pub Street."
+                        ],
+                        alt: "Vibrant nightlife and culture in Siem Reap."
+                    },
+                    4: {
+                        title: "Extended Cultural Immersion",
+                        images: [
+                            "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/11/8f/7d/8b/the-exterior-of-the-museum.jpg?w=900&h=500&s=1",
+                            "https://media-cdn.tripadvisor.com/media/attractions-splice-spp-720x480/07/fd/03/74.jpg",
+                            "https://media.tacdn.com/media/attractions-splice-spp-674x446/14/c3/8c/5b.jpg"
+                        ],
+                        summary: "An extended cultural journey through museums, traditional arts, local cuisine, and Siem Reap's dynamic entertainment scene.",
+                        itinerary: [
+                            "Day 1: Arrive and visit the Angkor National Museum to understand the history of the Khmer Empire, evening welcome dinner.",
+                            "Day 2: Explore the magnificent Angkor Wat temple. In the evening, enjoy the incredible Phare Cambodian Circus show.",
+                            "Day 3: Visit the mysterious Bayon temple with its giant stone faces. Later, go on a street food tour to taste authentic Khmer snacks.",
+                            "Day 4: Visit the APOPO Visitor Center, afternoon pottery workshop, evening at Night Market and Pub Street farewell celebration."
+                        ],
+                        alt: "Four day extended cultural immersion"
+                    },
+                    5: {
+                        title: "Complete Culture & Nightlife Experience",
+                        images: [
+                             "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/11/8f/7d/8b/the-exterior-of-the-museum.jpg?w=900&h=500&s=1",
+                            "https://media-cdn.tripadvisor.com/media/attractions-splice-spp-720x480/07/fd/03/74.jpg",
+                            "https://media.tacdn.com/media/attractions-splice-spp-674x446/14/c3/8c/5b.jpg"
+                        ],
+                        summary: "A comprehensive cultural experience combining museums, traditional crafts, culinary adventures, and the full spectrum of Siem Reap's entertainment.",
+                        itinerary: [
+                            "Day 1: Arrive and visit the Angkor National Museum to understand the history of the Khmer Empire.",
+                            "Day 2: Explore the magnificent Angkor Wat temple. In the evening, enjoy the incredible Phare Cambodian Circus show.",
+                            "Day 3: Visit the mysterious Bayon temple with its giant stone faces. At night, explore the vibrant Pub Street.",
+                            "Day 4: Discover Ta Prohm temple. Later, go on a street food tour to taste authentic Khmer snacks.",
+                            "Day 5: Visit the APOPO Visitor Center to learn about heroic rats clearing landmines, followed by souvenir hunting at the Night Market."
+                        ],
+                        alt: "Five day complete culture and nightlife experience"
+                    },
+                    6: {
+                        title: "Comprehensive Cultural Journey",
+                        images: [
+                             "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/11/8f/7d/8b/the-exterior-of-the-museum.jpg?w=900&h=500&s=1",
+                            "https://media-cdn.tripadvisor.com/media/attractions-splice-spp-720x480/07/fd/03/74.jpg",
+                            "https://media.tacdn.com/media/attractions-splice-spp-674x446/14/c3/8c/5b.jpg"
+                    ],
+                        summary: "A comprehensive journey through Khmer culture, from ancient history to modern entertainment, with hands-on workshops and immersive experiences.",
+                        itinerary: [
+                            "Day 1: Arrive and visit the Angkor National Museum to understand the history of the Khmer Empire, evening traditional dinner.",
+                            "Day 2: Explore the magnificent Angkor Wat temple. In the evening, enjoy the incredible Phare Cambodian Circus show.",
+                            "Day 3: Visit the mysterious Bayon temple with its giant stone faces. At night, explore the vibrant Pub Street.",
+                            "Day 4: Discover Ta Prohm temple. Later, go on a street food tour to taste authentic Khmer snacks.",
+                            "Day 5: Visit the APOPO Visitor Center, afternoon traditional silk weaving workshop, evening at Night Market.",
+                            "Day 6: Take a Khmer pottery class and create your own souvenir. Enjoy a final farewell dinner with cultural performance."
+                        ],
+                        alt: "Six day comprehensive cultural journey"
+                    },
+                    7: {
+                        title: "Ultimate Cultural & Entertainment Week",
+                        images: [
+                            "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/11/8f/7d/8b/the-exterior-of-the-museum.jpg?w=900&h=500&s=1",
+                            "https://media-cdn.tripadvisor.com/media/attractions-splice-spp-720x480/07/fd/03/74.jpg",
+                            "https://media.tacdn.com/media/attractions-splice-spp-674x446/14/c3/8c/5b.jpg"
+                        ],
+                        summary: "The ultimate week-long cultural immersion featuring all museums, traditional crafts, culinary experiences, and comprehensive entertainment options.",
+                        itinerary: [
+                            "Day 1: Arrive and visit the Angkor National Museum to understand the history of the Khmer Empire, evening welcome gala.",
+                            "Day 2: Explore the magnificent Angkor Wat temple. In the evening, enjoy the incredible Phare Cambodian Circus show.",
+                            "Day 3: Visit the mysterious Bayon temple with its giant stone faces. At night, explore the vibrant Pub Street.",
+                            "Day 4: Discover Ta Prohm temple. Later, go on a street food tour to taste authentic Khmer snacks.",
+                            "Day 5: Visit the APOPO Visitor Center to learn about heroic rats clearing landmines, followed by souvenir hunting at the Night Market.",
+                            "Day 6: Take a Khmer pottery class and create your own souvenir. Enjoy a final farewell dinner.",
+                            "Day 7: Final cultural workshops, last-minute shopping, departure celebration with traditional farewell ceremony."
+                        ],
+                        alt: "Seven day ultimate cultural and entertainment week"
+                    }
+                },
+                // The Ultimate Grand Tour
+                d:{ 1: {
+                        title: "Grand Tour Express",
+                        images: [
+                            "https://southeastasiajourneys.com/wp-content/uploads/2024/11/Private-Guided-Angkor-Sunrise-Half-Day-Tour-with-3-Main-Temples.jpg",
+                            "https://media.tacdn.com/media/attractions-splice-spp-674x446/16/18/e2/79.jpg",
+                            "https://www.travelersuniverse.com/wp-content/uploads/2025/07/1_apsara-dance-performance-including-buffet-dinner-hotel-pickup.jpg"
+                        ],
+                        summary: "An intensive one-day grand tour covering the most iconic temples and cultural highlights of Siem Reap.",
+                        itinerary: ["Day 1: Early morning sunrise at Angkor Wat, explore the main temple complex, visit Angkor Thom (Bayon, Elephant Terrace), lunch break, afternoon visit to Ta Prohm jungle temple, quick stop at Phnom Kulen waterfall, evening Apsara dance show with traditional dinner."],
+                        alt: "One day grand tour express in Siem Reap"
+                    },
+                    2: {
+                        title: "Grand Tour Weekend",
+                        images: [
+                             "https://southeastasiajourneys.com/wp-content/uploads/2024/11/Private-Guided-Angkor-Sunrise-Half-Day-Tour-with-3-Main-Temples.jpg",
+                            "https://media.tacdn.com/media/attractions-splice-spp-674x446/16/18/e2/79.jpg",
+                            "https://www.travelersuniverse.com/wp-content/uploads/2025/07/1_apsara-dance-performance-including-buffet-dinner-hotel-pickup.jpg",
+                            "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/11/8f/7d/8b/the-exterior-of-the-museum.jpg?w=900&h=500&s=1",
+                            "https://media-cdn.tripadvisor.com/media/attractions-splice-spp-720x480/07/fd/03/74.jpg",
+                            "https://media.tacdn.com/media/attractions-splice-spp-674x446/14/c3/8c/5b.jpg"
+                        ],
+                        summary: "A weekend grand tour combining the most iconic temples with modern Siem Reap attractions and cultural experiences.",
+                        itinerary: [
+                            "Day 1: Sunrise at Angkor Wat, explore the temple complex, visit Angkor Thom, evening Apsara dance show with traditional dinner.",
+                            "Day 2: Visit Ta Prohm jungle temple, explore Pub Street and Old Market, ride the Angkor Eye ferris wheel, farewell dinner with cultural entertainment."
+                        ],
+                        alt: "Two day grand tour weekend in Siem Reap"
+                    },
+                    3: {
+                        title: "Ultimate Siem Reap Sampler",
+                        images: [
+                           "https://southeastasiajourneys.com/wp-content/uploads/2024/11/Private-Guided-Angkor-Sunrise-Half-Day-Tour-with-3-Main-Temples.jpg",
+                            "https://media.tacdn.com/media/attractions-splice-spp-674x446/16/18/e2/79.jpg",
+                            "https://www.travelersuniverse.com/wp-content/uploads/2025/07/1_apsara-dance-performance-including-buffet-dinner-hotel-pickup.jpg",
+                            "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/11/8f/7d/8b/the-exterior-of-the-museum.jpg?w=900&h=500&s=1",
+                            "https://media-cdn.tripadvisor.com/media/attractions-splice-spp-720x480/07/fd/03/74.jpg",
+                            "https://media.tacdn.com/media/attractions-splice-spp-674x446/14/c3/8c/5b.jpg"
+                        ],
+                        summary: "A perfect sampler of everything Siem Reap offers - iconic temples, floating villages, cultural sites, and modern attractions.",
+                        itinerary: [
+                            "Day 1: Arrival & visit the Angkor National Museum. Evening dinner with a traditional Apsara dance show.",
+                            "Day 2: Sunrise at Angkor Wat, followed by a full exploration of Angkor Thom (Bayon, Baphuon), afternoon visit to Ta Prohm jungle temple.",
+                            "Day 3: Day trip to floating village on Tonlé Sap Lake, evening at Phare Circus and farewell dinner on Pub Street."
+                        ],
+                        alt: "Three day ultimate Siem Reap sampler"
+                    },
+                    4: {
+                        title: "Grand Tour Discovery",
+                        images: [
+                            "https://southeastasiajourneys.com/wp-content/uploads/2024/11/Private-Guided-Angkor-Sunrise-Half-Day-Tour-with-3-Main-Temples.jpg",
+                            "https://media.tacdn.com/media/attractions-splice-spp-674x446/16/18/e2/79.jpg",
+                            "https://www.travelersuniverse.com/wp-content/uploads/2025/07/1_apsara-dance-performance-including-buffet-dinner-hotel-pickup.jpg",
+                            "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/11/8f/7d/8b/the-exterior-of-the-museum.jpg?w=900&h=500&s=1",
+                            "https://media-cdn.tripadvisor.com/media/attractions-splice-spp-720x480/07/fd/03/74.jpg",
+                            "https://media.tacdn.com/media/attractions-splice-spp-674x446/14/c3/8c/5b.jpg"
+                        ],
+                        summary: "A comprehensive four-day discovery covering temples, natural wonders, floating villages, and cultural experiences.",
+                        itinerary: [
+                            "Day 1: Arrival & visit the Angkor National Museum. Evening dinner with a traditional Apsara dance show.",
+                            "Day 2: Sunrise at Angkor Wat, followed by a full exploration of Angkor Thom (Bayon, Baphuon).",
+                            "Day 3: Explore the jungle-clad Ta Prohm, then visit the remote and beautiful Banteay Srei temple.",
+                            "Day 4: Day trip to floating village on Tonlé Sap Lake, evening at Phare Circus and farewell dinner on Pub Street."
+                        ],
+                        alt: "Four day grand tour discovery"
+                    },
+                    5: {
+                        title: "Complete Grand Adventure",
+                        images: [
+                            "https://southeastasiajourneys.com/wp-content/uploads/2024/11/Private-Guided-Angkor-Sunrise-Half-Day-Tour-with-3-Main-Temples.jpg",
+                            "https://media.tacdn.com/media/attractions-splice-spp-674x446/16/18/e2/79.jpg",
+                            "https://www.travelersuniverse.com/wp-content/uploads/2025/07/1_apsara-dance-performance-including-buffet-dinner-hotel-pickup.jpg",
+                            "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/11/8f/7d/8b/the-exterior-of-the-museum.jpg?w=900&h=500&s=1",
+                            "https://media-cdn.tripadvisor.com/media/attractions-splice-spp-720x480/07/fd/03/74.jpg",
+                            "https://media.tacdn.com/media/attractions-splice-spp-674x446/14/c3/8c/5b.jpg"
+                        ],
+                        summary: "A complete five-day grand adventure including sacred mountains, temples, floating villages, and cultural immersion.",
+                        itinerary: [
+                            "Day 1: Arrival & visit the Angkor National Museum. Evening dinner with a traditional Apsara dance show.",
+                            "Day 2: Sunrise at Angkor Wat, followed by a full exploration of Angkor Thom (Bayon, Baphuon).",
+                            "Day 3: Explore the jungle-clad Ta Prohm, then visit the remote and beautiful Banteay Srei temple.",
+                            "Day 4: Day trip to Phnom Kulen mountain to see the sacred river, reclining Buddha, and swim at the waterfall.",
+                            "Day 5: Take a boat tour of a floating village on Tonlé Sap Lake, evening at Phare Circus or Pub Street."
+                        ],
+                        alt: "Five day complete grand adventure"
+                    },
+                    6: {
+                        title: "Ultimate Grand Experience",
+                        images: [
+                            "https://southeastasiajourneys.com/wp-content/uploads/2024/11/Private-Guided-Angkor-Sunrise-Half-Day-Tour-with-3-Main-Temples.jpg",
+                            "https://media.tacdn.com/media/attractions-splice-spp-674x446/16/18/e2/79.jpg",
+                            "https://www.travelersuniverse.com/wp-content/uploads/2025/07/1_apsara-dance-performance-including-buffet-dinner-hotel-pickup.jpg",
+                            "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/11/8f/7d/8b/the-exterior-of-the-museum.jpg?w=900&h=500&s=1",
+                            "https://media-cdn.tripadvisor.com/media/attractions-splice-spp-720x480/07/fd/03/74.jpg",
+                            "https://media.tacdn.com/media/attractions-splice-spp-674x446/14/c3/8c/5b.jpg"
+                    ],
+                        summary: "The ultimate grand experience covering all major attractions, cultural sites, natural wonders, and entertainment options.",
+                        itinerary: [
+                            "Day 1: Arrival & visit the Angkor National Museum. Evening dinner with a traditional Apsara dance show.",
+                            "Day 2: Sunrise at Angkor Wat, followed by a full exploration of Angkor Thom (Bayon, Baphuon).",
+                            "Day 3: Explore the jungle-clad Ta Prohm, then visit the remote and beautiful Banteay Srei temple.",
+                            "Day 4: Day trip to Phnom Kulen mountain to see the sacred river, reclining Buddha, and swim at the waterfall.",
+                            "Day 5: Take a boat tour of a floating village on Tonlé Sap Lake to witness a unique way of life.",
+                            "Day 6: Explore the 'Grand Circuit' including Preah Khan and Neak Pean. Evening at Phare Circus, farewell gala dinner."
+                        ],
+                        alt: "Six day ultimate grand experience"
+                    },
+                    7: {
+                        title: "The Ultimate Siem Reap Grand Tour",
+                        images: [
+                            "https://southeastasiajourneys.com/wp-content/uploads/2024/11/Private-Guided-Angkor-Sunrise-Half-Day-Tour-with-3-Main-Temples.jpg",
+                            "https://media.tacdn.com/media/attractions-splice-spp-674x446/16/18/e2/79.jpg",
+                            "https://www.travelersuniverse.com/wp-content/uploads/2025/07/1_apsara-dance-performance-including-buffet-dinner-hotel-pickup.jpg",
+                            "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/11/8f/7d/8b/the-exterior-of-the-museum.jpg?w=900&h=500&s=1",
+                            "https://media-cdn.tripadvisor.com/media/attractions-splice-spp-720x480/07/fd/03/74.jpg",
+                            "https://media.tacdn.com/media/attractions-splice-spp-674x446/14/c3/8c/5b.jpg"
+                        ],
+                        summary: "For the traveler who wants it all. This comprehensive plan covers the iconic Angkor Wat, the mysterious jungle temples, the sacred Kulen mountain, the vast Tonlé Sap lake, and the lively heart of Siem Reap town.",
+                        itinerary: [
+                            "Day 1: Arrival & visit the Angkor National Museum. Evening dinner with a traditional Apsara dance show.",
+                            "Day 2: Sunrise at Angkor Wat, followed by a full exploration of Angkor Thom (Bayon, Baphuon).",
+                            "Day 3: Explore the jungle-clad Ta Prohm, then visit the remote and beautiful Banteay Srei temple.",
+                            "Day 4: Day trip to Phnom Kulen mountain to see the sacred river, reclining Buddha, and swim at the waterfall.",
+                            "Day 5: Take a boat tour of a floating village on Tonlé Sap Lake to witness a unique way of life.",
+                            "Day 6: Explore the 'Grand Circuit' including Preah Khan and Neak Pean. Evening at Phare Circus or Pub Street.",
+                            "Day 7: Last-minute shopping at the Old Market, cultural workshops, grand farewell ceremony before departure."
+                        ],
+                        alt: "Iconic sights from the Siem Reap grand tour."
+                    }
+                }
+            };
+
+            // Form submission logic
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                
+                const destination = document.getElementById('destination').value;
+                const duration = parseInt(document.getElementById('duration').value);
+                
+                // Get the plan based on both destination and duration
+                const planData = tripPlans[destination] && tripPlans[destination][duration] ? tripPlans[destination][duration] : null;
+
+                if (!planData) {
+                    console.error("No plan data found for duration:", duration);
+                    return;
+                }
+
+                resultsTitle.textContent = `${duration} Day${duration > 1 ? 's' : ''}: ${planData.title}`;
+                itineraryCards.innerHTML = ''; // Clear previous content
+
+                // Create and append the main trip summary card
+                const mainCard = document.createElement('div');
+                mainCard.className = 'bg-white rounded-2xl shadow-xl p-6 flex flex-col md:flex-row items-center gap-6 fade-in border border-gray-200';
+                mainCard.innerHTML = `
+                    <div class="relative w-full md:w-1/2 h-96 rounded-xl shadow-md overflow-hidden">
+                        <img id="slider-image" src="${planData.images[0]}" alt="${planData.alt}" class="w-full h-full object-cover transition-opacity duration-500">
+                        ${planData.images.length > 1 ? `
+                        <button id="prev-btn" class="slider-btn absolute top-1/2 left-2 transform -translate-y-1/2 text-white p-2 rounded-full">
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+                        <button id="next-btn" class="slider-btn absolute top-1/2 right-2 transform -translate-y-1/2 text-white p-2 rounded-full">
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                        ` : ''}
+                    </div>
+                    <div class="md:w-1/2 text-center md:text-left">
+                        <h3 class="text-3xl font-bold mb-3 text-gray-800">Trip Overview</h3>
+                        <p class="text-gray-600 leading-relaxed">${planData.summary}</p>
+                        <div class="mt-4 inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-blue-100 text-blue-800">
+                            <i class="fas fa-calendar-alt mr-2"></i>
+                            ${duration} Day${duration > 1 ? 's' : ''} • ${planData.itinerary.length} Activities
+                        </div>
+                    </div>
+                `;
+                itineraryCards.appendChild(mainCard);
+
+                // --- Slider Logic (only if multiple images) ---
+                if (planData.images.length > 1) {
+                    let currentImageIndex = 0;
+                    const sliderImage = document.getElementById('slider-image');
+                    const prevBtn = document.getElementById('prev-btn');
+                    const nextBtn = document.getElementById('next-btn');
+                    
+                    function showImage(index) {
+                        sliderImage.style.opacity = '0';
+                        setTimeout(() => {
+                            sliderImage.src = planData.images[index];
+                            sliderImage.style.opacity = '1';
+                        }, 500);
+                    }
+
+                    prevBtn.addEventListener('click', () => {
+                        currentImageIndex = (currentImageIndex > 0) ? currentImageIndex - 1 : planData.images.length - 1;
+                        showImage(currentImageIndex);
+                    });
+
+                    nextBtn.addEventListener('click', () => {
+                        currentImageIndex = (currentImageIndex < planData.images.length - 1) ? currentImageIndex + 1 : 0;
+                        showImage(currentImageIndex);
+                    });
+                }
+
+                // Create and append day-by-day itinerary cards
+                planData.itinerary.forEach((day, index) => {
+                    const dayCard = document.createElement('div');
+                    dayCard.className = 'bg-white rounded-2xl shadow-lg p-6 flex items-center space-x-4 fade-in border border-gray-200';
+                    // Add a delay for a staggered animation effect
+                    dayCard.style.animationDelay = `${index * 100}ms`;
+                    dayCard.innerHTML = `
+                        <div class="flex-shrink-0 w-12 h-12 bg-blue-600 rounded-full flex items-center justify-center text-white font-bold text-lg shadow-md">
+                            ${index + 1}
+                        </div>
+                        <p class="text-lg font-medium text-gray-700">${day}</p>
+                    `;
+                    itineraryCards.appendChild(dayCard);
+                });
+
+                resultsSection.classList.remove('hidden');
+                // Scroll to results after a short delay to allow rendering
+                setTimeout(() => {
+                    resultsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }, 100);
+            });
+            
+            // Reset button logic
+            resetButton.addEventListener('click', () => {
+                form.reset();
+                resultsSection.classList.add('hidden');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+            // Back to top button functionality
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 300) {
+                    backToTopButton.classList.remove('opacity-0');
+                    backToTopButton.classList.add('opacity-100');
+                } else {
+                    backToTopButton.classList.add('opacity-0');
+                    backToTopButton.classList.remove('opacity-100');
+                }
+            });
+
+            backToTopButton.addEventListener('click', () => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        });
+    </script>
+</body>
+</html>

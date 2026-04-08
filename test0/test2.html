@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>W3.CSS Template</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://www.w3schools.com/w3css/5/w3.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Raleway">
+<style>
+body,h1,h2,h3,h4,h5 {font-family: "Raleway", sans-serif}
+
+.scroll-container {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  width: 100%;
+}
+
+.scroll-container img {
+  flex: 0 0 100%;   /* each image takes full card width */
+  width: 100%;
+  height: auto;     /* keep natural aspect ratio */
+  scroll-snap-align: start;
+}
+</style>
+</head>
+<body class="w3-light-grey">
+
+
+<!-- Header -->
+<header class="w3-container w3-center w3-padding-32"> 
+  <h1><b>MY BLOG</b></h1>
+  <p>Welcome to the blog of <span class="w3-tag">unknown</span></p>
+</header>
+
+<!-- Blog entries -->
+<div class="w3-col l8 s12">
+
+  <!-- Blog entry 1 -->
+  <div class="w3-card-4 w3-margin w3-white">
+    <div class="scroll-container">
+      <img src="https://www.bakongvillage.com/wp-content/uploads/2024/09/Screenshot-2024-09-27-at-4.27.06-in-the-afternoon.png" alt="AngkorWat">
+      <img src="https://capitoltraveltours.com/wp-content/uploads/2023/03/Baphuon-1024x683.jpeg" alt="Temple">
+    </div>
+    <div class="w3-container">
+      <h3><b>TITLE HEADING</b></h3>
+      <h5>Title description, <span class="w3-opacity">April 7, 2014</span></h5>
+    </div>
+    <div class="w3-container">
+      <p>Blog content goes here for first entry...</p>
+    </div>
+  </d iv>
+  <hr>
+
+  <!-- Blog entry 2 -->
+  <div class="w3-card-4 w3-margin w3-white">
+    <div class="scroll-container">
+      <img src="https://img.harbor-property.com/bkcontent/2023/06/13/145400001.jpg" alt="Norway">
+      <img src="https://huunghivietnamcampuchia.thoidai.com.vn/stores/news_dataimages/huunghivietnamcampuchia-thoidai-com-vn/042020/22/06/e1-9f-a1-320210111135318.0450090.jpg" alt="Cambodia">
+    </div>
+    <div class="w3-container">
+      <h3><b>BLOG ENTRY</b></h3>
+      <h5>Title description, <span class="w3-opacity">April 2, 2014</span></h5>
+    </div>
+    <div class="w3-container">
+      <p>Blog content goes here for second entry...</p>
+    </div>
+  </div>
+
+</div>
+
+<!-- Side Column with About Cards -->
+<div class="w3-col l4">
+
+  <!-- About Card 1 -->
+  <div class="w3-card w3-margin w3-margin-top">
+    <div class="scroll-container">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTNtbJG_L340LNGi8TQp5bh8D48n4yvy-IYAwSTYEFRgMYLwR838iVVGVF-U225ZMVGFHc&usqp=CAU">
+      <img src="https://capitoltraveltours.com/wp-content/uploads/2023/03/Baphuon-1024x683.jpeg">
+    </div>
+    <div class="w3-container w3-white">
+      <h4><b>My Name</b></h4>
+      <p>Scroll the images left or right.</p>
+    </div>
+  </div>
+
+  <!-- About Card 2 -->
+  <div class="w3-card w3-margin w3-margin-top">
+    <div class="scroll-container">
+      <img src="https://static.information.gov.kh/rails/active_storage/representations/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaHBBNHlsQmc9PSIsImV4cCI6bnVsbCwicHVyIjoiYmxvYl9pZCJ9fQ==--20f5cbc4bcd41ae176475da8dfd0d7bae0e31de6/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaDdCam9MY21WemFYcGxTU0lOTVRNMU1IZzVNREFHT2daRlZBPT0iLCJleHAiOm51bGwsInB1ciI6InZhcmlhdGlvbiJ9fQ==--30b79c7f7567bd0a04d6c485cf8a2bbc24e21d2f/%E1%9F%A1.jpg">
+      <img src="https://img.harbor-property.com/bkcontent/2023/06/13/145400001.jpg">
+    </div>
+    <div class="w3-container w3-white">
+      <h4><b>My Name</b></h4>
+      <p>Scroll the images left or right.</p>
+    </div>
+  </div>
+
+  <!-- About Card 3 -->
+  <div class="w3-card w3-margin w3-margin-top">
+    <div class="scroll-container">
+      <img src="https://huunghivietnamcampuchia.thoidai.com.vn/stores/news_dataimages/huunghivietnamcampuchia-thoidai-com-vn/042020/22/06/e1-9f-a1-320210111135318.0450090.jpg">
+      <img src="https://capitoltraveltours.com/wp-content/uploads/2023/03/Baphuon-1024x683.jpeg">
+    </div>
+    <div class="w3-container w3-white">
+      <h4><b>My Name</b></h4>
+      <p>Scroll the images left or right.</p>
+    </div>
+  </div>
+
+  <!-- About Card 4 -->
+  <div class="w3-card w3-margin w3-margin-top">
+    <div class="scroll-container">
+      <img src="https://capitoltraveltours.com/wp-content/uploads/2023/03/Baphuon-1024x683.jpeg">
+      <img src="https://www.bakongvillage.com/wp-content/uploads/2024/09/Screenshot-2024-09-27-at-4.27.06-in-the-afternoon.png">
+    </div>
+    <div class="w3-container w3-white">
+      <h4><b>My Name</b></h4>
+      <p>Scroll the images left or right.</p>
+    </div>
+  </div>
+
+</div>
+
+<!-- Footer -->
+<footer class="w3-container w3-dark-grey w3-padding-32 w3-margin-top">
+  <button class="w3-button w3-black w3-disabled w3-padding-large w3-margin-bottom">Previous</button>
+  <button class="w3-button w3-black w3-padding-large w3-margin-bottom">Next »</button>
+  <p>Powered by <a href="https://www.w3schools.com/w3css/default.asp" target="_blank">w3.css</a></p>
+</footer>
+
+</body>
+</html>

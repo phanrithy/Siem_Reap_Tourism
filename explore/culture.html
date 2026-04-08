@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Temples of Siem Reap</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<style>
+body,h1,h2,h3,h4,h5 {
+  font-family: "Raleway", sans-serif;
+}
+
+.scroll-container {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch; /* For smoother scrolling on iOS */
+  scrollbar-width: none; /* Firefox */
+}
+
+.scroll-container::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, Edge */
+}
+
+.scroll-container img {
+  flex: 0 0 100%;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  scroll-snap-align: start;
+}
+
+.loader {
+  border-top-color: #3b82f6;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.mobile-menu {
+  transform: translateX(100%);
+  transition: transform 0.3s ease-in-out;
+}
+
+.mobile-menu.active {
+  transform: translateX(0);
+}
+</style>
+</head>
+<body class="bg-gray-100">
+
+<header class="bg-white py-4 shadow-lg sticky top-0 z-40">
+    <div class="container mx-auto px-4 flex justify-between items-center">
+        <div class="text-3xl font-bold text-gray-800">
+            <a href="/Mainn/home.html">Siem Reap Tourism</a>
+        </div>
+        <nav class="hidden md:block">
+            <ul class="flex items-center space-x-6 lg:space-x-8">
+                <li><a href="/Mainn/home.html" class="text-white-600 hover:text-blue-600 transition-colors duration-300 text-lg font-medium">Home</a></li>
+                <li class="relative group">
+                    <a href="#" class="text-blue-600 hover:text-blue-600 transition-colors duration-600 text-lg font-medium">Explore</a>
+                    <div class="absolute top-full left-1/2 -translate-x-1/2 hidden group-hover:block bg-white min-w-[160px] shadow-xl z-10 py-2 rounded-lg mt-2">
+                        <a href="/explore/natural.html" class="block px-4 py-2 text-gray-800 hover:bg-gray-100">Natural</a>
+                        <a href="/explore/culture.html" class="block px-4 py-2 text-blue-800 hover:bg-gray-100">Culture</a>
+                        <a href="/Mainn/modern.html" class="block px-4 py-2 text-gray-800 hover:bg-gray-100">Modern</a>
+                        <a href="/Mainn/innovative.html" class="block px-4 py-2 text-gray-800 hover:bg-gray-100">Innovative</a>
+                        <a href="/Mainn/hotel&food.html" class="block px-4 py-2 text-gray-800 hover:bg-gray-100">Hotel&Food</a>
+                    </div>
+                </li>
+                <li><a href="/Mainn/about_us.html" class="text-gray-600 hover:text-blue-600 transition-colors duration-300 text-lg font-medium">About Us</a></li>
+            </ul>
+        </nav>
+        <div class="flex items-center space-x-4">
+            <button id="mobile-menu-button" class="md:hidden text-gray-800 text-2xl">
+                <i class="fas fa-bars"></i>
+            </button>
+            <a href="#" class="hidden md:block">
+                <img src="https://i.pinimg.com/1200x/89/1b/85/891b85731c9aa43d9199f71365d5aae1.jpg" alt="buddha Flag" class="w-14 h-auto object-cover hover:opacity-80 transition-opacity shadow-md">
+            </a>
+            <a href="#" class="hidden md:block">
+                <img src="https://flagcdn.com/w40/kh.png" alt="Cambodia Flag" class="w-14 h-auto object-cover hover:opacity-80 transition-opacity shadow-md">
+            </a>
+            <a href="#" class="hidden md:block">
+                <img src="https://i.pinimg.com/1200x/e3/1c/2f/e31c2f6886c0747f08c428116ec30e6f.jpg" alt="Royal Flag" class="w-14 h-auto object-cover hover:opacity-80 transition-opacity shadow-md">
+            </a>
+        </div>
+    </div>
+</header>
+
+<main class="max-w-7xl mx-auto py-10 px-4">
+
+    <header class="text-center pb-8 pt-4">
+        <h1 class="text-3xl md:text-5xl font-bold text-gray-800">Welcome to Temples in the heart of <span class="text-blue-600">Siem Reap</span></h1>
+    </header>
+
+
+   <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <div class="lg:col-span-2 space-y-8">
+            <div class="bg-white rounded-lg shadow-lg overflow-hidden">
+                <div class="scroll-container h-64">
+                    <img src="https://www.bakongvillage.com/wp-content/uploads/2024/09/Screenshot-2024-09-27-at-4.27.06-in-the-afternoon.png" alt="Angkor Wat exterior">
+                    <img src="https://apsaraauthority.gov.kh/wp-content/uploads/2024/06/1-32.jpg" alt="Angkor Wat interior">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/d/d4/20171126_Angkor_Wat_4712_DxO.jpg" alt="Angkor Wat intricate carvings">
+                </div>
+                <div class="p-6">
+                    <h3 class="text-2xl font-semibold text-gray-800 mb-2">Angkor Wat Temple</h3>
+                    <p class="text-gray-600 text-sm mb-4">Posted on <span class="font-medium">September 17, 2025</span></p>
+                    <p class="text-gray-700">The most famous temple for visitors who love ancient buildings.</p>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-lg overflow-hidden">
+                <div class="scroll-container h-64">
+                    <img src="https://sbm.news/api/files/images/figure-3-ta-prohm-cambodia-c00d.jpg" alt="Ta Prohm temple with tree roots">
+                    <img src="https://cambodiapropertyreport.com//storage/posts/November2019/163.jpg" alt="Ta Prohm temple ruins">
+                    <img src="https://apsaraauthority.gov.kh/wp-content/uploads/2023/11/3-9.jpg" alt="Close-up of tree on Ta Prohm temple">
+                </div>
+                <div class="p-6">
+                    <h3 class="text-2xl font-semibold text-gray-800 mb-2">Ta Prohm Temple</h3>
+                    <p class="text-gray-700">Amazing Khmer architecture with amazing tree.</p>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-lg overflow-hidden">
+                <div class="scroll-container h-64">
+                    <img src="https://demo.cambodia.gov.kh/wp-content/uploads/2021/06/%E1%9E%94%E1%9F%92%E1%9E%9A%E1%9E%B6%E1%9E%9F%E1%9E%B6%E1%9E%91%E1%9E%93%E1%9E%B6%E1%9E%82%E1%9E%96%E1%9F%90%E1%9E%93%E1%9F%92%E1%9E%92-1.jpg" alt="Neak Poan temple in a pond">
+                    <img src="https://phkaslapartner.com/wp-content/uploads/2023/10/%E1%9E%94%E1%9F%92%E1%9E%9A%E1%9E%B6%E1%9E%9F%E1%9E%B6%E1%9E%91%E1%9E%93%E1%9E%B6%E1%9E%82%E1%9E%96%E1%9F%90%E1%9E%93%E1%9F%92%E1%9E%92-1024x577.jpg" alt="Neak Poan temple surrounded by water">
+                </div>
+                <div class="p-6">
+                    <h3 class="text-2xl font-semibold text-gray-800 mb-2">Neak Poan Temple</h3>
+                    <p class="text-gray-700">An impressive temple in the middle of a pond.</p>
+                </div>
+            </div>
+             <div class="bg-white rounded-lg shadow-lg overflow-hidden">
+                <div class="scroll-container h-64">
+                    <img src="https://image.thmeythmey.com/pictures/2024/10/20/t__5_.jpg" alt="Neak Poan temple in a pond">
+                    <img src="https://apsaraauthority.gov.kh/wp-content/uploads/2024/09/5-28.jpg" alt="Neak Poan temple surrounded by water">
+                </div>
+                <div class="p-6">
+                    <h3 class="text-2xl font-semibold text-gray-800 mb-2">Ta Keo Temple</h3>
+                    <p class="text-gray-700">This temple seems to be far from the heart of the people
+
+.</p>
+                </div>
+            </div>
+                 <div class="bg-white rounded-lg shadow-lg overflow-hidden">
+                <div class="scroll-container h-64">
+
+
+                    <img src="https://cambodiapropertyreport.com//storage/posts/February2022/cover26.jpeg" alt="Neak Poan temple in a pond">
+                    <img src="https://z-p3-scontent.fpnh5-5.fna.fbcdn.net/v/t39.30808-6/473246664_1053783733431703_7927359733066288934_n.jpg?_nc_cat=111&ccb=1-7&_nc_sid=f727a1&_nc_eui2=AeGh9HyRUKrr-K9wCd0e21gBsOtgRjwUzqOw62BGPBTOo69h05BQjNirhNyv5RpL8f5SBLbonEg4j2tXT5I-MbIc&_nc_ohc=H76vwYZFxuYQ7kNvwGjQDRm&_nc_oc=AdkNm1iFRW2UnpBr8w6XGuadroyZV7KhUtSzUgWkNaBWdbP9g4ceyfRe5zNKXVITk3w&_nc_zt=23&_nc_ht=z-p3-scontent.fpnh5-5.fna&_nc_gid=pBG8LfOcSpwl4bMaFpEhdA&oh=00_AfYPuje6uvfYJ89-DdS4a1K37ePFKLt2SC-cXg4MvQmgrg&oe=68D93802" alt="Neak Poan temple surrounded by water">
+                </div>
+                <div class="p-6">
+                    <h3 class="text-2xl font-semibold text-gray-800 mb-2">Preah Ko Temple</h3>
+                    <p class="text-gray-700">Preah Ko temple is a temple with 3 cows in front.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="space-y-8">
+            <div class="bg-white rounded-lg shadow-lg overflow-hidden">
+                <div class="scroll-container h-48">
+                    <img src="https://static.information.gov.kh/rails/active_storage/representations/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaHBBNHlsQmc9PSIsImV4cCI6bnVsbCwicHVyIjoiYmxvYl9pZCJ9fQ==--20f5cbc4bcd41ae176475da8dfd0d7bae0e31de6/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaDdCam9MY21WemFYcGxTU0lOTVRNMU1IZzVNREFHT2daRlZBPT0iLCJleHAiOm51bGwsInB1ciI6InZhcmlhdGlvbiJ9fQ==--30b79c7f7567bd0a04d6c485cf8a2bbc24e21d2f/%E1%9F%A1.jpg" alt="Preah Khan temple exterior">
+                    <img src="https://s3.ams.com.kh/central/media/2020/11/36736059_2127556994159984_1198281143846174720_n.jpg" alt="Preah Khan temple with trees">
+                </div>
+                <div class="p-4">
+                    <h4 class="text-xl font-semibold text-gray-800">Preah Khan Temple</h4>
+                    <p class="text-gray-700 text-sm">Enjoy your trip with the beautiful ancient building.</p>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-lg overflow-hidden">
+                <div class="scroll-container h-48">
+                    <img src="https://apsaraauthority.gov.kh/wp-content/uploads/2023/11/DJI_0552-1.jpg" alt="Ba Phuon temple in aerial view">
+                    <img src="https://image.freshnewsasia.com/2020/id-154/fn-2020-10-07-12-09-45-1.jpg" alt="Ba Phuon temple interior">
+                </div>
+                <div class="p-4">
+                    <h4 class="text-xl font-semibold text-gray-800">Ba Phuon Temple</h4>
+                    <p class="text-gray-700 text-sm">Characteristics of a mountain temple.</p>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-lg overflow-hidden">
+                <div class="scroll-container h-48">
+                    <img src="https://oss5.tnaot.com/tnaot/image/2021/11/19/6b6b6008b1d640c3bd3dc6096ad84774.jpg" alt="Banteay Srey temple carvings">
+                    <img src="https://demo.cambodia.gov.kh/wp-content/uploads/2021/06/%E1%9E%94%E1%9F%92%E1%9E%9A%E1%9E%B6%E1%9E%9F%E1%9E%B6%E1%9E%91%E1%9E%94%E1%9E%93%E1%9F%92%E1%9E%91%E1%9E%B6%E1%9E%99%E1%9E%9F%E1%9F%92%E1%9E%9A%E1%9E%B8%E1%9F%A1.jpg" alt="Banteay Srey temple exterior">
+                </div>
+                <div class="p-4">
+                    <h4 class="text-xl font-semibold text-gray-800">Banteay Srey Temple</h4>
+                    <p class="text-gray-700 text-sm">The one Temple that is full of fancy designs in Cambodia.</p>
+                </div>
+            </div>
+
+
+            <div class="bg-white rounded-lg shadow-lg overflow-hidden">
+                <div class="scroll-container h-48">
+                    <img src="https://phkaslapartner.com/wp-content/uploads/2023/11/image_2023-11-01_08-54-00-1024x577.jpg" alt="Bayon temple with giant faces">
+                    <img src="https://komsancamkh.wordpress.com/wp-content/uploads/2015/02/20131030022758.jpeg" alt="Bayon temple detailed carvings">
+                </div>
+                <div class="p-4">
+                    <h4 class="text-xl font-semibold text-gray-800">Bayon Temple</h4>
+                    <p class="text-gray-700 text-sm">Welcome to the temples of Angkor Thom.</p>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-lg overflow-hidden">
+                <div class="scroll-container h-48">
+                    <img src="https://asset.cambodia.gov.kh/tourism/2023/11/92bef4fd10a40fa5ce8672e65e4793de-768x432.jpg" alt="Phnom Bak Kheng temple at sunrise">
+                    <img src="https://phkaslapartner.com/wp-content/uploads/2023/11/image_2023-09-19_10-08-08-1024x576.jpg" alt="Phnom Bak Kheng temple exterior">
+                </div>
+                <div class="p-4">
+                    <h4 class="text-xl font-semibold text-gray-800">Phnom Bak Kheng Temple</h4>
+                    <p class="text-gray-700 text-sm">The best temple place to watch sunrise and sunset.</p>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-lg overflow-hidden">
+                <div class="scroll-container h-48">
+                    <img src="https://apsaraauthority.gov.kh/wp-content/uploads/2024/09/2-12.jpg" alt="East Mebon temple in a dry reservoir">
+                    <img src="https://image.freshnewsasia.com/2020/id-154/fn-2020-09-15-17-34-03-3.jpg" alt="East Mebon temple elephant statue">
+                </div>
+                <div class="p-4">
+                    <h4 class="text-xl font-semibold text-gray-800">East Mebon Temple</h4>
+                    <p class="text-gray-700 text-sm">East Mebon Temple is located in the middle of the East Baray.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    
+    <section class="mt-20">
+        <header class="text-center pb-8 pt-4">
+            <h1 class="text-3xl md:text-5xl font-bold text-gray-800">Museums of Cambodian History & Culture <span class="text-blue-600">Cambodia</span></h1>
+        </header>
+
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center bg-white rounded-lg shadow-lg p-6 my-8">
+            <div class="order-2 md:order-1">
+                <h1 class="text-3xl font-bold text-center">NORODOM SIHANOUK-ANGKOR MUSEUM</h1>
+                <h5 class="text-center text-lg mt-2 text-gray-600">Inaugurated on November 2, 2007</h5>
+                <p class="mt-4 text-gray-700 leading-relaxed">
+                    Located in Boeung Don Pa Village, Slor Kram Commune, Siem Reap City, the Norodom Sihanouk-Angkor Museum displays pottery, ancient tombs, human remains, and many statues.
+                    <span class="text-blue-600 font-semibold">heritage</span>.
+                </p>
+            </div>
+            <div class="scroll-container h-64 md:h-96 order-1 md:order-2">
+                <img src="https://image.thmeythmey.com/pictures/2017/01/06/sr.jpg" class="rounded-lg shadow-md" alt="Museum">
+                <img src="https://static.information.gov.kh/rails/active_storage/representations/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaHBBd1h4QVE9PSIsImV4cCI6bnVsbCwicHVyIjoiYmxvYl9pZCJ9fQ==--ca04d2610c6d8f711bb2ecd3b9f932b38df6639b/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaDdCam9MY21WemFYcGxTU0lNT1RBd2VEWXdNQVk2QmtWVSIsImV4cCI6bnVsbCwicHVyIjoidmFyaWF0aW9uIn19--70cbddbba2e46c7ca8ac0c1f8b8316d88752e16d/photo_2021-03-03_21-59-50%20(3).j.jpg" class="rounded-lg shadow-md" alt="Museum">
+                <img src="https://image.freshnewsasia.com/2020/id-022/fn-2021-02-05-15-30-34-1.jpg" class="rounded-lg shadow-md" alt="Museum">
+                <img src="https://static.information.gov.kh/rails/active_storage/representations/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaHBBeW1HQkE9PSIsImV4cCI6bnVsbCwicHVyIjoiYmxvYl9pZCJ9fQ==--9937cd6e638e1309943cd5754d584eaad5ff9256/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaDdCam9MY21WemFYcGxTU0lNT1RBd2VEWXdNQVk2QmtWVSIsImV4cCI6bnVsbCwicHVyIjoidmFyaWF0aW9uIn19--70cbddbba2e46c7ca8ac0c1f8b8316d88752e16d/CC1591F5-D638-43C2-A153-0BE5066.jpeg" class="rounded-lg shadow-md" alt="Museum">
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center bg-white rounded-lg shadow-lg p-6 my-8">
+            <div class="order-2">
+                <h1 class="text-3xl font-bold text-center">LATANI POTTERY MUSEUM</h1>
+                <h5 class="text-center text-lg mt-2 text-gray-600">Located in Tani Village</h5>
+                <p class="mt-4 text-gray-700 leading-relaxed">
+                    The Latani Pottery Museum showcases traditional Khmer pottery techniques, tools, and history. Visitors can explore the cultural heritage of Siem Reap through unique ceramic artifacts.
+                    <span class="text-blue-600 font-semibold">handcrafted</span>.
+                </p>
+            </div>
+            <div class="scroll-container h-64 md:h-96 order-1">
+                <img src="https://image.freshnewsasia.com/2020/id-021/June/fn-2020-06-06-22-19-35-2.jpg" class="rounded-lg shadow-md" alt="Pottery">
+                <img src="https://apsaraauthority.gov.kh/wp-content/uploads/2022/05/Angkor-Pottery-Museum-Tani-Village-13.jpg" class="rounded-lg shadow-md" alt="Pottery">
+                <img src="https://apsaraauthority.gov.kh/wp-content/uploads/2022/05/Angkor-Pottery-Museum-Tani-Village-2.jpg" class="rounded-lg shadow-md" alt="Pottery">
+                <img src="https://image.thmeythmey.com/pictures/2022/05/14/thumb2/fck__3_.jpg" class="rounded-lg shadow-md" alt="Pottery">
+            </div>
+        </div>
+
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center bg-white rounded-lg shadow-lg p-6 my-8">
+            <div class="order-2 md:order-1">
+                <h1 class="text-3xl font-bold text-center">Museum of Asian Traditional Textiles</h1>
+                <h5 class="text-center text-lg mt-2 text-gray-600">Located in Siem Reap, Cambodia.</h5>
+                <p class="mt-4 text-gray-700 leading-relaxed">
+                    The purpose of this museum is to facilitate the communication of people living along the Mekong River and the Ganges River to show the civilization, culture and trade relations of member countries such as Cambodia, India, Laos, Myanmar, Thailand and Vietnam.
+                </p>
+            </div>
+            <div class="scroll-container h-64 md:h-96 order-1 md:order-2">
+                <img src="https://apsaraauthority.gov.kh/wp-content/uploads/2021/07/APSARA-Authority_Angkor-Temple_MGC-Asian-Traditional-Textiles-Museum-_Siem-Reap-37.jpg" class="rounded-lg shadow-md" alt="Museum">
+                <img src="https://cdn.cc-times.com/kh.cc-times.com/images/22853/large/photo_2024-02-02_15-17-54.jpg?1707182774" class="rounded-lg shadow-md" alt="Museum">
+                <img src="https://cdn.cc-times.com/kh.cc-times.com/media/29098/large/photo_2023-02-20_14-15-52.jpg?1676960001" class="rounded-lg shadow-md" alt="Museum">
+                <img src="https://eacnews.asia/uploads/images/29854/.jpg" class="rounded-lg shadow-md" alt="Museum">
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center bg-white rounded-lg shadow-lg p-6 my-8">
+            <div class="order-2">
+                <h1 class="text-3xl font-bold text-center">Angkor National Museum</h1>
+                <h5 class="text-center text-lg mt-2 text-gray-600">Launched on November 12, 2007</h5>
+                <p class="mt-4 text-gray-700 leading-relaxed">
+                    Angkor National Museum is an archeological museum dedicated to the collection, preservation and display of Angkorian artifacts to provide information and education about the arts. And Khmer culture and civilization, with most collections dating back to the Angkorian period of the Khmer Empire, around the 9th to 14th centuries.
+                </p>
+            </div>
+            <div class="scroll-container h-64 md:h-96 order-1">
+                <img src="https://oss3.tnaot.com/tnaot/image/2021/03/21/83c156dc129c45a19549b3b12f57c6e6.jpg" class="rounded-lg shadow-md" alt="Pottery">
+                <img src="https://ezstatic1.ezweb.online/ezweb_2157/soem-panha/tourism/siem-reap/t41.2.jpg" class="rounded-lg shadow-md" alt="Pottery">
+                <img src="https://image.thmeythmey.com/pictures/2018/01/05/thumb2/07.jpg" class="rounded-lg shadow-md" alt="Pottery">
+                <img src="https://cambodiapropertyreport.com//storage/posts/November2022/45.jpg" class="rounded-lg shadow-md" alt="Pottery">
+            </div>
+        </div>
+    </section>
+
+    <section class="mt-20">
+        <header class="text-center pb-8 pt-4">
+            <h1 class="text-3xl md:text-5xl font-bold text-gray-800">Enjoy the Pagodas of <span class="text-blue-600">Cambodia</span></h1>
+        </header>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            
+            <div class="bg-white rounded-lg shadow-lg overflow-hidden relative">
+                <div class="absolute top-2 left-2 bg-black bg-opacity-70 text-white text-xs px-2 py-1 rounded-md">Wat Reach Bo</div>
+                <div class="scroll-container h-64">
+                    <img src="https://oss2.tnaot.com/tnaot/image/2020/11/15/fe94c7de41514802bf27a4406a56a5c7.jpg" alt="Wat Reach Bo">
+                    <img src="https://image.thmeythmey.com/pictures/2022/10/13/131020221529a__2_.jpg" alt="Wat Reach Bo">
+                </div>
+            </div>
+
+
+            <div class="bg-white rounded-lg shadow-lg overflow-hidden relative">
+                <div class="absolute top-2 left-2 bg-black bg-opacity-70 text-white text-xs px-2 py-1 rounded-md">Wat Damnak</div>
+                <div class="scroll-container h-64">
+                    <img src="https://asset.ams.com.kh/khmercivilization/media/%E1%9E%9A%E1%9E%BC%E1%9E%94%E1%9E%9B%E1%9F%81%E1%9E%81%E1%9F%A1-%E1%9E%9C%E1%9E%B7%E1%9E%A0%E1%9E%B6%E1%9E%9A%E1%9E%98%E1%9E%BE%E1%9E%9B%E1%9E%91%E1%9E%B7%E1%9E%9F%E1%9E%A2%E1%9E%B6%E1%9E%82%E1%9F%92%E1%9E%93%E1%9F%81%E1%9E%99%E1%9F%8D-1024x683.jpg" alt="Wat Damnak">
+                    <img src="https://www.guiaportuguesdeangkorwat.com/en/userfiles/wat-damnak.jpg" alt="Wat Damnak">
+                </div>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-lg overflow-hidden relative">
+                <div class="absolute top-2 left-2 bg-black bg-opacity-70 text-white text-xs px-2 py-1 rounded-md">Wat Preah Brahma Roth</div>
+                <div class="scroll-container h-64">
+                    <img src="https://sroksrear.wordpress.com/wp-content/uploads/2014/01/dsc00394.jpg" alt="Wat Preah Brahma Roth">
+                    <img src="https://oss3.tnaot.com/tnaot/image/2021/04/15/cef80e68b1204718810d2ea11a70ad75.jpg" alt="Wat Preah Brahma Roth">
+                </div>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-lg overflow-hidden relative">
+                <div class="absolute top-2 left-2 bg-black bg-opacity-70 text-white text-xs px-2 py-1 rounded-md">Wat Kesararam</div>
+                <div class="scroll-container h-64">
+                    <img src="https://helloangkor.com/wp-content/uploads/2022/07/HA5D9702.jpg" alt="Wat Kesararam">
+                    <img src="https://sroksrear.wordpress.com/wp-content/uploads/2014/01/dsc00356.jpg" alt="Wat Kesararam">
+                </div>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-lg overflow-hidden relative">
+                <div class="absolute top-2 left-2 bg-black bg-opacity-70 text-white text-xs px-2 py-1 rounded-md">Wat Preah Indokosey</div>
+                <div class="scroll-container h-64">
+                    <img src="https://sroksrear.wordpress.com/wp-content/uploads/2014/01/dsc00557.jpg" alt="Wat Preah Indokosey">
+                    <img src="https://image.thmeythmey.com/pictures/2021/04/16/a8.jpg" alt="Wat Preah Indokosey">
+                </div>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-lg overflow-hidden relative">
+                <div class="absolute top-2 left-2 bg-black bg-opacity-70 text-white text-xs px-2 py-1 rounded-md">Wat Po Langka</div>
+                <div class="scroll-container h-64">
+                    <img src="https://image.thmeythmey.com/pictures/2021/04/16/a5.jpg" alt="Wat Po Langka">
+                    <img src="https://sroksrear.wordpress.com/wp-content/uploads/2014/01/dsc00508.jpg" alt="Wat Po Langka">
+                </div>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+
+<footer class="bg-gray-800 text-gray-300 py-12 border-t border-gray-700 mt-10">
+    <div class="container mx-auto px-4 grid grid-cols-1 md:grid-cols-4 gap-12">
+        <div>
+            <h3 class="text-white text-2xl font-bold mb-4">Siem Reap Tourism</h3>
+            <p class="text-sm leading-relaxed">
+                Explore the rich history and breathtaking beauty of Siem Reap, the gateway to the magnificent temples of Angkor.
+            </p>
+        </div>
+        <div>
+            <h3 class="text-white text-xl font-semibold mb-4">Explore</h3>
+            <ul class="space-y-2">
+                <li><a href="#" class="hover:text-blue-400 transition-colors duration-300">Angkor Wat</a></li>
+                <li><a href="#" class="hover:text-blue-400 transition-colors duration-300">Tonle Sap Lake</a></li>
+                <li><a href="#" class="hover:text-blue-400 transition-colors duration-300">Phnom Kulen</a></li>
+                <li><a href="#" class="hover:text-blue-400 transition-colors duration-300">Phare, The Circus</a></li>
+            </ul>
+        </div>
+        <div>
+            <h3 class="text-white text-xl font-semibold mb-4">Contact</h3>
+            <ul class="space-y-2">
+                <li class="flex items-center space-x-2"><span class="text-blue-400"><i class="fas fa-phone"></i></span><span>(855) 81 816 685</span></li>
+                <li class="flex items-center space-x-2"><span class="text-blue-400"><i class="fas fa-envelope"></i></span><span>phanrithy16@gmail.com</span></li>
+                <li class="flex items-center space-x-2"><span class="text-blue-400"><i class="fas fa-map-marker-alt"></i></span><span>Siem Reap, Cambodia</span></li>
+            </ul>
+        </div>
+        <div>
+            <h3 class="text-white text-xl font-semibold mb-4">Follow Us</h3>
+            <div class="flex space-x-4">
+                <a href="#" aria-label="Facebook" class="text-blue-400 hover:text-white transition-colors duration-300 text-2xl"><i class="fab fa-facebook-square"></i></a>
+                <a href="#" aria-label="Twitter" class="text-blue-400 hover:text-white transition-colors duration-300 text-2xl"><i class="fab fa-twitter-square"></i></a>
+                <a href="#" aria-label="Instagram" class="text-blue-400 hover:text-white transition-colors duration-300 text-2xl"><i class="fab fa-instagram-square"></i></a>
+                <a href="#" aria-label="YouTube" class="text-blue-400 hover:text-white transition-colors duration-300 text-2xl"><i class="fab fa-youtube-square"></i></a>
+            </div>
+        </div>
+    </div>
+    <div class="container mx-auto px-4 mt-12 pt-6 border-t border-gray-700 text-center text-sm">
+        © 2025 Siem Reap Tourism. All rights reserved.
+    </div>
+</footer>
+
+<button id="back-to-top" class="fixed bottom-6 right-6 bg-blue-600 text-white p-3 rounded-full shadow-lg opacity-0 transition-opacity duration-300 hover:bg-blue-700">
+    <i class="fas fa-arrow-up"></i>
+</button>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const backToTopButton = document.getElementById('back-to-top');
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                backToTopButton.classList.remove('opacity-0');
+                backToTopButton.classList.add('opacity-100');
+            } else {
+                backToTopButton.classList.remove('opacity-100');
+                backToTopButton.classList.add('opacity-0');
+            }
+        });
+
+        backToTopButton.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    });
+</script>
+
+</body>
+</html>

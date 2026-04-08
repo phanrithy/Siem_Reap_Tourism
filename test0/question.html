@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Siem Reap Tourism</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Battambang&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      font-family: 'Battambang', sans-serif;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+  </style>
+</head>
+<body class="bg-gray-100 text-gray-800">
+
+  <!-- Hero Section -->
+  <section class="relative bg-cover bg-center h-screen" style="background-image: url('https://images.unsplash.com/photo-1506702315536-dd8b83e2dcf9?auto=format&fit=crop&w=1950&q=80');">
+    <div class="absolute inset-0 bg-black opacity-50"></div>
+    <div class="relative z-10 flex flex-col items-center justify-center h-full text-center text-white">
+      <h1 class="text-5xl md:text-6xl font-bold mb-6">Discover the Wonders of Siem Reap</h1>
+      <p class="text-xl md:text-2xl mb-8">Explore Angkor Wat, local culture, and breathtaking scenery</p>
+      <a href="#questions" class="bg-blue-600 text-white py-4 px-8 rounded-md font-bold hover:bg-white hover:text-blue-600 transition-colors">
+        Explore Your Trip
+      </a>
+    </div>
+  </section>
+
+  <!-- Testimonials Section -->
+  <section class="py-16 bg-white">
+    <div class="container mx-auto px-4">
+      <h2 class="text-3xl font-bold text-center mb-12">What Travelers Say</h2>
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="bg-gray-100 p-6 rounded-lg shadow-lg">
+          <p class="mb-4">“Siem Reap was the most magical place I’ve ever visited. Angkor Wat is breathtaking!”</p>
+          <h3 class="font-bold">— Sarah J.</h3>
+        </div>
+        <div class="bg-gray-100 p-6 rounded-lg shadow-lg">
+          <p class="mb-4">“I loved the culture, food, and friendly people. Highly recommend visiting!”</p>
+          <h3 class="font-bold">— David P.</h3>
+        </div>
+        <div class="bg-gray-100 p-6 rounded-lg shadow-lg">
+          <p class="mb-4">“An unforgettable experience. The temples and markets are a must-see!”</p>
+          <h3 class="font-bold">— Maria L.</h3>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery Section -->
+  <section class="py-16 bg-gray-50">
+    <div class="container mx-auto px-4">
+      <h2 class="text-3xl font-bold text-center mb-12">Explore the Beauty</h2>
+      <div class="grid md:grid-cols-3 gap-6">
+        <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80" alt="Beach" class="rounded-lg shadow-lg w-full h-64 object-cover">
+        <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80" alt="Temple" class="rounded-lg shadow-lg w-full h-64 object-cover">
+        <img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=800&q=80" alt="Market" class="rounded-lg shadow-lg w-full h-64 object-cover">
+      </div>
+    </div>
+  </section>
+
+  <!-- Questions Section -->
+  <section id="questions" class="py-16 bg-gray-900 text-white">
+    <div class="container mx-auto px-4">
+      <h2 class="text-3xl font-bold text-center mb-8">Plan Your Trip</h2>
+      <form class="space-y-4 max-w-lg mx-auto">
+        <input type="text" placeholder="Your Name" class="w-full p-3 rounded text-black" required>
+        <input type="email" placeholder="Your Email" class="w-full p-3 rounded text-black" required>
+        <textarea placeholder="Your Question" class="w-full p-3 rounded text-black" rows="5" required></textarea>
+        <button type="submit" class="bg-blue-600 text-white py-3 px-6 rounded font-bold hover:bg-blue-500">
+          Submit Question
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-gray-800 text-white py-6">
+    <div class="container mx-auto px-4 text-center">
+      <p>&copy; 2025 Siem Reap Tourism. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+</body>
+</html>

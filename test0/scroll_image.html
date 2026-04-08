@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <h1 id="demo"></h1>
+  <p class="p"></p>
+  <button id="button">Try it</button>
+
+  <script>
+    document.getElementById("demo").innerHTML = "Hello World";
+    document.querySelector(".p").innerHTML = "Hello World";
+
+    document.getElementById("button").addEventListener("click", function() {
+      alert("Hello World");
+    });
+  </script>
+</body>
+</html>

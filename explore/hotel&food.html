@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotel and Restaurant - Siem Reap Tourism</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom styles */
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        /* Custom scrollbar hiding utility */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;  /* IE and Edge */
+            scrollbar-width: none;  /* Firefox */
+        }
+        
+        /* Mobile menu animation */
+        .mobile-menu {
+            transform: translateX(100%);
+            transition: transform 0.3s ease-in-out;
+        }
+        
+        .mobile-menu.active {
+            transform: translateX(0);
+        }
+
+        /* Grid Container for all cards */
+        .card-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        /* Individual Hotel Card Styling */
+        .hotel-card {
+            width: 300px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .hotel-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Image Container & Hover Effect Setup */
+        .image-container {
+            height: 200px;
+            display: flex;
+            overflow-x: scroll;
+            scroll-snap-type: x mandatory;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.4s ease;
+            scroll-behavior: auto;
+            flex-shrink: 0;
+            scroll-snap-align: start;
+        }
+
+        .hotel-card:hover .image-container img {
+            transform: scale(1.1);
+        }
+
+        /* Card Content Styling */
+        .card-content {
+            padding: 20px;
+        }
+
+        .hotel-name {
+            font-size: 1.25em;
+            margin: 0 0 10px 0;
+            color: #222;
+        }
+
+        .description {
+            font-size: 0.9em;
+            color: #666;
+            line-height: 1.5;
+            margin: 0 0 15px 0;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-900 font-sans">
+
+    <!-- Header -->
+   <header class="bg-white py-4 shadow-lg sticky top-0 z-40">
+    <div class="container mx-auto px-4 flex justify-between items-center">
+        <div class="text-3xl font-bold text-gray-800">
+            <a href="/Mainn/home.html">Siem Reap Tourism</a>
+        </div>
+
+        <nav class="hidden md:block">
+            <ul class="flex items-center space-x-6 lg:space-x-8">
+                <li><a href="/Mainn/home.html" class="text-gray-600 hover:text-blue-600 transition-colors duration-300 text-lg font-medium">Home</a></li>
+                <li class="relative group">
+                    <a href="#" class="text-blue-600 hover:text-blue-600 transition-colors duration-300 text-lg font-medium">Explore</a>
+                    <div class="absolute top-full left-1/2 -translate-x-1/2 hidden group-hover:block bg-white min-w-[160px] shadow-xl z-10 py-2 rounded-lg mt-2">
+                        <a href="/Mainn/natural.html" class="block px-4 py-2 text-gray-800 hover:bg-gray-100">Natural</a>
+                        <a href="/Mainn/culture.html" class="block px-4 py-2 text-gray-800 hover:bg-gray-100">Culture</a>
+                        <a href="/Mainn/modern.html" class="block px-4 py-2 text-gray-800 hover:bg-gray-100">Modern</a>
+                        <a href="/Mainn/innovative.html" class="block px-4 py-2 text-gray-800 hover:bg-gray-100">Innovative</a>
+                        <a href="/Mainn/hotel&food.html" class="block px-4 py-2 text-blue-800 hover:bg-gray-100">Hotel&Food</a>
+                    </div>
+                </li>
+                <li><a href="/Mainn/about_us.html" class="text-gary-600 hover:text-blue-600 transition-colors duration-300 text-lg font-medium">About Us</a></li>
+            </ul>
+        </nav>
+
+        <div class="flex items-center space-x-4">
+            <button id="mobile-menu-button" class="md:hidden text-gray-800 text-2xl">
+                <i class="fas fa-bars"></i>
+            </button>
+
+              <a href="#" class="hidden md:block">
+                <img src="https://i.pinimg.com/1200x/89/1b/85/891b85731c9aa43d9199f71365d5aae1.jpg" 
+                     alt="buddha Flag"
+                     class="w-14 h-auto object-cover hover:opacity-80 transition-opacity shadow-md">
+            </a>
+              <a href="#" class="hidden md:block">
+                <img src="https://flagcdn.com/w40/kh.png" 
+                     alt="Cambodia Flag"
+                     class="w-14 h-auto object-cover hover:opacity-80 transition-opacity shadow-md">
+            </a>
+            <a href="#" class="hidden md:block">
+                <img src="https://i.pinimg.com/1200x/e3/1c/2f/e31c2f6886c0747f08c428116ec30e6f.jpg" 
+                     alt="Royal Flag"
+                     class="w-14 h-auto object-cover hover:opacity-80 transition-opacity shadow-md">
+            </a>
+        </div>
+    </div>
+</header>
+
+
+    <!-- Hotels Section -->
+    <section id="hotels" class="py-16 bg-gray-50">
+        <h1 class="text-4xl font-bold text-gray-900 text-center mb-4">Hotels In Siem Reap</h1>
+        <p class="text-center text-gray-600 mb-12">Discover the finest accommodations in Siem Reap</p>
+        
+        <div class="card-grid">
+            <div class="hotel-card">
+                <div class="image-container">
+                    <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/1c/0b/a3/db/beautiful-of-the-swimming.jpg?w=1400&h=800&s=1" alt="Golden Temple Residence">
+                    <img src="https://goldentemple.asia/residence/wp-content/uploads/2016/10/Golden-Temple-Residence-2-26-500x293.jpg" alt="Golden Temple Residence">
+                    <img src="https://goldentemple.asia/residence/wp-content/uploads/2017/03/Golden-Temple-Residence-103-1140x450.jpg" alt="Golden Temple Residence">
+                    <img src="https://goldentemple.asia/residence/wp-content/uploads/2016/10/Event1.jpg" alt="Golden Temple Residence">
+                    <img src="https://goldentemple.asia/residence/wp-content/uploads/2016/11/Golden-Temple-Residence-2-25-1140x450.jpg" alt="Golden Temple Residence">
+                </div>
+                <div class="card-content">
+                    <h3 class="hotel-name">Golden Temple Residence</h3>
+                    <p class="description">Located in the heart of Siem Reap near the night market, our residence offers a tranquil oasis with a serene pool and lush greenery. Inspired by Khmer temples, the elegant concrete design blends modern comfort with luxurious, artful Cambodian style.</p>
+                    <div class="additional-info">
+                        <p>⭐️ 5/5 (3.6k reviews)</p>
+                        <p>💰 From $40/night</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hotel-card">
+                <div class="image-container">
+                    <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/0f/50/c4/7f/1-of-our-2-pools-here.jpg?w=1800&h=1000&s=1" alt="Jaya House River Park Hotel">
+                    <img src="https://cdn.prod.website-files.com/5e3a3ff2644c74c2e396b251/602569e648c3535e38e3a26f_Junior%20Suite%20main%20photo.jpeg" alt="">
+                    <img src="https://cdn.prod.website-files.com/5e3a3ff2644c74c2e396b251/602569e5a35fad134c581dfb_Junior%20SUite%202.jpeg" alt="">
+                    <img src="https://cdn.prod.website-files.com/5e3a3ff2644c74c2e396b251/602569e602aa290852ca3ef9_Junior%20Suite1.jpeg" alt="">
+                    <img src="https://cdn.prod.website-files.com/5e3a3ff2644c74c2e396b251/602569e611400d9bd5e1df07_Junior%20Pool%20Suite%201.jpeg" alt="">
+                </div>
+                <div class="card-content">
+                    <h3 class="hotel-name">Jaya House River Park Hotel</h3>
+                    <p class="description">Peacefully set by the Siem Reap River, our boutique hotel offers 36 rooms with balconies or direct garden and pool access, two pools, a spa, and a restaurant—just 6 minutes from town, on the way to Angkor Wat.</p>
+                    <div class="additional-info">
+                        <p>⭐️ 4.9/5 (1.1k reviews)</p>
+                        <p>💰 From $35/night</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hotel-card">
+                <div class="image-container">
+                    <img src="https://tse1.mm.bing.net/th/id/OIP.gV9Jc2P8rhXpPPi2G_fenAHaDm?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Sofitel Angkor">
+                    <img src="https://m.ahstatic.com/is/image/accorhotels/aja_p_4396-63:16by9?fmt=webp&op_usm=1.75,0.3,2,0&resMode=sharp2&iccEmbed=true&icc=sRGB&dpr=on,1.5&wid=793&hei=446&qlt=80" alt="">
+                    <img src="https://m.ahstatic.com/is/image/accorhotels/aja_p_4396-60:16by9?fmt=webp&op_usm=1.75,0.3,2,0&resMode=sharp2&iccEmbed=true&icc=sRGB&dpr=on,1.5&wid=793&hei=446&qlt=80" alt="">
+                    <img src="https://m.ahstatic.com/is/image/accorhotels/aja_p_4396-66:16by9?fmt=webp&op_usm=1.75,0.3,2,0&resMode=sharp2&iccEmbed=true&icc=sRGB&dpr=on,1.5&wid=793&hei=446&qlt=80" alt="">
+                    <img src="https://m.ahstatic.com/is/image/accorhotels/aja_p_1744-07:16by9?fmt=webp&op_usm=1.75,0.3,2,0&resMode=sharp2&iccEmbed=true&icc=sRGB&dpr=on,1.5&wid=793&hei=446&qlt=80" alt="">
+                </div>
+                <div class="card-content">
+                    <h3 class="hotel-name">Sofitel Angkor Phokeethra Golf & Spa</h3>
+                    <p class="description">Just 10 minutes from Angkor Wat, our resort blends rich history with five-star luxury, offering Champagne breakfasts, fine French dining, and elegant family accommodations—welcome to Cambodia.</p>
+                    <div class="additional-info">
+                        <p>⭐️ 4.8/5 (4.9k reviews)</p>
+                        <p>💰 From $183/night</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hotel-card">
+                <div class="image-container">
+                    <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/17/6d/ed/21/swimming-pool.jpg?w=1400&h=-1&s=1" alt="La Residence Blanc D' Angkor">
+                    <img src="https://www.siem-reaphotel.com/data/Photos/300x300w/6650/665090/665090670.JPEG" alt="">
+                    <img src="https://www.siem-reaphotel.com/data/Photos/300x300w/6701/670193/670193883.JPEG" alt="">
+                    <img src="https://www.siem-reaphotel.com/data/Photos/300x300w/6651/665198/665198250.JPEG" alt="">
+                    <img src="https://www.siem-reaphotel.com/data/Photos/300x300w/12779/1277980/1277980279.JPEG" alt="">
+                </div>
+                <div class="card-content">
+                    <h3 class="hotel-name">La Residence Blanc D' Angkor</h3>
+                    <p class="description">La Residence Blanc D'Angkor is a modern 4-star hotel in central Siem Reap, featuring stylish rooms with balconies, a swim-up bar, and daily breakfast—just 10 minutes from Apsara Spice Garden.</p>
+                    <div class="additional-info">
+                        <p>⭐️ 4.6/5 (2.1k reviews)</p>
+                        <p>💰 From $36/night</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hotel-card">
+                <div class="image-container">
+                    <img src="https://viroths.siemreapbesthotels.com/data/Photos/1080x700w/16017/1601705/1601705070.JPEG" alt="Viroth's Hotel">
+                    <img src="https://viroths.siemreapbesthotels.com/data/Photos/450x450w/16191/1619187/1619187096.JPEG" alt="">
+                    <img src="https://viroth-hotel.com/wp-content/uploads/2024/01/1.Viroths_C048-Edit-1536x1152.jpg" alt="">
+                    <img src="https://viroth-hotel.com/wp-content/uploads/2024/01/1.Viroths_A386-Edit-1536x1152.jpg" alt="">
+                    <img src="https://viroth-hotel.com/wp-content/uploads/2024/01/3.Viroths_B010-Edit-1536x1152.jpg" alt="">
+                </div>
+                <div class="card-content">
+                    <h3 class="hotel-name">Viroth's Hotel</h3>
+                    <p class="description">Viroth's Hotel, set on a quiet, leafy street in Siem Reap's vibrant Wat Bo area, blends 50s-inspired design with lush greenery and vertical gardens. Just steps from the old market and a 15-minute drive to Angkor Wat.</p>
+                    <div class="additional-info">
+                        <p>⭐️ 5/5 (2.3k reviews)</p>
+                        <p>💰 From $56.53/night</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hotel-card">
+                <div class="image-container">
+                    <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/2f/d9/b8/4e/exterior.jpg?w=1400&h=800&s=1" alt="Raffles Grand Hotel D'angkor">
+                    <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/2f/1f/f9/f5/guest-room.jpg?w=1400&h=-1&s=1" alt="">
+                    <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/2f/1f/fa/05/guest-room.jpg?w=1400&h=-1&s=1" alt="">
+                    <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/2f/1f/fa/00/guest-room.jpg?w=1400&h=-1&s=1" alt="">
+                    <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/2f/1f/fa/0a/guest-room.jpg?w=1400&h=-1&s=1" alt="">
+                </div>
+                <div class="card-content">
+                    <h3 class="hotel-name">Raffles Grand Hotel D'angkor</h3>
+                    <p class="description">Since 1932, just 10 minutes from Angkor Wat. Set in 15 acres of French gardens, the hotel combines old-world charm with Cambodian touches, featuring refined rooms and award-winning amenities.</p>
+                    <div class="additional-info">
+                        <p>⭐️ 4.6/5 (225 reviews)</p>
+                        <p>💰 From $38/night</p>
+                    </div>
+                </div>
+            </div>
+
+              <div class="hotel-card">
+            <div class="image-container">
+                <img src="https://cf.bstatic.com/xdata/images/hotel/max1024x768/520693707.jpg?k=c84a79650c15006d2cf8924c4070415780eb9f322f8ca1a0fbeb2c8cf5569a29&o=" alt="La Residence Blanc D' Angkor">
+                <img src="https://cf.bstatic.com/xdata/images/hotel/max1024x768/683189822.jpg?k=285f4f3dc4753ca228f8a3ead55c6409f8b4044f8af487a20e1bb03e3c4581b3&o=" alt="">
+                <img src="https://cf.bstatic.com/xdata/images/hotel/max1024x768/683189631.jpg?k=523bfe8694af252e685130cb98a0993588c03fe41d5f6239c6a987c426eb0bf6&o=" alt="">
+                <img src="https://cf.bstatic.com/xdata/images/hotel/max1024x768/683191321.jpg?k=597bbc2b47c4e318986a3541bb417f3ce4771e4f5210d1254cada33919d7b891&o=" alt="">
+                <img src="https://cf.bstatic.com/xdata/images/hotel/max1024x768/508580498.jpg?k=d2878d55b99734bead7b4b9391372998439e04d67df70b9caa82786d67a457fc&o=" alt="">
+                <img src="https://cf.bstatic.com/xdata/images/hotel/max1024x768/508580517.jpg?k=a6571aff44a9d61fe3db10329957b021cc4e31c8e152d6f3c56a99651f95845c&o=" alt="">
+                <img src="https://cf.bstatic.com/xdata/images/hotel/max1024x768/513166570.jpg?k=52c50dc62cee49a66467def61e330eceb64da9c87b1d2366113b31d6bae53073&o=" alt="">
+                <img src="https://cf.bstatic.com/xdata/images/hotel/max1024x768/683190511.jpg?k=227bb4202d96952c19b1e61b3a640c6cd63c761c7caa4d9773dc5875e67aa0cf&o=" alt="">
+                <img src="" alt="">
+            </div>
+        <div class="card-content">
+                <h3 class="hotel-name">Harmony Indochine d'Angkor</h3>
+                <p class="description"> Harmony Indochine d’Angkor in Siem Reap offers family rooms with air-conditioning, private bathrooms, and garden or city views. Each room includes a tea and coffee maker, work desk, and free WiFi.</p>
+                <div class="additional-info">
+                    <p>⭐️ 4.5/5 (128 reviews)</p>
+                    <p>💰 From $10/night</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="hotel-card">
+            <div class="image-container">
+                 <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/11/84/fb/f1/central-suite-residence.jpg?w=300&h=-1&s=1" alt="La Residence Blanc D' Angkor">
+                <img src=https://dynamic-media-cdn.tripadvisor.com/media/photo-o/13/66/2e/34/central-suite-residence.jpg?w=1400&h=-1&s=1"" alt="">
+                <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/0c/f3/9b/fe/honeymoon-suite.jpg?w=2000&h=-1&s=1" alt="">
+                <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/15/9b/08/0e/central-suite-residence.jpg?w=1400&h=-1&s=1" alt="">
+                <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/0c/f3/a0/c9/deluxe-room.jpg?w=2000&h=-1&s=1" alt="">
+                <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/17/e1/6b/33/photo5jpg.jpg?w=1400&h=-1&s=1" alt="">
+                <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/14/85/1e/cc/photo3jpg.jpg?w=1400&h=-1&s=1" alt="">
+                <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/16/dc/6d/30/central-suite-residence.jpg?w=1400&h=-1&s=1" alt="">
+                <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/14/cb/40/f3/central-suite-residence.jpg?w=1100&h=-1&s=1" alt="">
+                
+            </div>
+        <div class="card-content">
+                <h3 class="hotel-name">Central Suite Residence</h3>
+                <p class="description">Central Suite Residence boasts 32 luxurious rooms that are perfectly located on Sok San Road in the heart of Siem Reap. While the downtown district is literally but a few minutes walk away, the hotel still offers an oasis of calm, peace, and tranquility. Within a 20 minute drive to the world heritage site of Angkor Archaeological Park and with a myriad of bars, restaurants and shops nearby, you are never far from all Siem Reap has to offer.</p>
+                <div class="additional-info">
+                    <p>⭐️ 5/5 (3,9k reviews)</p>
+                    <p>💰 From $58/night</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="hotel-card">
+            <div class="image-container">
+                <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/30/a1/9b/05/caption.jpg?w=1400&h=800&s=1" alt="La Residence Blanc D' Angkor">
+                <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/17/59/1c/0b/20190428-152730-largejpg.jpg?w=1400&h=-1&s=1" alt="">
+                <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/14/09/7c/9f/memoire-siem-reap-hotel.jpg?w=1400&h=-1&s=1" alt="">
+                <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/14/54/9c/c2/20180823-142420-largejpg.jpg?w=1400&h=-1&s=1" alt="">
+                <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/30/94/e8/71/caption.jpg?w=1400&h=-1&s=1" alt="">
+                <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/30/94/e8/75/caption.jpg?w=1400&h=-1&s=1" alt="">
+                <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/17/c5/69/75/memoire-siem-reap-hotel.jpg?w=1100&h=-1&s=1" alt="">
+                <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/16/af/73/a6/memoire-siem-reap-hotel.jpg?w=1100&h=-1&s=1" alt="">
+                <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/10/6f/09/93/photo2jpg.jpg?w=2000&h=-1&s=1" alt="">
+                <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/0c/ee/89/ce/memoire-siem-reap-hotel.jpg?w=1000&h=-1&s=1" alt="">
+               
+            </div>
+        <div class="card-content">
+                <h3 class="hotel-name">Memoire Siem Reap Hotel</h3>
+                
+                <p class="description">A boutique hotel experience, lorem ipsum text praesent tincidunt ipsum ipsum.Memoire Siem Reap Hotel is near Angkor Market and Pub Street, offering a pool, gym, free WiFi, and airport transfers. Rooms feature Khmer decor and modern amenities. The hotel has a restaurant, spa, tour desk, and 24-hour service.</p>
+                <div class="additional-info">
+                    <p>⭐️ 4.8/5 (846 reviews)</p>
+                    <p>💰 From $22/night</p>
+                </div>
+            </div>
+        </div>
+        <div class="hotel-card">
+            <div class="image-container">
+                <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/2a/58/47/a5/swimming-pool.jpg?w=1400&h=-1&s=1" alt="La Residence Blanc D' Angkor">
+                <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/30/42/52/17/caption.jpg?w=1400&h=-1&s=1" alt="">
+                <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/30/3d/64/54/caption.jpg?w=1400&h=-1&s=1" alt="">
+                <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/30/12/4a/a6/caption.jpg?w=1100&h=-1&s=1" alt="">
+                <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/30/08/00/ee/caption.jpg?w=1400&h=-1&s=1" alt="">
+                <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/2e/59/48/81/caption.jpg?w=1400&h=-1&s=1" alt="">
+                <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/29/aa/ca/17/bathroom-of-villa-family.jpg?w=1400&h=-1&s=1" alt="">
+                <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/29/aa/ca/14/bathroom.jpg?w=1400&h=-1&s=1" alt="">
+               
+            </div>
+        <div class="card-content">
+                <h3 class="hotel-name">Sala Siem Reap Hotel</h3>
+                <p class="description">Sala Siem Reap Hotel, located in the city center on Rue du Charles de Gaulle, blends natural beauty with rich cultural decor for a unique stay. Just steps from Angkor Market II and opposite the Angkor National Museum, it’s 300–400 meters from the Royal Palace and a 20-minute walk to Pub Street. Angkor Wat is 6 km away. The hotel offers warm service and an immersive cultural experience in a stylish, historic setting.</p>
+                <div class="additional-info">
+                    <p>⭐️ 4.9/5 (321 reviews)</p>
+                    <p>💰 From $27/night</p>
+                </div>
+            </div>
+        </div>
+        <div class="hotel-card">
+            <div class="image-container">
+                <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/0e/49/e9/a7/main-entrance.jpg?w=1200&h=-1&s=1" alt="La Residence Blanc D' Angkor">
+                <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/08/4e/19/db/siem-reap-riverside.jpg?w=2000&h=-1&s=1" alt="">
+                <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/08/4e/24/6d/siem-reap-riverside.jpg?w=2000&h=-1&s=1" alt="">
+                <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/08/4e/19/f9/siem-reap-riverside.jpg?w=2000&h=-1&s=1" alt="">
+                <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/08/4e/23/58/siem-reap-riverside.jpg?w=2000&h=-1&s=1" alt="">
+                <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/08/4e/19/fc/siem-reap-riverside.jpg?w=2000&h=-1&s=1" alt="">
+                <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-s/02/48/76/fa/bathroom.jpg?w=400&h=-1&s=1" alt="">
+                <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/0e/9a/ab/97/siem-reap-riverside.jpg?w=1600&h=-1&s=1" alt="">
+               
+            </div>
+        <div class="card-content">
+                <h3 class="hotel-name">Siem Reap Riverside Hotel</h3>
+                <p class="description">Our hotel enjoys a strategic location in the town of Siem Reap, within walking distance to all shopping, entertainment, financial and business centers.</p>
+               <div class="additional-info">
+                    <p>⭐️ 4.0/5 (274 reviews)</p>
+                    <p>💰 From $10/night</p>
+                </div>
+            </div>
+        </div>
+        <div class="hotel-card">
+            <div class="image-container">
+                <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/08/2c/6d/97/siem-reap-evergreen-hotel.jpg?w=1800&h=1000&s=1" alt="La Residence Blanc D' Angkor">
+                <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-s/02/7a/1a/29/deluxe-room.jpg?w=600&h=-1&s=1" alt="">
+                <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/08/2c/6f/f3/siem-reap-evergreen-hotel.jpg?w=2000&h=-1&s=1" alt="">
+                <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-s/02/7f/3e/95/guest-room.jpg?w=600&h=-1&s=1" alt="">
+                <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/08/2c/6f/a4/siem-reap-evergreen-hotel.jpg?w=2000&h=-1&s=1" alt="">
+                <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-s/02/7f/3e/93/deluxe-double-garden.jpg?w=600&h=-1&s=1" alt="">
+                <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/08/2c/6d/d9/siem-reap-evergreen-hotel.jpg?w=2000&h=-1&s=1" alt="">
+                <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/08/2c/74/01/siem-reap-evergreen-hotel.jpg?w=2000&h=-1&s=1" alt="">
+                <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/03/95/b1/23/caption.jpg?w=2000&h=-1&s=1" alt="">
+                <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/06/bb/35/6f/siem-reap-evergreen-hotel.jpg?w=2000&h=-1&s=1" alt="">
+                <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/10/10/69/40/photo1jpg.jpg?w=2000&h=-1&s=1" alt="">
+                
+            </div>
+        <div class="card-content">
+                <h3 class="hotel-name">Siem Reap Evergreen Hotel</h3>
+                <p class="description">Siem Reap Evergreen Hotel is a boutique hotel just 5 minutes from Old Market, Night Market, and Pub Street, and 15 minutes from Angkor Wat. Located near Phsar Samaki, Phsar Leu, and the bus station, it offers spacious, modern rooms at great value. Friendly staff are available 24/7 to assist during your stay.</p>
+                <div class="additional-info">
+                    <p>⭐️ 4.3/5 (240 reviews)</p>
+                    <p>💰 From $74/night</p>
+                </div>
+            </div>
+        </div>
+        </div>
+    </section>
+
+    <!-- Restaurants Section -->
+    <section id="restaurants" class="py-16 bg-white">
+        <div class="container mx-auto px-4 py-12">
+            <header class="mb-8">
+                <h1 class="text-4xl font-bold text-gray-900 text-center">Welcome to the Restaurants in Siem Reap</h1>
+                <p class="text-lg text-gray-600 mt-1 text-center">Refreshing with all the sweetness.</p>
+            </header>
+
+            <div class="relative">
+                <button id="scroll-left" class="absolute left-0 top-1/2 -translate-y-1/2 z-10 bg-white/80 p-2 rounded-full shadow-md hover:bg-white transition-colors duration-300 cursor-pointer hidden sm:block -ml-4">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-gray-800" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+                    </svg>
+                </button>
+
+                <div id="gallery-container" class="flex overflow-x-auto space-x-6 pb-4 no-scrollbar">
+                    <!-- Restaurant Card 1: Khmer Grill -->
+                    <div class="card flex-shrink-0 w-64 h-96 rounded-xl shadow-lg overflow-hidden relative group">
+                        <div class="mini-gallery-container w-full h-full flex overflow-x-auto snap-x snap-mandatory no-scrollbar">
+                            <img class="w-full h-full object-cover flex-shrink-0 snap-center transition-transform duration-500 group-hover:scale-110" src="https://media-cdn.tripadvisor.com/media/photo-s/12/c4/4b/3b/photo1jpg.jpg" alt="Khmer Grill Dish 1">
+                            <img class="w-full h-full object-cover flex-shrink-0 snap-center transition-transform duration-500 group-hover:scale-110" src="https://media-cdn.tripadvisor.com/media/photo-s/22/4b/3b/8c/mashed-potato-with-salmon.jpg" alt="Khmer Grill Dish 2">
+                            <img class="w-full h-full object-cover flex-shrink-0 snap-center transition-transform duration-500 group-hover:scale-110" src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/22/3f/d2/bc/khmer-steak-with-green.jpg" alt="Khmer Grill Dish 3">
+                            <img class="w-full h-full object-cover flex-shrink-0 snap-center transition-transform duration-500 group-hover:scale-110" src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/2c/f6/07/64/user-review-upload.jpg" alt="Khmer Grill Dish 4">
+                            <img class="w-full h-full object-cover flex-shrink-0 snap-center transition-transform duration-500 group-hover:scale-110" src="https://media-cdn.tripadvisor.com/media/photo-s/22/4b/3b/b4/pokchoy-brocoli-oliver.jpg" alt="Khmer Grill Dish 5">
+                        </div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent pointer-events-none"></div>
+                        <div class="absolute bottom-0 left-0 p-5 z-10">
+                            <h3 class="text-2xl font-bold text-white">Khmer Grill</h3>
+                            <p class="text-white/90">The Khmer Grill offers Asian food and European cuisine with special prices.</p>
+                        </div>
+                        <button class="card-scroll-left absolute left-2 top-1/2 -translate-y-1/2 z-20 bg-white/60 p-1 rounded-full shadow-md hover:bg-white transition-opacity duration-300 opacity-0 group-hover:opacity-100">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-gray-800" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" /></svg>
+                        </button>
+                        <button class="card-scroll-right absolute right-2 top-1/2 -translate-y-1/2 z-20 bg-white/60 p-1 rounded-full shadow-md hover:bg-white transition-opacity duration-300 opacity-0 group-hover:opacity-100">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-gray-800" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
+                        </button>
+                    </div>
+
+                    <!-- Restaurant Card 2: Il Forno -->
+                    <div class="card flex-shrink-0 w-64 h-96 rounded-xl shadow-lg overflow-hidden relative group">
+                        <div class="mini-gallery-container w-full h-full flex overflow-x-auto snap-x snap-mandatory no-scrollbar">
+                            <img class="w-full h-full object-cover flex-shrink-0 snap-center transition-transform duration-500 group-hover:scale-110" src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/1b/32/7c/99/filetto-di-spignola-in.jpg" alt="Il Forno Dish 1">
+                            <img class="w-full h-full object-cover flex-shrink-0 snap-center transition-transform duration-500 group-hover:scale-110" src="https://ilforno.restaurant/wp-content/uploads/sites/3089/2020/01/IlForno_Mar2014_IMG_8191-1024x683-1.jpg" alt="Il Forno Dish 2">
+                            <img class="w-full h-full object-cover flex-shrink-0 snap-center transition-transform duration-500 group-hover:scale-110" src="https://ilforno.restaurant/wp-content/uploads/sites/3089/2015/10/IlForno_Mar2014_IMG_8803-480.jpg" alt="Il Forno Dish 3">
+                            <img class="w-full h-full object-cover flex-shrink-0 snap-center transition-transform duration-500 group-hover:scale-110" src="https://media-cdn.tripadvisor.com/media/photo-s/11/43/29/24/deepfried-calamari.jpg" alt="Il Forno Dish 4">
+                            <img class="w-full h-full object-cover flex-shrink-0 snap-center transition-transform duration-500 group-hover:scale-110" src="https://media-cdn.tripadvisor.com/media/photo-s/10/41/13/ca/homemade-creme-caramel.jpg" alt="Il Forno Dish 5">
+                        </div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent pointer-events-none"></div>
+                        <div class="absolute bottom-0 left-0 p-5 z-10">
+                            <h3 class="text-2xl font-bold text-white">Il Forno</h3>
+                            <p class="text-white/90">Il Forno offers authentic European cuisine with delicious flavors and the best prices.</p>
+                        </div>
+                        <button class="card-scroll-left absolute left-2 top-1/2 -translate-y-1/2 z-20 bg-white/60 p-1 rounded-full shadow-md hover:bg-white transition-opacity duration-300 opacity-0 group-hover:opacity-100">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-gray-800" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" /></svg>
+                        </button>
+                        <button class="card-scroll-right absolute right-2 top-1/2 -translate-y-1/2 z-20 bg-white/60 p-1 rounded-full shadow-md hover:bg-white transition-opacity duration-300 opacity-0 group-hover:opacity-100">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-gray-800" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
+                        </button>
+                    </div>
+
+                    <!-- Restaurant Card 3: Malis Siem Reap -->
+                    <div class="card flex-shrink-0 w-64 h-96 rounded-xl shadow-lg overflow-hidden relative group">
+                        <div class="mini-gallery-container w-full h-full flex overflow-x-auto snap-x snap-mandatory no-scrollbar">
+                            <img class="w-full h-full object-cover flex-shrink-0 snap-center transition-transform duration-500 group-hover:scale-110" src="https://media-cdn.tripadvisor.com/media/photo-s/18/a4/3b/1d/deep-fried-soft-shell.jpg" alt="Malis Dish 1">
+                            <img class="w-full h-full object-cover flex-shrink-0 snap-center transition-transform duration-500 group-hover:scale-110" src="https://dimg04.c-ctrip.com/images/10020j000000ahyso99E8_R_400_300.jpg" alt="Malis Dish 2">
+                            <img class="w-full h-full object-cover flex-shrink-0 snap-center transition-transform duration-500 group-hover:scale-110" src="https://media-cdn.tripadvisor.com/media/photo-s/18/a4/3b/28/bamboo-shoots-and-smoked.jpg" alt="Malis Dish 3">
+                            <img class="w-full h-full object-cover flex-shrink-0 snap-center transition-transform duration-500 group-hover:scale-110" src="https://media-cdn.tripadvisor.com/media/photo-s/18/a4/3b/20/royal-mak-mee.jpg" alt="Malis Dish 4">
+                            <img class="w-full h-full object-cover flex-shrink-0 snap-center transition-transform duration-500 group-hover:scale-110" src="https://media-cdn.tripadvisor.com/media/photo-s/18/a4/3b/27/samlor-korko-pork-and.jpg" alt="Malis Dish 5">
+                        </div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent pointer-events-none"></div>
+                        <div class="absolute bottom-0 left-0 p-5 z-10">
+                            <h3 class="text-2xl font-bold text-white">Malis Siem Reap</h3>
+                            <p class="text-white/90">The best Khmer food with the best atmosphere and reasonable prices.</p>
+                        </div>
+                        <button class="card-scroll-left absolute left-2 top-1/2 -translate-y-1/2 z-20 bg-white/60 p-1 rounded-full shadow-md hover:bg-white transition-opacity duration-300 opacity-0 group-hover:opacity-100">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-gray-800" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" /></svg>
+                        </button>
+                        <button class="card-scroll-right absolute right-2 top-1/2 -translate-y-1/2 z-20 bg-white/60 p-1 rounded-full shadow-md hover:bg-white transition-opacity duration-300 opacity-0 group-hover:opacity-100">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-gray-800" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
+                        </button>
+                    </div>
+
+                    <!-- Restaurant Card 4: Sokkhak River Lounge -->
+                    <div class="card flex-shrink-0 w-64 h-96 rounded-xl shadow-lg overflow-hidden relative group">
+                        <div class="mini-gallery-container w-full h-full flex overflow-x-auto snap-x snap-mandatory no-scrollbar">
+                            <img class="w-full h-full object-cover flex-shrink-0 snap-center transition-transform duration-500 group-hover:scale-110" src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/16/33/77/67/facade.jpg?w=1400&h=800&s=1" alt="Sokkhak Dish 1">
+                            <img class="w-full h-full object-cover flex-shrink-0 snap-center transition-transform duration-500 group-hover:scale-110" src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/30/e6/d0/cc/caption.jpg?w=1100&h=-1&s=1" alt="Sokkhak Dish 2">
+                            <img class="w-full h-full object-cover flex-shrink-0 snap-center transition-transform duration-500 group-hover:scale-110" src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/30/e6/d0/cb/caption.jpg?w=1100&h=-1&s=1" alt="Sokkhak Dish 3">
+                            <img class="w-full h-full object-cover flex-shrink-0 snap-center transition-transform duration-500 group-hover:scale-110" src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/30/e6/d0/ca/caption.jpg?w=1100&h=-1&s=1" alt="Sokkhak Dish 4">
+                            <img class="w-full h-full object-cover flex-shrink-0 snap-center transition-transform duration-500 group-hover:scale-110" src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/30/e6/18/d6/caption.jpg?w=1100&h=-1&s=1" alt="Sokkhak Dish 5">
+                        </div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent pointer-events-none"></div>
+                        <div class="absolute bottom-0 left-0 p-5 z-10">
+                            <h3 class="text-2xl font-bold text-white">Sokkhak River Lounge</h3>
+                            <p class="text-white/90">The best Khmer food with excellent riverside atmosphere and great prices.</p>
+                        </div>
+                        <button class="card-scroll-left absolute left-2 top-1/2 -translate-y-1/2 z-20 bg-white/60 p-1 rounded-full shadow-md hover:bg-white transition-opacity duration-300 opacity-0 group-hover:opacity-100">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-gray-800" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" /></svg>
+                        </button>
+                        <button class="card-scroll-right absolute right-2 top-1/2 -translate-y-1/2 z-20 bg-white/60 p-1 rounded-full shadow-md hover:bg-white transition-opacity duration-300 opacity-0 group-hover:opacity-100">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-gray-800" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
+                        </button>
+                    </div>
+
+                    <!-- Restaurant Card 5: Chanrey Tree -->
+                    <div class="card flex-shrink-0 w-64 h-96 rounded-xl shadow-lg overflow-hidden relative group">
+                        <div class="mini-gallery-container w-full h-full flex overflow-x-auto snap-x snap-mandatory no-scrollbar">
+                            <img class="w-full h-full object-cover flex-shrink-0 snap-center transition-transform duration-500 group-hover:scale-110" src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/2e/0c/15/d6/chanrey-tree-entrance.jpg?w=1400&h=800&s=1" alt="Chanrey Tree Dish 1">
+                            <img class="w-full h-full object-cover flex-shrink-0 snap-center transition-transform duration-500 group-hover:scale-110" src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/31/02/d8/62/caption.jpg?w=1100&h=-1&s=1" alt="Chanrey Tree Dish 2">
+                            <img class="w-full h-full object-cover flex-shrink-0 snap-center transition-transform duration-500 group-hover:scale-110" src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/31/00/c7/72/caption.jpg?w=1000&h=-1&s=1" alt="Chanrey Tree Dish 3">
+                            <img class="w-full h-full object-cover flex-shrink-0 snap-center transition-transform duration-500 group-hover:scale-110" src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/31/00/c7/71/caption.jpg?w=1000&h=-1&s=1" alt="Chanrey Tree Dish 4">
+                            <img class="w-full h-full object-cover flex-shrink-0 snap-center transition-transform duration-500 group-hover:scale-110" src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/30/fe/38/65/caption.jpg?w=1100&h=-1&s=1" alt="Chanrey Tree Dish 5">
+                        </div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent pointer-events-none"></div>
+                        <div class="absolute bottom-0 left-0 p-5 z-10">
+                            <h3 class="text-2xl font-bold text-white">Chanrey Tree</h3>
+                            <p class="text-white/90">Offers a variety of Khmer dishes with creatively prepared desserts, good hygiene and reasonable prices.</p>
+                        </div>
+                        <button class="card-scroll-left absolute left-2 top-1/2 -translate-y-1/2 z-20 bg-white/60 p-1 rounded-full shadow-md hover:bg-white transition-opacity duration-300 opacity-0 group-hover:opacity-100">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-gray-800" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" /></svg>
+                        </button>
+                        <button class="card-scroll-right absolute right-2 top-1/2 -translate-y-1/2 z-20 bg-white/60 p-1 rounded-full shadow-md hover:bg-white transition-opacity duration-300 opacity-0 group-hover:opacity-100">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-gray-800" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
+                        </button>
+                    </div>
+                </div>
+
+                <button id="scroll-right" class="absolute right-0 top-1/2 -translate-y-1/2 z-10 bg-white/80 p-2 rounded-full shadow-md hover:bg-white transition-colors duration-300 cursor-pointer hidden sm:block -mr-4">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-gray-800" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-gray-300 py-12 border-t border-gray-700">
+        <div class="container mx-auto px-4 grid grid-cols-1 md:grid-cols-4 gap-12">
+            <div>
+                <h3 class="text-white text-2xl font-bold mb-4">Siem Reap Tourism</h3>
+                <p class="text-sm leading-relaxed">
+                    Explore the rich history and breathtaking beauty of Siem Reap, the gateway to the magnificent temples of Angkor.
+                </p>
+            </div>
+
+            <div>
+                <h3 class="text-white text-xl font-semibold mb-4">Explore</h3>
+                <ul class="space-y-2">
+                    <li><a href="#hotels" class="hover:text-blue-400 transition-colors duration-300">Hotels</a></li>
+                    <li><a href="#restaurants" class="hover:text-blue-400 transition-colors duration-300">Restaurants</a></li>
+                    <li><a href="index.html#gallery" class="hover:text-blue-400 transition-colors duration-300">Gallery</a></li>
+                    <li><a href="index.html#events" class="hover:text-blue-400 transition-colors duration-300">Events</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h3 class="text-white text-xl font-semibold mb-4">Contact</h3>
+                <ul class="space-y-2">
+                    <li class="flex items-center space-x-2 hover:text-blue-400 transition-colors duration-30"><span class="text-blue-400"><i class="fas fa-phone"></i></span><span>(855) 81 816 685</span></li>
+                    <li class="flex items-center space-x-2 hover:text-blue-400 transition-colors duration-30"><span class="text-blue-400"><i class="fas fa-envelope"></i></span><span><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="e09088818e9289948899d1d6a0878d81898cce838f8d">[email&#160;protected]</a></span></li>
+                    <li class="flex items-center space-x-2 hover:text-blue-400 transition-colors duration-30"><span class="text-blue-400"><i class="fas fa-map-marker-alt"></i></span><span>Siem Reap, Cambodia</span></li>
+                </ul>
+            </div>
+
+            <div>
+                <h3 class="text-white text-xl font-semibold mb-4">Follow Us</h3>
+                <div class="flex space-x-4">
+                    <a href="#" aria-label="Facebook" class="text-blue-400 hover:text-white transition-colors duration-300 text-2xl"><i class="fab fa-facebook-square"></i></a>
+                    <a href="#" aria-label="Twitter" class="text-blue-400 hover:text-white transition-colors duration-300 text-2xl"><i class="fab fa-twitter-square"></i></a>
+                    <a href="#" aria-label="Instagram" class="text-blue-400 hover:text-white transition-colors duration-300 text-2xl"><i class="fab fa-instagram-square"></i></a>
+                    <a href="#" aria-label="YouTube" class="text-blue-400 hover:text-white transition-colors duration-300 text-2xl"><i class="fab fa-youtube-square"></i></a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="container mx-auto px-4 mt-12 pt-6 border-t border-gray-700 text-center text-sm">
+            &copy; 2025 Siem Reap Tourism. All rights reserved.
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button id="back-to-top" class="fixed bottom-6 right-6 bg-blue-600 text-white p-3 rounded-full shadow-lg opacity-0 transition-opacity duration-300 hover:bg-blue-700">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+        // JavaScript for MAIN gallery scroll functionality
+        const galleryContainer = document.getElementById('gallery-container');
+        const scrollLeftBtn = document.getElementById('scroll-left');
+        const scrollRightBtn = document.getElementById('scroll-right');
+
+        if (galleryContainer && scrollLeftBtn && scrollRightBtn) {
+            const mainScrollAmount = 300;
+
+            scrollLeftBtn.addEventListener('click', () => {
+                galleryContainer.scrollBy({ left: -mainScrollAmount, behavior: 'smooth' });
+            });
+
+            scrollRightBtn.addEventListener('click', () => {
+                galleryContainer.scrollBy({ left: mainScrollAmount, behavior: 'smooth' });
+            });
+        }
+
+        // JavaScript for INDIVIDUAL card image scroll functionality
+        document.querySelectorAll('.card').forEach(card => {
+            const miniGallery = card.querySelector('.mini-gallery-container');
+            const leftBtn = card.querySelector('.card-scroll-left');
+            const rightBtn = card.querySelector('.card-scroll-right');
+
+            if (miniGallery && leftBtn && rightBtn) {
+                const scrollAmount = miniGallery.clientWidth;
+
+                leftBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    miniGallery.scrollBy({ left: -scrollAmount, behavior: 'smooth' });
+                });
+
+                rightBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    miniGallery.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+                });
+            }
+        });
+
+        // Mobile Menu Toggle
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.createElement('div');
+        mobileMenu.className = "mobile-menu fixed top-0 right-0 w-64 h-full bg-white shadow-lg p-6 z-50";
+        mobileMenu.innerHTML = `
+            <button id="close-mobile-menu" class="text-gray-800 text-2xl mb-6"><i class="fas fa-times"></i></button>
+            <ul class="space-y-4">
+                <li><a href="index.html" class="block text-lg font-medium text-gray-700">Home</a></li>
+                <li><a href="#hotels" class="block text-lg font-medium text-gray-700">Hotels</a></li>
+                <li><a href="#restaurants" class="block text-lg font-medium text-gray-700">Restaurants</a></li>
+                <li><a href="index.html#gallery" class="block text-lg font-medium text-gray-700">Gallery</a></li>
+                <li><a href="index.html#events" class="block text-lg font-medium text-gray-700">Events</a></li>
+            </ul>
+        `;
+        document.body.appendChild(mobileMenu);
+
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.add('active');
+        });
+
+        mobileMenu.addEventListener('click', (e) => {
+            if (e.target.id === "close-mobile-menu") {
+                mobileMenu.classList.remove('active');
+            }
+        });
+
+        // Back to Top Button
+        const backToTop = document.getElementById('back-to-top');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                backToTop.classList.add('opacity-100');
+                backToTop.classList.remove('opacity-0');
+            } else {
+                backToTop.classList.remove('opacity-100');
+                backToTop.classList.add('opacity-0');
+            }
+        });
+        backToTop.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    </script>
+</body>
+</html>

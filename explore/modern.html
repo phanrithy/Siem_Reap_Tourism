@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Place in Siem Reap</title>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'lato': ['Lato', 'sans-serif'],
+                        'open-sans': ['Open Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        'primary-start': '#a8c0ff',
+                        'primary-end': '#3f2b96',
+                        'secondary-start': '#ff9a8b',
+                        'secondary-end': '#ff6a88',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .gradient-primary {
+            background: linear-gradient(135deg, #a8c0ff, #3f2b96);
+        }
+        .gradient-secondary {
+            background: linear-gradient(135deg, #ff9a8b, #ff6a88);
+        }
+        .text-gradient-primary {
+            background: linear-gradient(135deg, #a8c0ff, #3f2b96);
+            
+            -webkit-text-fill-color: transparent;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            height: 8px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #e0e0e0;
+            border-radius: 10px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, #a8c0ff, #3f2b96);
+            border-radius: 10px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(135deg, #ff9a8b, #ff6a88);
+        }
+    </style>
+</head>
+<body class="font-open-sans bg-gray-50 text-gray-800 leading-relaxed min-h-screen">
+    <!-- Header -->
+    <header class="bg-white py-4 shadow-lg sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4 flex justify-between items-center">
+            <a href="/Mainn/home.html" class="text-3xl font-bold text-gray-800 hover:text-gray-700 transition-colors duration-300">
+                Siem Reap Tourism
+            </a>
+
+            <nav class="hidden md:flex items-center space-x-8">
+                <a href="/Mainn/home.html" class="text-gray-600 hover:text-gray-800 transition-colors duration-300 text-lg font-medium">Home</a>
+                <div class="relative group">
+                    <a href="#" class="text-blue-600 hover:text-blue-600 transition-colors duration-300 text-lg font-medium">Explore</a>
+                    <div class="absolute top-full left-1/2 transform -translate-x-1/2 hidden group-hover:block bg-white min-w-40 shadow-xl z-10 py-2 rounded-lg mt-2">
+                        <a href="/Mainn/natural.html" class="block px-4 py-2 text-gray-800 hover:bg-gray-100 hover:text-gary-600 transition-colors duration-300">Natural</a>
+                        <a href="/Mainn/culture.html" class="block px-4 py-2 text-gray-800 hover:bg-gray-100 hover:text-gary-600 transition-colors duration-300">Culture</a>
+                        <a href="/Mainn/modern.html" class="block px-4 py-2 text-blue-800 hover:bg-gray-100 hover:text-gary-600 transition-colors duration-300">Modern</a>
+                        <a href="/Mainn/innovative.html" class="block px-4 py-2 text-gray-800 hover:bg-gray-100 hover:text-gary-600 transition-colors duration-300">Innovative</a>
+                        <a href="/Mainn/hotel&food.html" class="block px-4 py-2 text-gray-800 hover:bg-gray-100 hover:text-gary-600 transition-colors duration-300">Hotel&Food</a>
+                    </div>
+                </div>
+                <a href="/Mainn/about_us.html" class="text-gray-600 hover:text-gray-600 transition-colors duration-300 text-lg font-medium">About Us</a>
+            </nav>
+
+            <div class="hidden md:flex items-center space-x-2">
+                <img src="https://i.pinimg.com/1200x/89/1b/85/891b85731c9aa43d9199f71365d5aae1.jpg" alt="Buddha Flag" class="w-12 h-auto object-cover hover:opacity-80 transition-opacity duration-300 shadow-md rounded">
+                <img src="https://flagcdn.com/w40/kh.png" alt="Cambodia Flag" class="w-12 h-auto object-cover hover:opacity-80 transition-opacity duration-300 shadow-md rounded">
+                <img src="https://i.pinimg.com/1200x/e3/1c/2f/e31c2f6886c0747f08c428116ec30e6f.jpg" alt="Royal Flag" class="w-12 h-auto object-cover hover:opacity-80 transition-opacity duration-300 shadow-md rounded">
+            </div>
+
+            <button class="md:hidden text-gray-800 text-2xl" id="mobile-menu-button">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation -->
+    <nav class="fixed top-0 right-0 w-72 h-full bg-white shadow-2xl p-8 z-50 transform translate-x-full transition-transform duration-300 ease-in-out" id="mobile-nav">
+        <button class="text-gray-800 text-2xl mb-8" id="close-mobile-menu">
+            <i class="fas fa-times"></i>
+        </button>
+        <ul class="space-y-4">
+            <li><a href="/Mainn/home.html" class="block text-lg font-medium text-gray-700 hover:text-purple-600 transition-colors duration-300">Home</a></li>
+            <li><a href="/Mainn/about_us.html" class="block text-lg font-medium text-gray-700 hover:text-purple-600 transition-colors duration-300">About Us</a></li>
+            <li><a href="/Mainn/natural.html" class="block text-lg font-medium text-gray-700 hover:text-purple-600 transition-colors duration-300">Natural</a></li>
+            <li><a href="/Mainn/culture.html" class="block text-lg font-medium text-gray-700 hover:text-purple-600 transition-colors duration-300">Culture</a></li>
+            <li><a href="/Mainn/modern.html" class="block text-lg font-medium text-gray-700 hover:text-purple-600 transition-colors duration-300">Modern</a></li>
+            <li><a href="/Mainn/innovative.html" class="block text-lg font-medium text-gray-700 hover:text-purple-600 transition-colors duration-300">Innovative</a></li>
+            <li><a href="/Mainn/hotel&food.html" class="block text-lg font-medium text-gray-700 hover:text-purple-600 transition-colors duration-300">Hotel&Food</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="max-w-6xl mx-auto px-4 py-8 space-y-10">
+        <div class="text-center">
+            <h1 class="font-lato text-5xl font-bold text-gray-800 mb-8 relative">
+                Modern Place
+                <div class="absolute bottom-0 left-1/2 transform -translate-x-1/2 translate-y-3 w-16 h-1 gradient-secondary rounded-full"></div>
+            </h1>
+            <p class="text-center text-gray-600 mb-8 text-lg leading-relaxed max-w-4xl mx-auto">
+                "Siem Reap after dark is a whole new adventure — where the streets come alive and the vibe is electric. 
+                Start your night exploring the colorful Night Market, filled with local crafts, street food, and hidden gems
+                waiting to be discovered. Just steps away, Pub Street pulses with music, neon lights, and the laughter of travelers 
+                from around the world. Whether you're sipping cocktails on a rooftop, dancing until sunrise in one of the city's lively clubs,
+                or simply soaking in the vibrant atmosphere, Siem Reap's nightlife is a mix of culture, chaos, and pure fun. It's not just a night out — 
+                it's a memory in the making."
+            </p>
+        </div>
+
+        <!-- Image Slider Section -->
+        <section class="bg-white rounded-xl shadow-xl overflow-hidden hover:-translate-y-2 transition-all duration-300 hover:shadow-2xl">
+            <div class="p-8">
+                <h2 class="font-lato text-3xl font-bold text-gray-800 text-center mb-6 relative">
+                    Pubstreet
+                    <div class="absolute bottom-0 left-1/2 transform -translate-x-1/2 translate-y-3 w-16 h-1 gradient-secondary rounded-full"></div>
+                </h2>
+                <p class="text-center text-gray-600 mb-8 leading-relaxed">
+                    "From sunset to sunrise, Pub Street in Siem Reap transforms into a vibrant playground of lights, music, 
+                    and culture. It's more than just a street — it's an unforgettable experience where travelers and locals
+                    blend together, sharing cold drinks, warm smiles, and stories from around the world. Whether you're dancing 
+                    under neon lights, savoring Khmer cuisine, or getting lost in the rhythm of the city, Pub Street offers a pulse
+                    that beats in sync with the soul of Cambodia. Come for the adventure, stay for the magic."
+                </p>
+                <h3 class="text-center text-2xl text-gradient-primary font-semibold mb-4">Pubstreet at night</h3>
+            </div>
+            
+            <div class="relative">
+                <div class="flex overflow-x-auto hide-scrollbar snap-x snap-mandatory" id="mainSlider">
+                    <div class="flex-none w-full h-96 snap-center relative overflow-hidden">
+                        <img src="https://helloangkor.com/wp-content/uploads/2019/03/siem-reap-nightlife.jpg-1536x864.jpg" alt="Vibrant cityscape at night" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
+                    </div>
+                    <div class="flex-none w-full h-96 snap-center relative overflow-hidden">
+                        <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/13/f1/4f/00/lindo-e-familiar.jpg?w=1400&h=-1&s=1" alt="Serene mountain landscape" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
+                    </div>
+                    <div class="flex-none w-full h-96 snap-center relative overflow-hidden">
+                        <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/0e/1d/97/10/pub-street-at-night.jpg?w=2000&h=-1&s=1" alt="Lush forest path" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
+                    </div>
+                    <div class="flex-none w-full h-96 snap-center relative overflow-hidden">
+                        <img src="https://helloangkor.com/wp-content/uploads/2019/03/siem-reap-nightlife.jpg.jpg" alt="Sunny beach with clear water" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
+                    </div>
+                    <div class="flex-none w-full h-96 snap-center relative overflow-hidden">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTO2DyBK3iiKAv5tw1R05sxzMh1uZBtda9Qxg&s" alt="Sunny beach with clear water" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
+                    </div>
+                    <div class="flex-none w-full h-96 snap-center relative overflow-hidden">
+                        <img src="https://www.experienceparkhyattsiemreap.com/wp-content/uploads/2021/03/Pub-Street-1024x576-1.jpg" alt="Sunny beach with clear water" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
+                    </div>
+                    <div class="flex-none w-full h-96 snap-center relative overflow-hidden">
+                        <img src="https://justsiemreap.com/wp-content/uploads/2018/08/pub-street-evening.jpg" alt="Sunny beach with clear water" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
+                    </div>
+                    <div class="flex-none w-full h-96 snap-center relative overflow-hidden">
+                        <img src="https://www.experienceparkhyattsiemreap.com/wp-content/uploads/2021/03/Pub-Street-1024x576-1.jpg" alt="Sunny beach with clear water" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
+                    </div>
+                </div>
+                <div class="absolute bottom-5 left-1/2 transform -translate-x-1/2 flex space-x-3 z-10" id="sliderDots"></div>
+            </div>
+        </section>
+
+        <!-- Horizontal Gallery Section -->
+        <section class="bg-white rounded-xl shadow-xl p-8 hover:-translate-y-2 transition-all duration-300 hover:shadow-2xl">
+            <h3 class="text-center text-2xl text-gradient-primary font-semibold mb-4">Pubstreet during the day</h3>
+            <p class="text-center text-gray-600 mb-6">The best Souvenirs for sale in Pubstreet</p>
+            <div class="flex overflow-x-auto space-x-5 pb-4 custom-scrollbar">
+                <div class="flex-none w-56 h-44 rounded-xl overflow-hidden relative shadow-lg hover:scale-105 hover:-translate-y-2 transition-all duration-300 hover:shadow-xl">
+                    <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/2d/50/cc/ae/caption.jpg?w=1200&h=-1&s=1" alt="Old town street" class="w-full h-full object-cover hover:scale-110 transition-transform duration-300">
+                    <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black to-transparent text-white text-center py-2 text-sm opacity-0 hover:opacity-100 transition-opacity duration-300 transform translate-y-full hover:translate-y-0">
+                        clothe
+                    </div>
+                </div>
+                <div class="flex-none w-56 h-44 rounded-xl overflow-hidden relative shadow-lg hover:scale-105 hover:-translate-y-2 transition-all duration-300 hover:shadow-xl">
+                    <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/2e/01/ad/b1/here-are-some-photos.jpg?w=1100&h=-1&s=1" alt="Modern architecture" class="w-full h-full object-cover hover:scale-110 transition-transform duration-300">
+                    <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black to-transparent text-white text-center py-2 text-sm opacity-0 hover:opacity-100 transition-opacity duration-300 transform translate-y-full hover:translate-y-0">
+                        Stone sculpture
+                    </div>
+                </div>
+                <div class="flex-none w-56 h-44 rounded-xl overflow-hidden relative shadow-lg hover:scale-105 hover:-translate-y-2 transition-all duration-300 hover:shadow-xl">
+                    <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/2e/01/ad/b0/here-are-some-photos.jpg?w=1100&h=-1&s=1" alt="Desert landscape" class="w-full h-full object-cover hover:scale-110 transition-transform duration-300">
+                    <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black to-transparent text-white text-center py-2 text-sm opacity-0 hover:opacity-100 transition-opacity duration-300 transform translate-y-full hover:translate-y-0">
+                        Wooden sculpture
+                    </div>
+                </div>
+                <div class="flex-none w-56 h-44 rounded-xl overflow-hidden relative shadow-lg hover:scale-105 hover:-translate-y-2 transition-all duration-300 hover:shadow-xl">
+                    <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/2e/01/ad/ae/here-are-some-photos.jpg?w=1100&h=-1&s=1" alt="Lighthouse by the sea" class="w-full h-full object-cover hover:scale-110 transition-transform duration-300">
+                    <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black to-transparent text-white text-center py-2 text-sm opacity-0 hover:opacity-100 transition-opacity duration-300 transform translate-y-full hover:translate-y-0">
+                        Art
+                    </div>
+                </div>
+                <div class="flex-none w-56 h-44 rounded-xl overflow-hidden relative shadow-lg hover:scale-105 hover:-translate-y-2 transition-all duration-300 hover:shadow-xl">
+                    <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/2e/01/ad/ac/here-are-some-photos.jpg?w=1100&h=-1&s=1" alt="Farm field at sunset" class="w-full h-full object-cover hover:scale-110 transition-transform duration-300">
+                    <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black to-transparent text-white text-center py-2 text-sm opacity-0 hover:opacity-100 transition-opacity duration-300 transform translate-y-full hover:translate-y-0">
+                        Hand-made items
+                    </div>
+                </div>
+                <div class="flex-none w-56 h-44 rounded-xl overflow-hidden relative shadow-lg hover:scale-105 hover:-translate-y-2 transition-all duration-300 hover:shadow-xl">
+                    <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/2e/01/ad/ab/here-are-some-photos.jpg?w=1100&h=-1&s=1" alt="Snowy forest" class="w-full h-full object-cover hover:scale-110 transition-transform duration-300">
+                    <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black to-transparent text-white text-center py-2 text-sm opacity-0 hover:opacity-100 transition-opacity duration-300 transform translate-y-full hover:translate-y-0">
+                        Art
+                    </div>
+                </div>
+                <div class="flex-none w-56 h-44 rounded-xl overflow-hidden relative shadow-lg hover:scale-105 hover:-translate-y-2 transition-all duration-300 hover:shadow-xl">
+                    <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/2e/01/ad/aa/here-are-some-photos.jpg?w=1100&h=-1&s=1" alt="Busy marketplace" class="w-full h-full object-cover hover:scale-110 transition-transform duration-300">
+                    <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black to-transparent text-white text-center py-2 text-sm opacity-0 hover:opacity-100 transition-opacity duration-300 transform translate-y-full hover:translate-y-0">
+                        Accessories
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Grid Gallery Section -->
+        <section class="bg-white rounded-xl shadow-xl p-8 hover:-translate-y-2 transition-all duration-300 hover:shadow-2xl">
+            <h2 class="font-lato text-3xl font-bold text-gray-800 text-center mb-6 relative">
+                Night Market in Siem Reap
+                <div class="absolute bottom-0 left-1/2 transform -translate-x-1/2 translate-y-3 w-16 h-1 gradient-secondary rounded-full"></div>
+            </h2>
+            <p class="text-center text-gray-600 mb-8 leading-relaxed">
+                "As the sun dips behind the ancient temples, Siem Reap's Night Market comes alive with a glow of lanterns, laughter, and local charm
+                . Wander through a maze of handmade crafts, vibrant textiles, and sizzling street food, where every stall tells a story and every corner 
+                holds a new surprise. From unique souvenirs to the taste of authentic Khmer delicacies, the night market is a feast for the senses and a glimpse 
+                into Cambodia's colorful soul. It's not just shopping — it's a nighttime adventure you won't forget."
+            </p>
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-6">
+                <div class="h-36 rounded-xl overflow-hidden relative shadow-lg border-2 border-white hover:scale-110 transition-transform duration-300 cursor-pointer">
+                    <img src="https://www.siemreap.net/wp-content/uploads/2017/11/phally-angkor-night-market-siem-reap-1024x818.jpg.webp" alt="Abstract art" class="w-full h-full object-cover">
+                </div>
+                <div class="h-36 rounded-xl overflow-hidden relative shadow-lg border-2 border-white hover:scale-110 transition-transform duration-300 cursor-pointer">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSbg3nKuEZF--gv3_41Pgxqo_HwgujiJ3l0NQ&s" alt="Coffee cup" class="w-full h-full object-cover">
+                </div>
+                <div class="h-36 rounded-xl overflow-hidden relative shadow-lg border-2 border-white hover:scale-110 transition-transform duration-300 cursor-pointer">
+                    <img src="https://helloangkor.com/wp-content/uploads/2019/03/Angkor-Night-Market-1.jpg" alt="City skyline at dusk" class="w-full h-full object-cover">
+                </div>
+                <div class="h-36 rounded-xl overflow-hidden relative shadow-lg border-2 border-white hover:scale-110 transition-transform duration-300 cursor-pointer">
+                    <img src="https://justsiemreap.com/wp-content/uploads/2018/08/angkor-night-market.jpg" alt="Vintage car" class="w-full h-full object-cover">
+                </div>
+                <div class="h-36 rounded-xl overflow-hidden relative shadow-lg border-2 border-white hover:scale-110 transition-transform duration-300 cursor-pointer">
+                    <img src="https://helloangkor.com/wp-content/uploads/2019/09/20170521_195820-1024x576.jpg" alt="Nature path" class="w-full h-full object-cover">
+                </div>
+                <div class="h-36 rounded-xl overflow-hidden relative shadow-lg border-2 border-white hover:scale-110 transition-transform duration-300 cursor-pointer">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSF1opQX2JLyS_Elo6VaVZCZKezYdidyFHLzH54ln2Y6FKb1PB7OuP13j7lo1AXqA_61_o&usqp=CAU" alt="Food dish" class="w-full h-full object-cover">
+                </div>
+                <div class="h-36 rounded-xl overflow-hidden relative shadow-lg border-2 border-white hover:scale-110 transition-transform duration-300 cursor-pointer">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTP5oCitu1w8tDClKYh1_vhPDGovwxF0jKWHm21OL_L3KCEnvQWqv_5jgtM5hlR-VUU4vw&usqp=CAU" alt="Abstract patterns" class="w-full h-full object-cover">
+                </div>
+                <div class="h-36 rounded-xl overflow-hidden relative shadow-lg border-2 border-white hover:scale-110 transition-transform duration-300 cursor-pointer">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR4JpFt-pAPXuVO_VwTJsNEDb-EJBWOYyxhLimpPrvSIkttNznyMZYdP4fgOa7WISFgzKA&usqp=CAU" alt="Architecture detail" class="w-full h-full object-cover">
+                </div>
+                <div class="h-36 rounded-xl overflow-hidden relative shadow-lg border-2 border-white hover:scale-110 transition-transform duration-300 cursor-pointer">
+                    <img src="https://www.holidify.com/images/cmsuploads/compressed/AngkorNightMarket1_20200302172445_20200302172503.jpg" alt="Architecture detail" class="w-full h-full object-cover">
+                </div>
+                <div class="h-36 rounded-xl overflow-hidden relative shadow-lg border-2 border-white hover:scale-110 transition-transform duration-300 cursor-pointer">
+                    <img src="https://asiaeyestravel.com/uploads/source/blog/cambodia/siem-reap-night-markets-(1).jpg" alt="Architecture detail" class="w-full h-full object-cover">
+                </div>
+                <div class="h-36 rounded-xl overflow-hidden relative shadow-lg border-2 border-white hover:scale-110 transition-transform duration-300 cursor-pointer">
+                    <img src="https://www.shutterstock.com/image-photo/siem-reap-cambodia-december-16-260nw-1331578184.jpg" alt="Architecture detail" class="w-full h-full object-cover">
+                </div>
+                <div class="h-36 rounded-xl overflow-hidden relative shadow-lg border-2 border-white hover:scale-110 transition-transform duration-300 cursor-pointer">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS83QztWM94GCel-tPye0-vWrQQg9hznrFU2wHjdfnBy6-vbD_Go_IQT-vMWLvApzwkDMg&usqp=CAU" alt="Architecture detail" class="w-full h-full object-cover">
+                </div>
+            </div>
+        </section>
+
+        <!-- Clubs & Bars Section -->
+        <div class="mt-16">
+            <h2 class="font-lato text-3xl font-bold text-gray-800 text-center mb-6 relative">
+                Clubs & Bars in Siem Reap 🍹
+                <div class="absolute bottom-0 left-1/2 transform -translate-x-1/2 translate-y-3 w-16 h-1 gradient-secondary rounded-full"></div>
+            </h2>
+            <p class="text-center text-gray-600 mb-12 leading-relaxed max-w-4xl mx-auto">
+                When the sun sets in Siem Reap, the city doesn't sleep — it transforms. The bar and club scene here is a vibrant fusion of energy,
+                culture, and global connection. From laid-back rooftop bars serving ice-cold Angkor beers and craft cocktails, to high-energy clubs
+                where DJs spin until dawn, Siem Reap knows how to party. Whether you're bar-hopping along Pub Street, chilling to live music in a hidden
+                lounge, or dancing under neon lights with travelers from all over the world, every night out becomes an unforgettable chapter in your 
+                Cambodian journey. Siem Reap isn't just about temples — it's where ancient wonder meets modern nightlife.
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                <div class="h-72 rounded-xl overflow-hidden shadow-lg hover:-translate-y-2 hover:shadow-xl transition-all duration-300 cursor-pointer">
+                    <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/02/68/f4/28/asana.jpg?w=1400&h=800&s=1" alt="Asana Old Wooden House" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
+                </div>
+                <div class="h-72 rounded-xl overflow-hidden shadow-lg hover:-translate-y-2 hover:shadow-xl transition-all duration-300 cursor-pointer">
+                    <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/06/24/15/20/asana.jpg?w=1000&h=-1&s=1" alt="Asana Interior" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
+                </div>
+                <div class="h-72 rounded-xl overflow-hidden shadow-lg hover:-translate-y-2 hover:shadow-xl transition-all duration-300 cursor-pointer">
+                    <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/1b/07/34/a9/barcode.jpg?w=1100&h=-1&s=1" alt="Barcode Bar Entrance" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
+                </div>
+                <div class="h-72 rounded-xl overflow-hidden shadow-lg hover:-translate-y-2 hover:shadow-xl transition-all duration-300 cursor-pointer">
+                    <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/30/ae/a1/b5/indoor-lounge.jpg?w=1400&h=-1&s=1" alt="Indoor Lounge" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
+                </div>
+                <div class="h-72 rounded-xl overflow-hidden shadow-lg hover:-translate-y-2 hover:shadow-xl transition-all duration-300 cursor-pointer">
+                    <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/30/5b/9e/fe/caption.jpg?w=1100&h=-1&s=1" alt="Cocktail Bar" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
+                </div>
+                <div class="h-72 rounded-xl overflow-hidden shadow-lg hover:-translate-y-2 hover:shadow-xl transition-all duration-300 cursor-pointer">
+                    <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/11/f4/02/9f/temple-bar.jpg?w=1400&h=-1&s=1" alt="Temple Bar Pub Street" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
+                </div>
+                <div class="h-72 rounded-xl overflow-hidden shadow-lg hover:-translate-y-2 hover:shadow-xl transition-all duration-300 cursor-pointer">
+                    <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/2d/91/2b/f0/caption.jpg?w=1400&h=-1&s=1" alt="The Grey Club" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
+                </div>
+                <div class="h-72 rounded-xl overflow-hidden shadow-lg hover:-translate-y-2 hover:shadow-xl transition-all duration-300 cursor-pointer">
+                    <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/2d/72/26/3d/caption.jpg?w=1400&h=-1&s=1" alt="Party Crowd" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
+                </div>
+                <div class="h-72 rounded-xl overflow-hidden shadow-lg hover:-translate-y-2 hover:shadow-xl transition-all duration-300 cursor-pointer">
+                    <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/15/be/77/f8/img-20181216-204034-largejpg.jpg?w=600&h=-1&s=1" alt="Live Music Venue" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
+                </div>
+                <div class="h-72 rounded-xl overflow-hidden shadow-lg hover:-translate-y-2 hover:shadow-xl transition-all duration-300 cursor-pointer">
+                    <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/12/af/0e/b6/snapchat-1894964909-largejpg.jpg?w=2000&h=-1&s=1" alt="Bar Interior" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
+                </div>
+                <div class="h-72 rounded-xl overflow-hidden shadow-lg hover:-translate-y-2 hover:shadow-xl transition-all duration-300 cursor-pointer">
+                    <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/1b/5a/23/6d/we-thrive-to-offer-you.jpg?w=1400&h=800&s=1" alt="Rooftop Bar" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
+                </div>
+                <div class="h-72 rounded-xl overflow-hidden shadow-lg hover:-translate-y-2 hover:shadow-xl transition-all duration-300 cursor-pointer">
+                    <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/12/d5/d1/14/we-created-best-atmosphere.jpg?w=2000&h=-1&s=1" alt="Best Atmosphere Bar" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-gray-300 py-12 border-t border-gray-700">
+        <div class="max-w-6xl mx-auto px-4 grid grid-cols-1 md:grid-cols-4 gap-12">
+            <div>
+                <h3 class="text-white text-2xl font-bold mb-4">Siem Reap Tourism</h3>
+                <p class="text-sm leading-relaxed">
+                    Explore the rich history and breathtaking beauty of Siem Reap, the gateway to the magnificent temples of Angkor.
+                </p>
+            </div>
+
+            <div>
+                <h3 class="text-white text-xl font-semibold mb-4">Explore</h3>
+                <ul class="space-y-2">
+                    <li><a href="#" class="hover:text-blue-400 transition-colors duration-300">Angkor Wat</a></li>
+                    <li><a href="#" class="hover:text-blue-400 transition-colors duration-300">Tonle Sap Lake</a></li>
+                    <li><a href="#" class="hover:text-blue-400 transition-colors duration-300">Phnom Kulen</a></li>
+                    <li><a href="#" class="hover:text-blue-400 transition-colors duration-300">Phare, The Circus</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h3 class="text-white text-xl font-semibold mb-4">Contact</h3>
+                <ul class="space-y-2">
+                    <li class="flex items-center space-x-2 hover:text-blue-400 transition-colors duration-300">
+                        <i class="fas fa-phone text-blue-400"></i>
+                        <span>(855) 81 816 685</span>
+                    </li>
+                    <li class="flex items-center space-x-2 hover:text-blue-400 transition-colors duration-300">
+                        <i class="fas fa-envelope text-blue-400"></i>
+                        <span>phanrithy16@gmail.com</span>
+                    </li>
+                    <li class="flex items-center space-x-2 hover:text-blue-400 transition-colors duration-300">
+                        <i class="fas fa-map-marker-alt text-blue-400"></i>
+                        <span>Siem Reap, Cambodia</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div>
+                <h3 class="text-white text-xl font-semibold mb-4">Follow Us</h3>
+                <div class="flex space-x-4">
+                    <a href="#" aria-label="Facebook" class="text-blue-400 hover:text-white transition-colors duration-300 text-2xl">
+                        <i class="fab fa-facebook-square"></i>
+                    </a>
+                    <a href="#" aria-label="Twitter" class="text-blue-400 hover:text-white transition-colors duration-300 text-2xl">
+                        <i class="fab fa-twitter-square"></i>
+                    </a>
+                    <a href="#" aria-label="Instagram" class="text-blue-400 hover:text-white transition-colors duration-300 text-2xl">
+                        <i class="fab fa-instagram-square"></i>
+                    </a>
+                    <a href="#" aria-label="YouTube" class="text-blue-400 hover:text-white transition-colors duration-300 text-2xl">
+                        <i class="fab fa-youtube-square"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="max-w-6xl mx-auto px-4 mt-12 pt-6 border-t border-gray-700 text-center text-sm">
+            &copy; 2025 Siem Reap Tourism. All rights reserved.
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button id="back-to-top" class="fixed bottom-6 right-6 bg-purple-600 text-white p-3 rounded-full shadow-lg opacity-0 invisible transition-all duration-300 hover:bg-purple-700 z-50">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Image Modal -->
+    <div id="image-modal" class="fixed inset-0 bg-black bg-opacity-80 z-50 hidden items-center justify-center opacity-0 transition-opacity duration-300">
+        <div class="relative max-w-4xl w-full mx-4">
+            <button id="close-modal" class="absolute -top-12 right-0 text-white text-3xl hover:text-gray-300 transition-colors duration-300">
+                <i class="fas fa-times"></i>
+            </button>
+            <img id="modal-image" src="" alt="" class="w-full h-auto max-h-screen object-contain rounded-lg">
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Mobile Menu Toggle
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileNav = document.getElementById('mobile-nav');
+            const closeMobileMenu = document.getElementById('close-mobile-menu');
+
+            mobileMenuButton.addEventListener('click', () => {
+                mobileNav.classList.remove('translate-x-full');
+            });
+
+            closeMobileMenu.addEventListener('click', () => {
+                mobileNav.classList.add('translate-x-full');
+            });
+
+            // Close mobile menu when clicking outside
+            document.addEventListener('click', (e) => {
+                if (!mobileNav.contains(e.target) && !mobileMenuButton.contains(e.target)) {
+                    mobileNav.classList.add('translate-x-full');
+                }
+            });
+
+            // Back to Top Button
+            const backToTop = document.getElementById('back-to-top');
+            
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 300) {
+                    backToTop.classList.remove('opacity-0', 'invisible');
+                } else {
+                    backToTop.classList.add('opacity-0', 'invisible');
+                }
+            });
+
+            backToTop.addEventListener('click', () => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+            // Image Modal
+            const modal = document.getElementById('image-modal');
+            const modalImage = document.getElementById('modal-image');
+            const closeModal = document.getElementById('close-modal');
+            const images = document.querySelectorAll('.cursor-pointer img');
+
+            images.forEach(img => {
+                img.addEventListener('click', () => {
+                    modalImage.src = img.src;
+                    modal.classList.remove('hidden');
+                    modal.classList.add('flex');
+                    setTimeout(() => modal.classList.remove('opacity-0'), 10);
+                });
+            });
+
+            closeModal.addEventListener('click', () => {
+                modal.classList.add('opacity-0');
+                setTimeout(() => {
+                    modal.classList.add('hidden');
+                    modal.classList.remove('flex');
+                }, 300);
+            });
+
+            // Close modal by clicking outside
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    modal.classList.add('opacity-0');
+                    setTimeout(() => {
+                        modal.classList.add('hidden');
+                        modal.classList.remove('flex');
+                    }, 300);
+                }
+            });
+
+            // Slider Logic
+            const slider = document.getElementById('mainSlider');
+            const dotsContainer = document.getElementById('sliderDots');
+            const slides = slider.querySelectorAll('div');
+
+            if (slider && dotsContainer && slides.length) {
+                // Create dots
+                slides.forEach((_, index) => {
+                    const dot = document.createElement('div');
+                    dot.classList.add('w-2', 'h-2', 'bg-white', 'bg-opacity-60', 'rounded-full', 'cursor-pointer', 'transition-all', 'duration-300', 'hover:bg-opacity-100', 'hover:scale-125');
+                    dot.addEventListener('click', () => {
+                        slider.scrollTo({
+                            left: slider.offsetWidth * index,
+                            behavior: 'smooth'
+                        });
+                    });
+                    dotsContainer.appendChild(dot);
+                });
+
+                const dots = dotsContainer.querySelectorAll('div');
+
+                // Update active dot on scroll
+                slider.addEventListener('scroll', () => {
+                    const scrollLeft = slider.scrollLeft;
+                    const slideWidth = slider.offsetWidth;
+                    const activeIndex = Math.round(scrollLeft / slideWidth);
+
+                    dots.forEach((dot, index) => {
+                        if (index === activeIndex) {
+                            dot.classList.remove('bg-opacity-60');
+                            dot.classList.add('bg-opacity-100', 'scale-125');
+                            dot.style.background = 'linear-gradient(135deg, #ff9a8b, #ff6a88)';
+                        } else {
+                            dot.classList.add('bg-opacity-60');
+                            dot.classList.remove('bg-opacity-100', 'scale-125');
+                            dot.style.background = '';
+                        }
+                    });
+                });
+
+                // Set initial active dot
+                if (dots.length > 0) {
+                    dots[0].classList.add('bg-opacity-100', 'scale-125');
+                    dots[0].style.background = 'linear-gradient(135deg, #ff9a8b, #ff6a88)';
+                }
+            }
+        });
+    </script>
+</body>
+</html>

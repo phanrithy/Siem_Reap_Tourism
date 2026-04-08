@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Natural in Siem Reap</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+    /* Custom styles for animations and scroll behavior (from your original code) */
+    html {
+        scroll-behavior: smooth;
+    }
+    
+    .mobile-menu {
+        transform: translateX(100%);
+        transition: transform 0.3s ease-in-out;
+    }
+    
+    .mobile-menu.active {
+        transform: translateX(0);
+    }
+    
+    /* === Custom Scroll Container Styles (Preserved from your original code) === */
+    .scroll-container {
+        display: flex;
+        gap: 20px;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        padding-bottom: 20px;
+        /* Using Tailwind utilities instead of '40px' for responsive design */
+        scroll-padding-left: 1rem; 
+    }
+
+    .scroll-container::-webkit-scrollbar {
+        height: 10px;
+    }
+
+    .scroll-container::-webkit-scrollbar-thumb {
+        background: rgba(0, 0, 0, 0.2);
+        border-radius: 5px;
+    }
+
+    .card {
+        flex: 0 0 300px;
+        /* Removed background/shadow/border-radius here and used Tailwind classes below */
+        scroll-snap-align: start;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card:hover {
+        transform: scale(1.03);
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    .card img {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+        display: block;
+    }
+    
+    /* Styles for the two-column layout blocks at the bottom */
+    .main-content {
+        display: flex;
+        gap: 20px;
+        align-items: flex-start;
+    }
+
+    .left-column {
+        flex: 2;
+    }
+
+    .right-column {
+        flex: 1;
+    }
+
+    .card-scroll-content {
+        display: flex;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+        padding-bottom: 15px; 
+    }
+    
+    .scroll-item {
+        flex: 0 0 100%;
+        scroll-snap-align: start;
+    }
+    
+    .scroll-item img {
+        width: 100%;
+        height: auto;
+        display: block;
+        object-fit: cover;
+    }
+
+    .sidebar-card .scroll-item img {
+        height: 300px;
+    }
+
+    @media (max-width: 768px) {
+        .main-content {
+            flex-direction: column;
+        }
+        .card {
+             flex: 0 0 85%; /* Adjusting horizontal scroll for mobile */
+        }
+    }
+</style>
+</head>
+<body class="bg-gray-50 pt-16">
+     <header class="bg-white py-4 shadow-lg sticky top-0 z-40">
+        <div class="container mx-auto px-4 flex justify-between items-center">
+            <div class="text-3xl font-bold text-gray-800">
+                <a href="/Mainn/home.html">Siem Reap Tourism</a>
+            </div>
+
+            <nav class="hidden md:block">
+                <ul class="flex items-center space-x-6 lg:space-x-8">
+                    <li><a href="/Mainn/home.html" class="text-gray-600 hover:text-blue-600 transition-colors duration-300 text-lg font-medium">Home</a></li>
+                    <li class="relative group">
+                        <a href="#" class="text-blue-600 hover:text-blue-600 transition-colors duration-300 text-lg font-medium">Explore</a>
+                        <div class="absolute top-full left-1/2 -translate-x-1/2 hidden group-hover:block bg-white min-w-[160px] shadow-xl z-10 py-2 rounded-lg mt-2">
+                            <a href="/Mainn/natural.html" class="block px-4 py-2 text-blue-800 hover:bg-gray-100">Natural</a>
+                            <a href="/Mainn/culture.html" class="block px-4 py-2 text-gray-800 hover:bg-gray-100">Culture</a>
+                            <a href="/Mainn/modern.html" class="block px-4 py-2 text-gray-800 hover:bg-gray-100">Modern</a>
+                            <a href="/Mainn/innovative.html" class="block px-4 py-2 text-gray-800 hover:bg-gray-100">Innovative</a>
+                            <a href="/Mainn/hotel&food.html" class="block px-4 py-2 text-gray-800 hover:bg-gray-100">Hotel&Food</a>
+                        </div>
+                    </li>
+                    <li><a href="/Mainn/about_us.html" class="text-gary-600 hover:text-blue-600 transition-colors duration-300 text-lg font-medium">About Us</a></li>
+                </ul>
+            </nav>
+
+            <div class="flex items-center space-x-4">
+                <button id="mobile-menu-button" class="md:hidden text-gray-800 text-2xl">
+                    <i class="fas fa-bars"></i>
+                </button>
+
+                <a href="#" class="hidden md:block">
+                    <img src="https://i.pinimg.com/1200x/89/1b/85/891b85731c9aa43d9199f71365d5aae1.jpg" 
+                        alt="buddha Flag"
+                        class="w-14 h-auto object-cover hover:opacity-80 transition-opacity shadow-md">
+                </a>
+                <a href="#" class="hidden md:block">
+                    <img src="https://flagcdn.com/w40/kh.png" 
+                        alt="Cambodia Flag"
+                        class="w-14 h-auto object-cover hover:opacity-80 transition-opacity shadow-md">
+                </a>
+                <a href="#" class="hidden md:block">
+                    <img src="https://i.pinimg.com/1200x/e3/1c/2f/e31c2f6886c0747f08c428116ec30e6f.jpg" 
+                        alt="Royal Flag"
+                        class="w-14 h-auto object-cover hover:opacity-80 transition-opacity shadow-md">
+                </a>
+            </div>
+        </div>
+    </header>
+    <div class="container mx-auto px-4 md:px-8 py-8">
+        <h1 class="text-4xl font-extrabold text-center text-gray-900 mb-2">Welcome to the Natural Wonders</h1>
+        <p class="text-center text-xl text-gray-600 mb-12">There are some place with the nature in Siem Reap Province that can heal your feeling</p>
+        
+        <h3 class="text-3xl font-bold text-gray-800 mb-8 mt-10 border-b-2 border-blue-500 pb-2">The Mountains in Siem Reap</h3>
+        
+        <h4 class="text-2xl font-semibold text-blue-600 mb-3 mt-8">Phnom Kulen</h4>
+        <p class="text-gray-700 leading-relaxed mb-6">Phnom Kulen is a mountain located in Siem Reap Province that is a popular destination for tourists who visit to enjoy the scenery, go camping, watch the sunset, and swim in the waterfalls flowing from the mountain. Furthermore, on top of the mountain, there is a pagoda called "Wat Preah Ang Thom," which houses a large reclining Buddha statue. The temple is built on a rock and serves as a sacred site for both locals and tourists who visit to pay their respects, pray, and make offerings.</p>
+        
+        <div class="scroll-container mb-12">
+            <div class="card bg-white rounded-xl shadow-lg hover:shadow-xl">
+                <img src="https://www.siemreap.net/wp-content/uploads/2017/12/phnom-kulen-waterfall-1024x678.jpg.webp" alt="Phnom Kulen Waterfall">
+            </div>
+            <div class="card bg-white rounded-xl shadow-lg hover:shadow-xl">
+                <img src="https://th.bing.com/th/id/OIP.eY3qRtsKYMVDVvayevkJEQHaEK?w=286&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" alt="Kulen Riverbed Carvings">
+            </div>
+            <div class="card bg-white rounded-xl shadow-lg hover:shadow-xl">
+                <img src="https://d2d3n9ufwugv3m.cloudfront.net/w1200-h900-cfill/topics/XpNEM-Phnom%20Kulen%20sieam%20reap%20cambodia%202.jpg" alt="Reclining Buddha at Wat Preah Ang Thom">
+            </div>
+            <div class="card bg-white rounded-xl shadow-lg hover:shadow-xl">
+                <img src="https://media-cdn.tripadvisor.com/media/photo-s/11/73/8d/71/img-20171203-172948-177.jpg" alt="Kulen Scenic View">
+            </div>
+            <div class="card bg-white rounded-xl shadow-lg hover:shadow-xl">
+                <img src="https://tse2.mm.bing.net/th/id/OIP.YVJdHfmAYXZ2MoLXnltOBwHaE7?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Kulen Temple Entrance">
+            </div>
+             <div class="card bg-white rounded-xl shadow-lg hover:shadow-xl">
+                <img src="https://th.bing.com/th/id/OIP.clKSAy_FjaEUGaVauNbPJQHaMA?w=115&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" alt="Kulen Waterfall base">
+            </div>
+            <div class="card bg-white rounded-xl shadow-lg hover:shadow-xl">
+                <img src="https://th.bing.com/th/id/OIP.Dg2KmGMOq-95FJ7Yjg1hbAHaFj?w=239&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" alt="Kulen Forest Trail">
+            </div>
+        </div>
+        
+        <h4 class="text-2xl font-semibold text-blue-600 mb-3 mt-8">Phnom Krom</h4>
+        <p class="text-gray-700 leading-relaxed mb-6">"Phnom Kraom, located in Siem Reap province — a hidden gem at the southern tip of the region, nestled in the heart of serene and refreshing nature. This area is rich with mountain scenery, small waterfalls, natural ponds, cool and calming air, and rows of forested hills. Visitors can sit on natural rock formations to watch the sunset, go camping with friends, or simply relax and unwind from their busy daily lives. Phnom Kraom is not just a sightseeing destination — it's an experience that reconnects people with nature."</p>
+        
+        <div class="scroll-container mb-12">
+            <div class="card bg-white rounded-xl shadow-lg hover:shadow-xl">
+                <img src="https://th.bing.com/th/id/R.5dd9d09f30cc62b7e94d8406ab5f71b6?rik=4aDQULHCkPUFDOg&pid=ImgRaw&r=0" alt="Phnom Krom Temple">
+            </div>
+            <div class="card bg-white rounded-xl shadow-lg hover:shadow-xl">
+                <img src="https://th.bing.com/th/id/OIP.GpFYOjNgNMN4Dr9SNunFPAHaD2?w=294&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" alt="View of Tonle Sap from Phnom Krom">
+            </div>
+            <div class="card bg-white rounded-xl shadow-lg hover:shadow-xl">
+                <img src="https://thumbs.dreamstime.com/b/floating-village-phnom-krom-siem-reap-cambodia-photo-floating-village-phnom-krom-siem-reap-cambodia-177935592.jpg" alt="Floating Village near Phnom Krom">
+            </div>
+            <div class="card bg-white rounded-xl shadow-lg hover:shadow-xl">
+                <img src="https://th.bing.com/th/id/OIP.GRKJgac_fbssg3yfp615nAHaDt?w=338&h=174&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" alt="Phnom Krom Sunset View">
+            </div>
+            <div class="card bg-white rounded-xl shadow-lg hover:shadow-xl">
+                <img src="https://getcambodiatrip.com/wp-content/uploads/2025/04/IMG_3261.jpg" alt="Phnom Krom Road">
+            </div>
+            <div class="card bg-white rounded-xl shadow-lg hover:shadow-xl">
+                <img src="https://tse4.mm.bing.net/th/id/OIP.utE8swZ1wpFBbeWXFcyURAHaE3?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Phnom Krom Hillside">
+            </div>
+            <div class="card bg-white rounded-xl shadow-lg hover:shadow-xl">
+                <img src="https://getcambodiatrip.com/wp-content/uploads/2025/04/Phnom-Krom-Sunset-vvire-to-the-West.jpg" alt="Phnom Krom Panoramic Sunset">
+            </div>
+        </div>
+
+        <h4 class="text-2xl font-semibold text-blue-600 mb-3 mt-8">Phnom Bakheng</h4>
+        <p class="text-gray-700 leading-relaxed mb-6">"Phnom Bakheng, standing proudly atop a hill just outside Siem Reap, is one of Angkor’s oldest temples and a hidden gem for panoramic sunset views. Built in the late 9th century as the state temple of King Yasovarman I, this temple-mountain was once the spiritual center of the ancient Khmer capital. Today, visitors make the climb for a magical reward — a breathtaking view of Angkor Wat peeking through the treetops and the golden sun dipping below the Cambodian horizon. Whether you're here for history, spirituality, or the scenery, Phnom Bakheng is a must-see for anyone exploring the wonders of Angkor."</p>
+        
+        <div class="scroll-container mb-12">
+            <div class="card bg-white rounded-xl shadow-lg hover:shadow-xl">
+                <img src="https://th.bing.com/th/id/OLC.zlM5YVLyxNnImw480x360?&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Phnom Bakheng Temple View">
+            </div>
+            <div class="card bg-white rounded-xl shadow-lg hover:shadow-xl">
+                <img src="https://th.bing.com/th/id/OLC.v9mVwtjQ6UvWrg480x360?&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Phnom Bakheng Temple Structure">
+            </div>
+            <div class="card bg-white rounded-xl shadow-lg hover:shadow-xl">
+                <img src="https://media-cdn.tripadvisor.com/media/photo-s/1a/40/e9/f7/photo1jpg.jpg" alt="Sunset over Angkor Wat from Bakheng">
+            </div>
+            <div class="card bg-white rounded-xl shadow-lg hover:shadow-xl">
+                <img src="https://www.cambodia-roads.fr/wp-content/uploads/2017/06/Phnom-Bakheng.jpg" alt="Phnom Bakheng tiers">
+            </div>
+            <div class="card bg-white rounded-xl shadow-lg hover:shadow-xl">
+                <img src="https://th.bing.com/th/id/OIP.wbNF05mtRPnun7jKY66HdgHaFL?w=241&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" alt="Bakheng Stairs">
+            </div>
+            <div class="card bg-white rounded-xl shadow-lg hover:shadow-xl">
+                <img src="https://th.bing.com/th/id/OIP.pqCWIQtz8Qh0J2kFYaM2cAHaEc?w=258&h=150&c=6&o=7&dpr=1.3&pid=1.7&rm=3" alt="Bakheng Forest View">
+            </div>
+             <div class="card bg-white rounded-xl shadow-lg hover:shadow-xl">
+                <img src="https://th.bing.com/th/id/OIP.7YpE38xRlv6aDOeoWxn2ngHaE7?w=257&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" alt="Phnom Bakheng stone carving">
+            </div>
+             <div class="card bg-white rounded-xl shadow-lg hover:shadow-xl">
+                <img src="https://th.bing.com/th/id/OIP.aRVP0dd4zn8xPrgC1vrB7gHaE8?w=237&h=183&c=7&r=0&o=5&dpr=1.3&pid=1.7" alt="Phnom Bakheng aerial view">
+            </div>
+             <div class="card bg-white rounded-xl shadow-lg hover:shadow-xl">
+                <img src="https://th.bing.com/th?q=Phnom+Bakheng+Angkor+Cambodia&w=120&h=120&c=1&rs=1&qlt=90&cb=1&dpr=1.3&pid=InlineBlock&mkt=en-WW&cc=KH&setlang=en&adlt=strict&t=1&mw=247" alt="Phnom Bakheng tower detail">
+            </div>
+             <div class="card bg-white rounded-xl shadow-lg hover:shadow-xl">
+                <img src="https://th.bing.com/th/id/OIP.v-dR00a08GgMwJVQQQvCUQHaET?w=272&h=183&c=7&r=0&o=5&dpr=1.3&pid=1.7" alt="Phnom Bakheng crowd">
+            </div>
+        </div>
+
+        <header class="bg-white p-6 rounded-xl shadow-lg mb-8">
+            <h1 class="text-4xl font-extrabold text-gray-900 text-center">Tonle Sap</h1>
+            <h3 class="text-2xl font-semibold text-blue-600 mt-4 text-left">Kompong Phluk</h3>
+            <p class="text-gray-700 leading-relaxed mt-2 text-left">Discovering Kompong Phluk – a stilted village built above the flooded forests of the Tonle Sap Lake, just an hour from Siem Reap. Here, life flows with the rise and fall of the water, and wooden homes tower above the riverbanks like watchful guardians. As boats glide through submerged trees and children paddle canoes to school, you witness a way of life that thrives in harmony with nature. A peaceful, authentic glimpse into Cambodia’s water-bound communities – far from the crowds, yet rich in culture, resilience, and timeless beauty."</p>
+        </header>
+
+        <div class="main-content mb-12">
+            <div class="left-column">
+                <div class="card bg-white rounded-xl shadow-lg">
+                    <div class="card-scroll-content">
+                        <div class="scroll-item"><img src="https://th.bing.com/th/id/R.e6cc22e0db9baadecb2aac24afdef760?rik=WE1S5EdMfNFT5A&pid=ImgRaw&r=0" alt="Kompong Phluk Stilt Houses"></div>
+                    </div>                   
+                </div>
+                <div class="card bg-white rounded-xl shadow-lg">
+                    <div class="card-scroll-content">
+                        <div class="scroll-item"><img src="https://www.penang-insider.com/livingpenang/wp-content/uploads/2020/10/Kuala_sepetang_things_to_do-1-of-1.jpg" alt="Kompong Phluk flooded forest boat ride"></div>
+                    </div>                   
+                </div>
+            </div>
+
+            <div class="right-column">
+                <div class="card sidebar-card bg-white rounded-xl shadow-lg">
+                    <div class="card-scroll-content">
+                        <div class="scroll-item"><img src="https://meanderwander.com/wp-content/uploads/2022/11/munnar-to-alleppey-kerala-itinerary--385x257.jpg" alt="Kompong Phluk children in boat"></div>   
+                    </div>
+                    <div class="card-scroll-content">
+                        <div class="scroll-item"><img src="https://tse4.mm.bing.net/th/id/OIP.qTTuKEt8i4v5-JyXbqHgBgHaE6?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Kompong Phluk village life"></div>   
+                    </div>
+                    <div class="card-scroll-content">
+                        <div class="scroll-item"><img src="https://live.staticflickr.com/4792/39841334785_9a8991b7f5_b.jpg" alt="Kompong Phluk reflection"></div>   
+                    </div>
+                    <div class="card-scroll-content">
+                        <div class="scroll-item"><img src="https://tse1.mm.bing.net/th/id/OIP.UIh9XjF8SYWiUatfLGS8QwHaE7?w=848&h=565&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Kompong Phluk dry season"></div>   
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <header class="bg-white p-6 rounded-xl shadow-lg mb-8">
+            <h1 class="text-4xl font-extrabold text-gray-900 text-center">River</h1>
+            <h3 class="text-2xl font-semibold text-blue-600 mt-4 text-left">Welcome to Siem Reap River</h3>
+            <p class="text-gray-700 leading-relaxed mt-2 text-left">Flowing gently through the heart of Siem Reap, the Siem Reap River is more than just a waterway — it's a lifeline that connects the past with the present. Once serving ancient Angkor, this quiet river now winds through villages, pagodas, and bustling streets, reflecting the rhythms of daily life in Cambodia. Whether you’re crossing a small wooden bridge, watching monks walk by, or simply enjoying the peaceful banks at sunrise, the river tells a story of heritage, resilience, and quiet beauty."</p>
+        </header>
+
+        <div class="main-content mb-12">
+            <div class="left-column">
+                <div class="card bg-white rounded-xl shadow-lg">
+                    <div class="card-scroll-content">
+                        <div class="scroll-item"><img src="https://th.bing.com/th/id/OIP.cFD0cGxE9Toz6BRGhzy-BwHaE7?w=246&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" alt="Siem Reap River bank walk"></div>
+                    </div>                   
+                </div>
+                <div class="card bg-white rounded-xl shadow-lg">
+                    <div class="card-scroll-content">
+                        <div class="scroll-item"><img src="https://th.bing.com/th/id/OIP.EoVL3X4hqWu1OAPMDByQRAHaFJ?w=229&h=181&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" alt="Siem Reap River bridge"></div>
+                    </div>                   
+                </div>
+            </div>
+
+            <div class="right-column">
+                <div class="card sidebar-card bg-white rounded-xl shadow-lg">
+                    <div class="card-scroll-content">
+                        <div class="scroll-item"><img src="https://th.bing.com/th?q=Siem+Reap+River+Beach&w=120&h=120&c=1&rs=1&qlt=70&o=7&cb=1&dpr=1.3&pid=InlineBlock&rm=3&mkt=en-WW&cc=KH&setlang=en&adlt=strict&t=1&mw=247" alt="Siem Reap River park area"></div>   
+                    </div>
+                    <div class="card-scroll-content">
+                        <div class="scroll-item"><img src="https://th.bing.com/th/id/OIP.dW6Eg-ERKH-USdJHXtDByAHaE8?w=263&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" alt="Siem Reap River at night"></div>   
+                    </div>
+                    <div class="card-scroll-content">
+                        <div class="scroll-item"><img src="https://th.bing.com/th/id/OIP.xlYDMHYR8F5IOey-8LSRwQHaE8?w=276&h=184&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" alt="Siem Reap River boats"></div>   
+                    </div>
+                    <div class="card-scroll-content">
+                        <div class="scroll-item"><img src="https://cdn-cms.pgimgs.com/static/2019/05/Canberra-is-located-just-off-Sembawang-Road-PropertyGuru-Singapore.jpg" alt="Siem Reap River view"></div>   
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    
+    <footer class="bg-gray-800 text-gray-300 py-12 border-t border-gray-700">
+        <div class="container mx-auto px-4 grid grid-cols-1 md:grid-cols-4 gap-12">
+            <div>
+                <h3 class="text-white text-2xl font-bold mb-4">Siem Reap Tourism</h3>
+                <p class="text-sm leading-relaxed">
+                    Explore the rich history and breathtaking beauty of Siem Reap, the gateway to the magnificent temples of Angkor.
+                </p>
+            </div>
+
+            <div>
+                <h3 class="text-white text-xl font-semibold mb-4">Explore</h3>
+                <ul class="space-y-2">
+                    <li><a href="#" class="hover:text-blue-400 transition-colors duration-300">Angkor Wat</a></li>
+                    <li><a href="#" class="hover:text-blue-400 transition-colors duration-300">Tonle Sap Lake</a></li>
+                    <li><a href="#" class="hover:text-blue-400 transition-colors duration-300">Phnom Kulen</a></li>
+                    <li><a href="#" class="hover:text-blue-400 transition-colors duration-300">Phare, The Circus</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h3 class="text-white text-xl font-semibold mb-4">Contact</h3>
+                <ul class="space-y-2">
+                    <li class="flex items-center space-x-2 hover:text-blue-400 transition-colors duration-30"><span class="text-blue-400"><i class="fas fa-phone"></i></span><span>(855) 81 816 685</span></li>
+                    <li class="flex items-center space-x-2 hover:text-blue-400 transition-colors duration-30"><span class="text-blue-400"><i class="fas fa-envelope"></i></span><span>phanrithy16@gmail.com</span></li>
+                    <li class="flex items-center space-x-2 hover:text-blue-400 transition-colors duration-30"><span class="text-blue-400"><i class="fas fa-map-marker-alt"></i></span><span>Siem Reap, Cambodia</span></li>
+                </ul>
+            </div>
+
+            <div>
+                <h3 class="text-white text-xl font-semibold mb-4">Follow Us</h3>
+                <div class="flex space-x-4">
+                    <a href="#" aria-label="Facebook" class="text-blue-400 hover:text-white transition-colors duration-300 text-2xl"><i class="fab fa-facebook-square"></i></a>
+                    <a href="#" aria-label="Twitter" class="text-blue-400 hover:text-white transition-colors duration-300 text-2xl"><i class="fab fa-twitter-square"></i></a>
+                    <a href="#" aria-label="Instagram" class="text-blue-400 hover:text-white transition-colors duration-300 text-2xl"><i class="fab fa-instagram-square"></i></a>
+                    <a href="#" aria-label="YouTube" class="text-blue-400 hover:text-white transition-colors duration-300 text-2xl"><i class="fab fa-youtube-square"></i></a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="container mx-auto px-4 mt-12 pt-6 border-t border-gray-700 text-center text-sm">
+            &copy; 2025 Siem Reap Tourism. All rights reserved.
+        </div>
+    </footer>
+    <button id="back-to-top" class="fixed bottom-6 right-6 bg-blue-600 text-white p-3 rounded-full shadow-lg opacity-0 transition-opacity duration-300 hover:bg-blue-700 z-50">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // Back to Top Button (Tailwind Logic)
+            const backToTop = document.getElementById('back-to-top');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 300) {
+                    backToTop.classList.add('opacity-100');
+                    backToTop.classList.remove('opacity-0');
+                } else {
+                    backToTop.classList.remove('opacity-100');
+                    backToTop.classList.add('opacity-0');
+                }
+            });
+            backToTop.addEventListener('click', () => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+            // Mobile Menu Toggle (Tailwind Header Logic)
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.createElement('div');
+            mobileMenu.className = "mobile-menu fixed top-0 right-0 w-64 h-full bg-white shadow-lg p-6 z-50";
+            mobileMenu.innerHTML = `
+                <button id="close-mobile-menu" class="text-gray-800 text-2xl mb-6"><i class="fas fa-times"></i></button>
+                <ul class="space-y-4">
+                    <li><a href="/Mainn/home.html" class="block text-lg font-medium text-gray-700 hover:text-blue-600">Home</a></li>
+                    <li><a href="/Mainn/about_us.html" class="block text-lg font-medium text-gray-700 hover:text-blue-600">About Us</a></li>
+                    <li><a href="#mountains" class="block text-lg font-medium text-gray-700 hover:text-blue-600">Mountains</a></li>
+                    <li><a href="#tonlesap" class="block text-lg font-medium text-gray-700 hover:text-blue-600">Tonle Sap</a></li>
+                    <li><a href="#river" class="block text-lg font-medium text-gray-700 hover:text-blue-600">River</a></li>
+                </ul>
+            `;
+            document.body.appendChild(mobileMenu);
+
+            mobileMenuButton.addEventListener('click', () => {
+                mobileMenu.classList.add('active');
+            });
+
+            mobileMenu.addEventListener('click', (e) => {
+                if (e.target.id === "close-mobile-menu" || e.target.closest('a')) {
+                    mobileMenu.classList.remove('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

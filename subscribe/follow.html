@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Siem Reap Tourism</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        
+        /* Custom styles */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        .card-image-container {
+            scrollbar-width: none; /* Firefox */
+        }
+
+        .card-image-container::-webkit-scrollbar {
+            display: none; /* Chrome, Safari, Edge */
+        }
+
+        /* Mobile menu animation */
+        .mobile-menu {
+            transform: translateX(100%);
+            transition: transform 0.3s ease-in-out;
+        }
+
+        .mobile-menu.active {
+            transform: translateX(0);
+        }
+
+        /* Loading animation */
+        .loader {
+            border-top-color: #3b82f6;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Modal animation */
+        .modal {
+            transition: opacity 0.3s ease;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-900 font-sans">
+
+   <header class="bg-white py-4 shadow-lg sticky top-0 z-40">
+    <div class="container mx-auto px-4 flex justify-between items-center">
+        <div class="text-3xl font-bold text-gray-800">
+            <a href="/Mainn/home.html">Siem Reap Tourism</a>
+        </div>
+
+        <nav class="hidden md:block">
+            <ul class="flex items-center space-x-6 lg:space-x-8">
+                <li><a href="#follow" class="text-gray-600 hover:text-blue-600 transition-colors duration-300 text-lg font-medium">Home</a></li>
+                <li class="relative group">
+                    <a href="#follow" class="text-gray-600 hover:text-blue-600 transition-colors duration-300 text-lg font-medium">Explore</a>
+                  
+                </li>
+                <li><a href="#follow" class="text-gray-600 hover:text-blue-600 transition-colors duration-300 text-lg font-medium">About Us</a></li>
+            </ul>
+        </nav>
+
+        <div class="flex items-center space-x-4">
+            <button id="mobile-menu-button" class="md:hidden text-gray-800 text-2xl">
+                <i class="fas fa-bars"></i>
+            </button>
+
+              <a href="#" class="hidden md:block">
+                <img src="https://i.pinimg.com/1200x/89/1b/85/891b85731c9aa43d9199f71365d5aae1.jpg" 
+                     alt="buddha Flag"
+                     class="w-14 h-auto object-cover hover:opacity-80 transition-opacity shadow-md">
+            </a>
+              <a href="#" class="hidden md:block">
+                <img src="https://flagcdn.com/w40/kh.png" 
+                     alt="Cambodia Flag"
+                     class="w-14 h-auto object-cover hover:opacity-80 transition-opacity shadow-md">
+            </a>
+            <a href="#" class="hidden md:block">
+                <img src="https://i.pinimg.com/1200x/e3/1c/2f/e31c2f6886c0747f08c428116ec30e6f.jpg" 
+                     alt="Royal Flag"
+                     class="w-14 h-auto object-cover hover:opacity-80 transition-opacity shadow-md">
+            </a>
+        </div>
+    </div>
+</header>
+       <section class="relative w-full h-screen overflow-hidden text-white">
+      <div id="slideshow-container" class="w-full h-full">
+            <div class="slide absolute inset-0 bg-cover bg-center transition-opacity duration-1000 ease-in-out opacity-0" 
+                 style="background-image: url('https://i.pinimg.com/1200x/bb/43/79/bb43798b86bf9f754b361465424af9a2.jpg');"></div>
+            <div class="slide absolute inset-0 bg-cover bg-center transition-opacity duration-1000 ease-in-out opacity-0" 
+                 style="background-image: url('https://d36tnp772eyphs.cloudfront.net/blogs/1/2019/07/Preah-Neak-Pean-Siem-Reap-Cambodia.jpg');"></div>
+            <div class="slide absolute inset-0 bg-cover bg-center transition-opacity duration-1000 ease-in-out opacity-0" 
+                 style="background-image: url('https://i.pinimg.com/1200x/ca/a8/b3/caa8b38d068e83e3bcd48cf64a16e5b7.jpg');"></div>
+            <div class="slide absolute inset-0 bg-cover bg-center transition-opacity duration-1000 ease-in-out opacity-0" 
+                 style="background-image: url('https://cdn.kimkim.com/files/a/images/cd02bdc6983f0ff5f669f47108e95b50f2d74b3e/original-34ce47866c85d9d8536f898e1097618b.jpg');"></div>
+        </div>
+    
+    <div class="absolute inset-0 flex flex-col justify-center items-center text-center p-8 bg-black bg-opacity-40">
+        <h2 class="text-5xl md:text-7xl font-bold mb-4 drop-shadow-lg">Discover the Heart of Cambodia</h2>
+        <p class="text-xl md:text-2xl mb-8 drop-shadow-lg max-w-2xl">
+            Your Gateway to the Ancient Khmer Kingdom.
+        </p>
+ 
+        <div class="absolute bottom-10 flex space-x-4">
+            <button id="prevBtn" class="bg-white text-gray-800 p-4 rounded-full shadow-lg hover:bg-gray-200 transition-colors">
+                <i class="fas fa-arrow-left"></i>
+            </button>
+            <button id="nextBtn" class="bg-white text-gray-800 p-4 rounded-full shadow-lg hover:bg-gray-200 transition-colors">
+                <i class="fas fa-arrow-right"></i>
+            </button>
+
+        </div>
+    </div>
+</section>
+
+ 
+    <section id="follow" class= "py-16 bg-blue-600">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-3xl font-bold text-white mb-4">Stay Updated</h2>
+            <p class="text-blue-200 mb-8 max-w-2xl mx-auto">Subscribe to our newsletter for the latest travel tips, events, and special offers in Siem Reap.</p>
+            <form id="subscribe-form" class="max-w-md mx-auto flex flex-col sm:flex-row gap-4">
+                <input id="email-input" type="email" placeholder="Your email address" class="flex-grow px-4 py-3 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-400 text-gray-800">
+                <button type="submit" class="bg-blue-800 text-white px-6 py-3 rounded-md font-bold hover:bg-blue-500 transition-colors whitespace-nowrap" data-redirect="/Mainn/home.html">
+                    Subscribe
+                </button>
+            </form>
+        </div>
+    </section>
+    
+
+    <footer class="bg-gray-800 text-gray-300 py-12 border-t border-gray-700">
+        <div class="container mx-auto px-4 grid grid-cols-1 md:grid-cols-4 gap-12">
+            <div>
+                <h3 class="text-white text-2xl font-bold mb-4">Siem Reap Tourism</h3>
+                <p class="text-sm leading-relaxed">
+                    Explore the rich history and breathtaking beauty of Siem Reap, the gateway to the magnificent temples of Angkor.
+                </p>
+            </div>
+
+            <div>
+                <h3 class="text-white text-xl font-semibold mb-4">Explore</h3>
+                <ul class="space-y-2">
+                    <li><a href="#" class="hover:text-blue-400 transition-colors duration-300">Angkor Wat</a></li>
+                    <li><a href="#" class="hover:text-blue-400 transition-colors duration-300">Tonle Sap Lake</a></li>
+                    <li><a href="#" class="hover:text-blue-400 transition-colors duration-300">Phnom Kulen</a></li>
+                    <li><a href="#" class="hover:text-blue-400 transition-colors duration-300">Phare, The Circus</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h3 class="text-white text-xl font-semibold mb-4">Contact</h3>
+                <ul class="space-y-2">
+                    <li class="flex items-center space-x-2"><span class="text-blue-400"><i class="fas fa-phone"></i></span><span>(855) 81 816 685</span></li>
+                    <li class="flex items-center space-x-2"><span class="text-blue-400"><i class="fas fa-envelope"></i></span><span>phanrithy16@gmail.com</span></li>
+                    <li class="flex items-center space-x-2"><span class="text-blue-400"><i class="fas fa-map-marker-alt"></i></span><span>Siem Reap, Cambodia</span></li>
+                </ul>
+            </div>
+
+            <div>
+                <h3 class="text-white text-xl font-semibold mb-4">Follow Us</h3>
+                <div class="flex space-x-4">
+                    <a href="#" aria-label="Facebook" class="text-blue-400 hover:text-white transition-colors duration-300 text-2xl"><i class="fab fa-facebook-square"></i></a>
+                    <a href="#" aria-label="Twitter" class="text-blue-400 hover:text-white transition-colors duration-300 text-2xl"><i class="fab fa-twitter-square"></i></a>
+                    <a href="#" aria-label="Instagram" class="text-blue-400 hover:text-white transition-colors duration-300 text-2xl"><i class="fab fa-instagram-square"></i></a>
+                    <a href="#" aria-label="YouTube" class="text-blue-400 hover:text-white transition-colors duration-300 text-2xl"><i class="fab fa-youtube-square"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <div class="container mx-auto px-4 mt-12 pt-6 border-t border-gray-700 text-center text-sm">
+            &copy; 2025 Siem Reap Tourism. All rights reserved.
+        </div>
+    </footer>
+
+    <button id="back-to-top" class="fixed bottom-6 right-6 bg-blue-600 text-white p-3 rounded-full shadow-lg opacity-0 transition-opacity duration-300 hover:bg-blue-700">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <div id="image-modal" class="modal fixed inset-0 bg-black bg-opacity-80 z-50 flex items-center justify-center hidden">
+        <div class="relative max-w-4xl w-full mx-4">
+            <button id="close-modal" class="absolute -top-12 right-0 text-white text-3xl">
+                <i class="fas fa-times"></i>
+            </button>
+            <img id="modal-image" src="" alt="" class="w-full h-auto max-h-screen object-contain">
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+        const slides = document.querySelectorAll('#slideshow-container > div');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        let currentSlide = 0;
+
+        // Function to show a specific slide
+        const showSlide = (index) => {
+            slides.forEach((slide, i) => {
+                if (i === index) {
+                    slide.classList.remove('opacity-0');
+                    slide.classList.add('opacity-100');
+                } else {
+                    slide.classList.remove('opacity-100');
+                    slide.classList.add('opacity-0');
+                }
+            });
+        };
+
+        // Navigate to the next slide
+        const nextSlide = () => {
+            currentSlide = (currentSlide + 1) % slides.length;
+            showSlide(currentSlide);
+        };
+
+        // Navigate to the previous slide
+        const prevSlide = () => {
+            currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+            showSlide(currentSlide);
+        };
+
+        // Add event listeners to buttons
+        nextBtn.addEventListener('click', nextSlide);
+        prevBtn.addEventListener('click', prevSlide);
+
+        // Show the first slide initially
+        showSlide(currentSlide);
+    });
+        window.addEventListener('load', function() {
+            // Back to top button
+            const backToTopButton = document.getElementById('back-to-top');
+
+            window.addEventListener('scroll', () => {
+                if (window.pageYOffset > 300) {
+                    backToTopButton.style.opacity = '1';
+                } else {
+                    backToTopButton.style.opacity = '0';
+                }
+            });
+
+            backToTopButton.addEventListener('click', () => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+            // Image modal functionality
+            const fullscreenButtons = document.querySelectorAll('.image-fullscreen');
+            const imageModal = document.getElementById('image-modal');
+            const modalImage = document.getElementById('modal-image');
+            const closeModal = document.getElementById('close-modal');
+
+            fullscreenButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const imageSrc = button.parentElement.querySelector('img').src;
+                    modalImage.src = imageSrc;
+                    imageModal.classList.remove('hidden');
+                    document.body.style.overflow = 'hidden';
+                });
+            });
+
+            closeModal.addEventListener('click', () => {
+                imageModal.classList.add('hidden');
+                document.body.style.overflow = 'auto';
+            });
+
+            // Close modal when clicking outside image
+            imageModal.addEventListener('click', (e) => {
+                if (e.target === imageModal) {
+                    imageModal.classList.add('hidden');
+                    document.body.style.overflow = 'auto';
+                }
+            });
+
+            // Auto-scroll for card images
+            const cardContainers = document.querySelectorAll('.card-image-container');
+
+            cardContainers.forEach(container => {
+                let scrollPosition = 0;
+                const images = container.querySelectorAll('img');
+                let currentImage = 0;
+
+                setInterval(() => {
+                    currentImage = (currentImage + 1) % images.length;
+                    container.scrollTo({
+                        left: images[currentImage].offsetLeft,
+                        behavior: 'smooth'
+                    });
+                }, 5000);
+            });
+
+            // Form validation and redirection
+            const subscribeForm = document.getElementById('subscribe-form');
+            const emailInput = document.getElementById('email-input');
+
+            subscribeForm.addEventListener('submit', function(event) {
+                event.preventDefault();
+
+                if (emailInput.value.trim() === '') {
+                    alert('Please enter your email address to subscribe!');
+                } else {
+                    const redirectUrl = event.submitter.dataset.redirect;
+                    if (redirectUrl) {
+                        window.location.href = redirectUrl;
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
